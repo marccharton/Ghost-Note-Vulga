@@ -1,12 +1,12 @@
 // Génère les WAV d'un épisode à partir de src/episodes/<slug>/audio.config.json
-// Usage : node scripts/generate-audio.mjs 01-quinte
+// Usage : node scripts/generate-audio.mjs 01-quinte (cherche dans src/episodes puis src/essais)
 //
 // Types de sons :
 //   "note" : chaque fréquence avec 8 harmoniques d'amplitude 1/n (timbre doux)
 //   "sine" : sinus pur, pour isoler une harmonique
 // Enveloppe : attaque 10 ms, relâchement 300 ms. Sortie mono 16 bits.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,7 +17,11 @@ if (!slug) {
   process.exit(1);
 }
 
-const episodeDir = join(root, 'src', 'episodes', slug);
+const episodeDir = ['episodes', 'essais'].map((d) => join(root, 'src', d, slug)).find((d) => existsSync(d));
+if (!episodeDir) {
+  console.error(`Dossier introuvable : ${slug}`);
+  process.exit(1);
+}
 const config = JSON.parse(readFileSync(join(episodeDir, 'audio.config.json'), 'utf8'));
 const sampleRate = config.sampleRate ?? 48000;
 const outDir = join(episodeDir, 'audio');

@@ -1,5 +1,11 @@
 # Épisode 01 · Pourquoi la quinte sonne bien ?
 
+> **Script à refaire.** Textes, voix, titres et ordre des scènes ci-dessous sont l'ancienne version. Ne pas les animer : attendre le script écrit avec les mots de Marc (issue #1).
+>
+> **Style à jour.** Les visuels de référence sont dans `ecrans/`, un par scène. Ils remplacent les descriptions visuelles ci-dessous, écrites pour l'ancien style.
+>
+> **Décision pour la scène 1** : les quatre harmoniques sont visibles du début à la fin. On filtre celle qu'on écoute, les autres passent en gris. Voir `src/essais/filtre-harmoniques/`.
+
 | | |
 |---|---|
 | Slug | `01-quinte` |

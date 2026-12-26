@@ -22,22 +22,22 @@
 | … | … | … | … |
 | N | Outro | [début] → [fin] | 5 s |
 
-Une fuite de lumière couvre chaque coupe. Le FilmFrame est présent en permanence. Frames relatives au début de chaque scène.
+Les cercles concentriques sont présents en permanence. Frames relatives au début de chaque scène.
 
 ---
 
 ## Scène 0 · Accroche (0 → 150)
 
 **Voix** : « [réplique] »
-**Étiquette** : `▸ 00 · ÉPISODE NN`
-**Titre** : [TITRE EN CAPITALES, **partie en gold**]
+**Ghosty** : [expression, position, déplacement]
+**Titre** : [TITRE EN CAPITALES, **partie en couleur**]
 
 **Visuel** : [ce qu'on voit, avec les vraies valeurs : notes, fréquences, nombre d'éléments]
 
 | Frames | Animation |
 |---|---|
-| 0 → 18 | Allumage projecteur. |
-| [x → y] | [animation, en utilisant la grammaire de la charte : révélation, développement, tracé, pulsation…] |
+| 0 → 18 | Le décor s'installe, les cercles respirent. |
+| [x → y] | [animation, en utilisant la grammaire de la charte : blocs, eau, filtre, bouées…] |
 
 **Son** : [id du son] à la frame [x].
 
@@ -51,9 +51,8 @@ Une fuite de lumière couvre chaque coupe. Le FilmFrame est présent en permanen
 
 | Frames | Animation |
 |---|---|
-| 0 → 30 | Logo tracé au centre. |
+| 0 → 30 | Ghosty et le sujet du prochain épisode. |
 | 40 → 70 | « PROCHAIN ÉPISODE » puis titre. |
-| fin − 40 → fin | Fin de bobine : perforations qui s'arrêtent, flash, noir. |
 
 ---
 

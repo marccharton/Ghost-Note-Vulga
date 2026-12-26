@@ -1,6 +1,5 @@
 // Registre des épisodes : ajouter un épisode = une ligne ici.
+// 01-quinte n'y est pas encore : ses scènes attendent le nouveau script.
 import type { EpisodeModule } from '../shared/episode';
-import * as essaiAir from './00-essai-air';
-import * as quinte from './01-quinte';
 
-export const episodes: EpisodeModule[] = [quinte, essaiAir];
+export const episodes: EpisodeModule[] = [];

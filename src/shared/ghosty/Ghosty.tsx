@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { DoubleSide, Matrix4, Vector3 } from 'three';
-import { air } from './theme';
-import { brut } from './volumes';
-import { EYE, PX, RIGHT, UP, unproject } from './iso';
+import { colors } from '../theme';
+import { brut } from '../iso/volumes';
+import { EYE, PX, RIGHT, UP, unproject } from '../iso/projection';
 
 export type Expression = 'ecoute' | 'surpris' | 'pense' | 'content' | 'grimace' | 'montre' | 'chante' | 'bof';
 
@@ -25,8 +25,8 @@ export const GhostyCorps: React.FC<{ pose: Pose }> = ({ pose }) => {
     () => ({
       tilt: { value: 0 }, sway: { value: 0 }, squash: { value: 1 }, px: { value: 0.03 },
       bras: { value: [0, 0, 0, 0] },
-      g: { value: air.fantome.map(brut) },
-      c: { value: air.do.map(brut) },
+      g: { value: colors.fantome.map(brut) },
+      c: { value: colors.do.map(brut) },
     }),
     [],
   );
@@ -92,13 +92,13 @@ export const GhostyCorps: React.FC<{ pose: Pose }> = ({ pose }) => {
   );
 };
 
-const O: React.FC<{ x: number; y: number; rx: number; ry: number }> = (p) => <ellipse cx={p.x} cy={p.y} rx={p.rx} ry={p.ry} fill={air.encre} />;
-const Reflet: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0.2 }) => <circle cx={x} cy={y} r={r} fill={air.fantome[0]} />;
-const L: React.FC<{ d: string; w?: number }> = ({ d, w = 0.3 }) => <path d={d} fill="none" stroke={air.encre} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+const O: React.FC<{ x: number; y: number; rx: number; ry: number }> = (p) => <ellipse cx={p.x} cy={p.y} rx={p.rx} ry={p.ry} fill={colors.encre} />;
+const Reflet: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0.2 }) => <circle cx={x} cy={y} r={r} fill={colors.fantome[0]} />;
+const L: React.FC<{ d: string; w?: number }> = ({ d, w = 0.3 }) => <path d={d} fill="none" stroke={colors.encre} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
 const Joues: React.FC<{ y?: number }> = ({ y = 0.95 }) => (
   <>
     {[-2.3, 2.3].map((x) => (
-      <ellipse key={x} cx={x} cy={y} rx={0.62} ry={0.38} fill={air.joue} opacity={0.65} />
+      <ellipse key={x} cx={x} cy={y} rx={0.62} ry={0.38} fill={colors.joue} opacity={0.65} />
     ))}
   </>
 );
@@ -125,8 +125,8 @@ const BOUCHE: Record<Expression, (open: number) => React.ReactNode> = {
   pense: () => <L d="M-.5 1.4Q0 1.1 .35 1.4T1.1 1.35" w={0.26} />,
   content: () => (
     <>
-      <path d="M-1.05 .85H1.05Q1 2.3 0 2.3T-1.05 .85Z" fill={air.encre} stroke={air.encre} strokeWidth={0.2} strokeLinejoin="round" />
-      <ellipse cx={0} cy={1.95} rx={0.55} ry={0.32} fill={air.joue} />
+      <path d="M-1.05 .85H1.05Q1 2.3 0 2.3T-1.05 .85Z" fill={colors.encre} stroke={colors.encre} strokeWidth={0.2} strokeLinejoin="round" />
+      <ellipse cx={0} cy={1.95} rx={0.55} ry={0.32} fill={colors.joue} />
       <Joues y={0.75} />
     </>
   ),
@@ -134,8 +134,8 @@ const BOUCHE: Record<Expression, (open: number) => React.ReactNode> = {
   montre: () => <><L d="M-.8 1.05Q.1 1.95 .95 .95" w={0.28} /><Joues /></>,
   chante: (o) => (
     <>
-      <ellipse cx={0} cy={1.4} rx={0.6 + 0.25 * o} ry={0.35 + 0.75 * o} fill={air.encre} />
-      <ellipse cx={0} cy={1.4 + 0.55 * o} rx={0.5 * o} ry={0.32 * o} fill={air.joue} />
+      <ellipse cx={0} cy={1.4} rx={0.6 + 0.25 * o} ry={0.35 + 0.75 * o} fill={colors.encre} />
+      <ellipse cx={0} cy={1.4 + 0.55 * o} rx={0.5 * o} ry={0.32 * o} fill={colors.joue} />
       <Joues y={0.7} />
     </>
   ),

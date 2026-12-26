@@ -1,7 +1,7 @@
 {
   "name": "ghost-note-vulga",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Vidéos de vulgarisation musicale Ghost-Note, en Remotion et Three.js",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -9,10 +9,8 @@
   },
   "private": true,
   "dependencies": {
-    "@fontsource-variable/recursive": "^6.0.0",
     "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.536",
-    "@remotion/google-fonts": "^4.0.536",
     "@remotion/three": "4.0.536",
     "react": "19.2.3",
     "react-dom": "19.2.3",

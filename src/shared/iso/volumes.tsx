@@ -2,8 +2,8 @@ import { Color, DoubleSide, OrthographicCamera } from 'three';
 import { useThree } from '@react-three/fiber';
 import { ThreeCanvas } from '@remotion/three';
 import { useLayoutEffect, useMemo } from 'react';
-import { air, type Tons } from './theme';
-import { EYE, ISO, PX, UP } from './iso';
+import { colors, type Tons } from '../theme';
+import { EYE, ISO, PX, UP } from './projection';
 
 // Couleur brute, sans conversion : les aplats doivent sortir à l'identique de la charte
 export const brut = (hex: string): Color => new Color().setStyle(hex, '');
@@ -109,7 +109,7 @@ export const TrancheEau: React.FC<TrancheProps> = ({ origin, length, halfDepth, 
   const uniforms = useMemo(
     () => ({
       n: { value: 1 }, amp: { value: 0 }, R: { value: 1 }, len: { value: 1 }, hd: { value: 1 }, gris: { value: 0 },
-      eau: { value: air.eau.map(brut) },
+      eau: { value: colors.eau.map(brut) },
       f: { value: film.map(brut) },
     }),
     [film],

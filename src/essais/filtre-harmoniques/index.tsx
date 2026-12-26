@@ -1,24 +1,25 @@
-// Essai de l'univers « Air » sur la scène 1 de 01-quinte.
+// Essai du style « Air » sur la scène 1 de 01-quinte.
 // Les quatre ondes existent du début à la fin : on filtre, on n'en ajoute jamais.
 // Sans sous-titres : le texte sera celui de Marc.
-import '../../shared/air/police';
+import '../../shared/text/police';
 import { AbsoluteFill, Audio, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { EpisodeMeta } from '../../shared/episode';
 import { clamp, progress } from '../../shared/lib/anim';
-import { audio } from '../../shared/theme';
-import { GhostyCorps, GhostyVisage, type Expression, type Pose } from '../../shared/air/Ghosty';
-import { isoMatrix } from '../../shared/air/iso';
-import { Ondes } from '../../shared/air/Ondes';
-import { air, police } from '../../shared/air/theme';
-import { Bloc, Boule, SceneIso, TrancheEau } from '../../shared/air/volumes';
+import { GhostyCorps, GhostyVisage, type Expression, type Pose } from '../../shared/ghosty/Ghosty';
+import { NotesMusique } from '../../shared/ghosty/NotesMusique';
+import { isoMatrix } from '../../shared/iso/projection';
+import { Ondes } from '../../shared/decor/Ondes';
+import { audio, colors, police } from '../../shared/theme';
+import { Titre } from '../../shared/text/Titre';
+import { Bloc, Boule, SceneIso, TrancheEau } from '../../shared/iso/volumes';
 import h1 from './audio/h1.wav';
 import h2 from './audio/h2.wav';
 import h3 from './audio/h3.wav';
 import h4 from './audio/h4.wav';
 
 export const meta: EpisodeMeta = {
-  id: 'essai-air',
-  slug: '00-essai-air',
+  id: 'essai-filtre-harmoniques',
+  slug: 'filtre-harmoniques',
   title: 'Essai : une note n’est jamais seule',
   durationInFrames: 360,
   fps: 30,
@@ -35,7 +36,7 @@ const ONDES = [
   { n: 2, amp: 1.5, sound: h2 },
   { n: 3, amp: 1.25, sound: h3 },
   { n: 4, amp: 1.05, sound: h4 },
-].map((o, i) => ({ ...o, at: 2 + i * 4, y: 16.4 - 4 * i, top: 1.6 + 2.6 * i, tons: i % 2 === 0 ? air.socle : air.clair }));
+].map((o, i) => ({ ...o, at: 2 + i * 4, y: 16.4 - 4 * i, top: 1.6 + 2.6 * i, tons: i % 2 === 0 ? colors.socle : colors.clair }));
 
 // Le filtre : ce qu'on laisse passer, et à partir de quand. 0 = toute la note
 const FILTRE = [
@@ -113,40 +114,6 @@ const useGhosty = (frame: number) => {
   return { pose, face, blink, mouth: 0.55 + 0.45 * Math.abs(Math.sin(((frame - CHANT) / 15) * Math.PI)) };
 };
 
-const Notes: React.FC<{ frame: number; x: number; y: number }> = ({ frame, x, y }) => (
-  <>
-    {Array.from({ length: 9 }, (_, i) => {
-      const f = frame - CHANT - 2 - i * 8;
-      if (f < 0 || f > 45) return null;
-      const side = i % 2 === 0 ? -1 : 1;
-      const double = i % 3 === 1;
-      const c = [air.do[1], air.sol[1], air.commun[1], air.bleu][i % 4];
-      const s = interpolate(f, [0, 8, 34, 45], [0, 1, 1, 0], clamp) * (1.15 + (i % 3) * 0.2);
-      return (
-        <g key={i} transform={`translate(${x + side * (150 + (i % 3) * 32 + f * 0.7 + Math.sin(f / 6 + i) * 10)} ${y + 40 - f * 3.4}) rotate(${side * 10 + Math.sin(f / 7) * 12}) scale(${s})`} fill={c} stroke={c}>
-          <ellipse cx={-9} cy={20} rx={11} ry={8} transform="rotate(-20 -9 20)" stroke="none" />
-          <path d={double ? 'M0 18V-24L30 -31V11' : 'M0 18V-26Q4 -14 16 -10'} fill="none" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-          {double ? <ellipse cx={21} cy={13} rx={11} ry={8} transform="rotate(-20 21 13)" stroke="none" /> : null}
-        </g>
-      );
-    })}
-  </>
-);
-
-const Titre: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => (
-  <div style={{ ...police, position: 'absolute', top: 128, width: '100%', textAlign: 'center', color: air.nuit, letterSpacing: '-0.03em' }}>
-    <div style={{ fontSize: 62, color: air.bleu, opacity: progress(frame, 0, 8), marginBottom: 6 }}>Ghost-Note</div>
-    {['Une note n’est', 'jamais seule'].map((t, i) => {
-      const s = spring({ frame: frame - 3 - i * 5, fps, config: { damping: 13, stiffness: 150 } });
-      return (
-        <div key={t} style={{ fontSize: 132, lineHeight: 0.96, color: i ? air.do[1] : undefined, opacity: Math.min(1, s * 2), transform: `translateY(${(1 - s) * 70}px) scale(${0.85 + 0.15 * s})` }}>
-          {t}
-        </div>
-      );
-    })}
-  </div>
-);
-
 export const Episode: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -168,10 +135,10 @@ export const Episode: React.FC = () => {
           o.visible ? (
             <group key={o.n}>
               <Bloc min={[1.2, o.y - 2, -1]} max={[18.8, o.y + 2, o.z]} tons={o.tons} gris={o.gris} />
-              {o.niveau > 0.05 ? <TrancheEau origin={[X0, o.y, o.z]} length={LONGUEUR} halfDepth={1.35} level={o.niveau} modes={o.n} amplitude={o.amplitude} film={air.do} gris={o.gris} /> : null}
+              {o.niveau > 0.05 ? <TrancheEau origin={[X0, o.y, o.z]} length={LONGUEUR} halfDepth={1.35} level={o.niveau} modes={o.n} amplitude={o.amplitude} film={colors.do} gris={o.gris} /> : null}
               {Array.from({ length: o.n - 1 }, (_, k) => {
                 const s = spring({ frame: frame - (o.at + 14 + k * 3), fps, config: { damping: 10, stiffness: 160 } });
-                return <Boule key={k} position={[X0 + (LONGUEUR * (k + 1)) / o.n, o.y + 0.55, o.z + o.niveau + 0.25 + (1 - s) * 5]} radius={0.62 * Math.min(1, s * 1.6)} tons={air.commun} gris={o.gris} />;
+                return <Boule key={k} position={[X0 + (LONGUEUR * (k + 1)) / o.n, o.y + 0.55, o.z + o.niveau + 0.25 + (1 - s) * 5]} radius={0.62 * Math.min(1, s * 1.6)} tons={colors.commun} gris={o.gris} />;
               })}
             </group>
           ) : null,
@@ -180,14 +147,14 @@ export const Episode: React.FC = () => {
       </SceneIso>
       <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
         {etats.map((o) => (
-          <text key={o.n} transform={isoMatrix('droite', 18.8, o.y, o.z - 2.05)} textAnchor="middle" fontSize={58} fill={air.nuit} opacity={progress(frame, o.at + 8, 6) * (1 - 0.72 * o.gris)} style={police}>
+          <text key={o.n} transform={isoMatrix('droite', 18.8, o.y, o.z - 2.05)} textAnchor="middle" fontSize={58} fill={colors.nuit} opacity={progress(frame, o.at + 8, 6) * (1 - 0.72 * o.gris)} style={police}>
             ×{o.n}
           </text>
         ))}
-        {frame > CHANT ? <Notes frame={frame} x={ghosty.pose.x} y={ghosty.pose.y} /> : null}
+        {frame > CHANT ? <NotesMusique frame={frame} from={CHANT} x={ghosty.pose.x} y={ghosty.pose.y} /> : null}
         <GhostyVisage pose={ghosty.pose} expression={ghosty.face} blink={ghosty.blink} mouth={ghosty.mouth} />
       </svg>
-      <Titre frame={frame} fps={fps} />
+      <Titre frame={frame} fps={fps} lignes={['Une note n’est', 'jamais seule']} couleur={colors.do[1]} />
       {ONDES.map((o) => (
         <Audio key={o.n} src={o.sound} volume={(f) => (audio.underVoice / o.n) * passe(o.n, f) * enveloppe(f)} />
       ))}
