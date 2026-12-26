@@ -22,10 +22,10 @@ ghost-note-vulga/
     ├── Root.tsx               ← une <Composition> par module des deux registres
     ├── shared/                ← tout ce qui sert à plusieurs épisodes
     │   ├── theme.ts           ← tokens de la charte (couleurs, police, volumes)
-    │   ├── iso/               ← projection isométrique, Bloc, Boule, TrancheEau
+    │   ├── iso/               ← projection isométrique, Bloc, Boule, TrancheEau, Bassin
     │   ├── decor/             ← Ondes (cercles concentriques)
-    │   ├── ghosty/            ← GhostyCorps, GhostyVisage, NotesMusique
-    │   ├── text/              ← Titre, chargement de la police
+    │   ├── ghosty/            ← Ghosty, ses trajets, NotesMusique
+    │   ├── text/              ← Titre, Titres successifs, chargement de la police
     │   └── lib/               ← animation, fréquences et notes
     ├── episodes/              ← les vidéos à publier
     │   ├── index.ts           ← registre
@@ -70,7 +70,8 @@ Puis une ligne dans le registre, `src/episodes/index.ts` ou `src/essais/index.ts
 ## Conventions techniques
 
 - Format : 1080 × 1920, 30 fps. Timings en frames, relatifs au début de chaque scène.
-- Une scène = un composant dans `scenes/`, monté dans une `<Sequence>`. Les bornes viennent d'un objet `SCENES` en haut de `index.tsx`.
+- Une scène = un composant dans `scenes/`, monté dans une `<Sequence>`. Les bornes viennent d'un objet `SCENES`, dans `scenes.ts`. Le fond et « Ghost-Note » sont posés une fois pour tout l'épisode.
+- **Ghosty** : une liste d'étapes passée à `ghostyA()`. La dernière pose d'une scène est la première de la suivante.
 - **Repère isométrique** : x vers la droite et le bas, y vers la gauche et le bas, z vers le haut. `project()` donne le pixel, `isoMatrix()` pose un texte sur une face.
 - **Volumes** : dans un `<SceneIso>`. Textes et visage de Ghosty dans un SVG par-dessus.
 - **Uniforms des shaders** : les valeurs qui changent à chaque image passent par `uniforms-nom-value={…}`. Modifier l'objet `uniforms` à la main fige l'image au rendu.
