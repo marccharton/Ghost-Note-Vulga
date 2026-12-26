@@ -1,7 +1,9 @@
 # Ghost-Note Vulga : série de vidéos de vulgarisation musicale
 
-Projet Remotion qui produit une série de vidéos verticales courtes (environ 1 minute) pour Ghost-Note, la marque de transmission musicale de Marc Charton.
-**Un dossier = un épisode = une vidéo.** Tous les épisodes partagent la même charte et les mêmes composants.
+Projet Remotion et Three.js qui produit des vidéos verticales courtes (environ 1 minute) pour Ghost-Note, la marque de transmission musicale de Marc Charton.
+**Un dossier = un épisode = une vidéo.** Tous les épisodes partagent la même charte, les mêmes briques et le même personnage, Ghosty.
+
+Le contexte privé, les visuels et les pistes explorées sont dans le dossier Drive du projet (« Ghost-Note Vulga »). Ce qui reste à faire est dans les issues du dépôt.
 
 ## Arborescence
 
@@ -10,48 +12,48 @@ ghost-note-vulga/
 ├── CLAUDE.md                  ← ce fichier, règles du projet
 ├── README.md                  ← mise en route
 ├── charte/
-│   └── CHARTE.md              ← identité visuelle et grammaire d'animation (source de vérité)
+│   ├── CHARTE.md              ← style « Air » : couleurs, formes, mouvement (source de vérité)
+│   ├── GHOSTY.md              ← bible du personnage
+│   └── images/                ← planche d'expressions
+├── public/fonts/              ← police Recursive
 ├── scripts/
-│   └── generate-audio.mjs     ← génère les WAV d'un épisode depuis son audio.config.json
-├── src/
-│   ├── index.ts               ← registerRoot(Root)
-│   ├── Root.tsx               ← enregistre une <Composition> par épisode, depuis le registre
-│   ├── shared/                ← tout ce qui sert à plusieurs épisodes
-│   │   ├── theme.ts           ← tokens de la charte (couleurs, polices, timings)
-│   │   ├── fonts.ts           ← chargement des polices via @remotion/google-fonts
-│   │   ├── film/              ← FilmFrame, FilmStrip, Grain, Vignette, LightLeak, GateWeave
-│   │   ├── text/              ← StepLabel, Title, Caption, SerifNote, LogoMark
-│   │   ├── music/             ← Keyboard, Wave, HarmonicLadder, LadderLink, BeatWave
-│   │   └── lib/               ← draw-on, springs, helpers fréquences/notes
-│   └── episodes/
-│       ├── index.ts           ← registre : liste des épisodes exportés
-│       ├── _template/         ← modèle à copier pour un nouvel épisode
-│       │   ├── storyboard.md
-│       │   └── audio.config.json
-│       └── 01-quinte/
-│           ├── storyboard.md  ← script, voix off, animations scène par scène
-│           ├── audio.config.json
-│           ├── index.tsx      ← export { meta, Episode }
-│           ├── scenes/        ← un fichier par scène (Scene0Accroche.tsx…)
-│           ├── audio/         ← WAV générés + voix off (voix-off.wav)
-│           └── captions.json  ← sous-titres mot par mot (après enregistrement voix)
-└── out/                       ← rendus MP4, un fichier par épisode : out/<slug>.mp4
+│   └── generate-audio.mjs     ← génère les WAV depuis un audio.config.json
+└── src/
+    ├── Root.tsx               ← une <Composition> par module des deux registres
+    ├── shared/                ← tout ce qui sert à plusieurs épisodes
+    │   ├── theme.ts           ← tokens de la charte (couleurs, police, volumes)
+    │   ├── iso/               ← projection isométrique, Bloc, Boule, TrancheEau
+    │   ├── decor/             ← Ondes (cercles concentriques)
+    │   ├── ghosty/            ← GhostyCorps, GhostyVisage, NotesMusique
+    │   ├── text/              ← Titre, chargement de la police
+    │   └── lib/               ← animation, fréquences et notes
+    ├── episodes/              ← les vidéos à publier
+    │   ├── index.ts           ← registre
+    │   ├── _template/         ← modèle à copier
+    │   └── 01-quinte/         ← storyboard, écrans de référence, sons
+    └── essais/                ← tests de style, jamais publiés
+        ├── index.ts           ← registre
+        └── filtre-harmoniques/
 ```
 
 ## Règles de travail
 
-1. **Périmètre strict par épisode.** Quand on travaille sur `src/episodes/<slug>/`, ne modifie aucun autre épisode. Si un composant manque, ajoute-le dans `src/shared/` et signale-le.
-2. **Le storyboard de l'épisode est le cahier des charges.** Timings, textes, voix off et animations viennent de `src/episodes/<slug>/storyboard.md`. En cas de doute, demande plutôt que d'inventer.
-3. **La charte est la seule source de style.** Couleurs, polices, mouvements : `charte/CHARTE.md` et `src/shared/theme.ts`. Aucune couleur en dur dans les scènes.
-4. **Avancer par paliers.** Pour un nouvel épisode : plan d'abord, puis scènes 0 à 2, pause pour validation dans le Studio, puis la suite.
-5. **Composants partagés stables.** Changer l'API d'un composant de `shared/` peut casser les épisodes déjà rendus : vérifie les usages existants avant, et garde la rétrocompatibilité.
+1. **Le texte vient de Marc.** Script, voix off et titres sont écrits avec son vocabulaire et sa pédagogie. Ne jamais inventer une explication : demander.
+2. **Le storyboard validé est le cahier des charges.** Timings, textes et animations viennent de `src/episodes/<slug>/storyboard.md`. Un storyboard marqué « Script à refaire » ne s'anime pas.
+3. **La charte est la seule source de style.** `charte/CHARTE.md` et `src/shared/theme.ts`. Aucune couleur en dur dans les scènes.
+4. **Ghosty suit sa bible.** `charte/GHOSTY.md` : il accompagne, change d'expression, ne cache jamais une information.
+5. **Rester simple.** L'eau est une formule d'onde. Pas de simulation de liquide, pas d'effet gratuit.
+6. **Périmètre strict par épisode.** Quand on travaille sur un épisode, ne modifie aucun autre épisode. Si une brique manque, ajoute-la dans `src/shared/` et signale-le.
+7. **Briques partagées stables.** Avant de changer l'une d'elles, vérifie ses usages.
+8. **Avancer par paliers.** Une scène, une validation, puis la suite.
+9. **Toujours par une PR** vers `main`.
 
-## Contrat d'un épisode
+## Contrat d'un épisode ou d'un essai
 
-Chaque `src/episodes/<slug>/index.tsx` exporte :
+`index.tsx` exporte :
 
 ```ts
-export const meta = {
+export const meta: EpisodeMeta = {
   id: 'quinte',                 // id de composition Remotion (lettres, chiffres, tirets)
   slug: '01-quinte',
   title: 'Pourquoi la quinte sonne bien ?',
@@ -60,32 +62,37 @@ export const meta = {
   width: 1080,
   height: 1920,
 };
-export const Episode: React.FC = () => { /* <Series> ou <Sequence> des scènes */ };
+export const Episode: React.FC = () => { /* <Sequence> des scènes */ };
 ```
 
-`src/episodes/index.ts` importe chaque épisode et l'ajoute au tableau `episodes`. `Root.tsx` boucle dessus pour créer les compositions. Ajouter un épisode = une ligne dans ce registre.
+Puis une ligne dans le registre, `src/episodes/index.ts` ou `src/essais/index.ts`.
 
 ## Conventions techniques
 
-- Format : 1080 × 1920, 30 fps. Les timings du storyboard sont en frames, relatifs au début de chaque scène.
-- Une scène = un composant dans `scenes/`, monté dans une `<Sequence from={…} durationInFrames={…}>`. Les bornes de scène viennent d'un objet `SCENES` en haut de `index.tsx`.
-- Tous les tracés sont en SVG, calculés depuis les vraies fréquences (`F0` défini dans l'épisode). Jamais de path figé copié à la main.
-- Animations : `interpolate` avec `extrapolateLeft/Right: 'clamp'` et `spring` avec les presets de `theme.ts`. Rien ne doit dépendre de `Math.random()` : utiliser `random(seed)` de Remotion pour le grain et le gate weave.
-- Audio : importé par `import x from './audio/do.wav'` puis `<Audio src={x} />`, placé dans la scène concernée.
-- Polices : `@remotion/google-fonts` (Big Shoulders Display, Instrument Sans, Instrument Serif, IBM Plex Mono), chargées dans `shared/fonts.ts`.
+- Format : 1080 × 1920, 30 fps. Timings en frames, relatifs au début de chaque scène.
+- Une scène = un composant dans `scenes/`, monté dans une `<Sequence>`. Les bornes viennent d'un objet `SCENES` en haut de `index.tsx`.
+- **Repère isométrique** : x vers la droite et le bas, y vers la gauche et le bas, z vers le haut. `project()` donne le pixel, `isoMatrix()` pose un texte sur une face.
+- **Volumes** : dans un `<SceneIso>`. Textes et visage de Ghosty dans un SVG par-dessus.
+- **Uniforms des shaders** : les valeurs qui changent à chaque image passent par `uniforms-nom-value={…}`. Modifier l'objet `uniforms` à la main fige l'image au rendu.
+- **Sourdine** : `gris={1}` sur un volume éteint sa couleur sans l'arrêter.
+- Les ondes sont calculées depuis les vraies fréquences ou les vrais rapports. Jamais de tracé copié à la main.
+- Animations : `interpolate` avec `clamp`, ou `spring`. Rien ne dépend de `Math.random()` ni de l'horloge.
 - Texte à l'écran en français, avec les accents.
 
 ## Commandes
 
 ```
-npm run dev                                  # Remotion Studio
-node scripts/generate-audio.mjs 01-quinte    # génère les sons d'un épisode
-npx remotion render quinte out/01-quinte.mp4 # rendu final d'un épisode
+npm run dev                                         # Remotion Studio
+npm run lint                                        # ESLint et TypeScript
+node scripts/generate-audio.mjs filtre-harmoniques  # génère les sons d'un épisode ou d'un essai
+npx remotion render essai-filtre-harmoniques out/essai.mp4
 ```
+
+Sans carte graphique (serveur, cloud, GitHub Actions) : ajouter `--gl=swangle` au rendu.
 
 ## Créer un nouvel épisode
 
 1. Copier `src/episodes/_template/` vers `src/episodes/NN-sujet/`.
-2. Remplir `storyboard.md` et `audio.config.json`.
-3. Ajouter l'épisode au registre `src/episodes/index.ts`.
-4. Demander à Claude : « Génère l'épisode NN-sujet à partir de son storyboard. »
+2. Partir de l'explication dictée par Marc, en tirer le script, le faire valider.
+3. Remplir `storyboard.md` et `audio.config.json`.
+4. Animer scène par scène, puis ajouter l'épisode au registre.

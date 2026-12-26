@@ -1,78 +1,112 @@
-# Charte Ghost-Note Vulga
+# Charte Ghost-Note Vulga · style « Air »
 
-Identité Ghost-Note : sobre, artistique, ambiance studio photo et cinéma, esthétique de pellicule développée. Chaleureux mais classe, jamais terne. Fond noir dominant, couleurs chaudes.
+Source de vérité du style, reprise en code dans `src/shared/theme.ts`. Personnage : `GHOSTY.md`.
+
+Style validé le 26/12/2026. Remplace l'ancien style « pellicule », abandonné.
+
+## L'idée
+
+- **Clair et frais**, ça respire
+- **Isométrique** : des petits blocs qu'on a l'impression de pouvoir prendre en main
+- **L'onde se voit dans l'eau** : le son est une onde, et une onde, ça marche aussi dans l'eau
+- **Chaque concept peut avoir sa représentation** : la base reste commune, la mise en scène change
 
 ## Couleurs
 
-| Token | Hex | Usage |
-|---|---|---|
-| `ink` | `#0E0B09` | Fond principal, noir chaud |
-| `inkGlow` | `#2B1E15` | Centre du vignettage (lumière de projecteur) |
-| `strip` | `#050403` | Bande de pellicule à gauche |
-| `sprocket` | `#2E231B` | Perforations de la pellicule |
-| `paper` | `#F1E6D2` | Texte principal, crème |
-| `gold` | `#E0B35A` | Note de référence (le do de l'épisode 1), mots surlignés, accents |
-| `ember` | `#D9772E` | Deuxième note (le sol), mise en garde, « ça frotte » |
-| `emberLight` | `#F0A060` | Texte orange lisible sur fond noir |
-| `umber` | `#6B4426` | Éléments secondaires, marquages de pellicule |
-| `muted` | `#9C8670` | Texte secondaire |
-| `keyIvory` | `#EFE3CC` | Touches blanches du clavier |
-| `keyEbony` | `#15100C` | Touches noires |
+### Fond et texte
 
-**Rôles des notes.** Dans un épisode, la note de référence est toujours `gold`, la note comparée `ember`, une note « intruse » ou dissonante `paper`. Les liens entre notes communes sont `paper` avec un halo `paper` à 22 % d'opacité.
+| Rôle | Code | Origine |
+|---|---|---|
+| Fond crème | `#F7F4EF` | Matière Sonore |
+| Texte bleu nuit | `#0D1A2E` | Matière Sonore |
+| Bleu signature (Ghost-Note, cercles, eau) | `#0096C7` | Matière Sonore |
+
+### Une couleur fixe par rôle
+
+Trois tons par volume : dessus, face droite, face gauche.
+
+| Rôle | Dessus | Face droite | Face gauche | Origine |
+|---|---|---|---|---|
+| Do, la note de départ (rose) | `#FF7FA0` | `#F21D5E` | `#B01257` | Propre à Ghost-Note Vulga |
+| Sol, la note comparée (violet) | `#B490FF` | `#7B2FFF` | `#4F16BE` | Violet de Matière Sonore |
+| Ce qui est en commun (jaune) | `#FFE680` | `#FFC933` | `#F0A21C` | Propre à Ghost-Note Vulga |
+| La note qui frotte (vert), à confirmer | `#7FE3AE` | `#1FB866` | `#0F7A43` | Vert de Matière Sonore |
+| Autres notes, blocs clairs | `#D5F1F8` | `#A5DDEC` | `#6FC3DB` | Déclinaison du bleu |
+| Socles | `#FFFFFF` | `#E6EDF2` | `#C5D5E0` | Neutre |
+
+### Eau
+
+- **Surface** : `#D9F6FC`, `#A9E6F4`, `#74D0E8`
+- **Couches, de haut en bas** : `#4FC0DF`, `#1FA9D2`, `#0096C7`, `#0079A8`
+- **Fine bande en surface** : la couleur de la note
+
+### En sourdine
+
+- Ce qu'on n'entend pas passe en gris clair, sans disparaître ni s'arrêter
 
 ## Typographie
 
-| Rôle | Police | Réglages |
-|---|---|---|
-| Titres | Big Shoulders Display 800 | Capitales, interlignage 0,94, 120 à 150 px en 1080p |
-| Sous-titres karaoké | Instrument Sans 600 | 50 px, centré, mot actif sur fond `gold` texte `ink` |
-| Annotations | Instrument Serif italique | 50 à 60 px, `gold` ou `emberLight` |
-| Étiquettes, données, Hz | IBM Plex Mono 500 | Capitales, espacement 0,2 em, 24 px |
+- **Recursive**, une seule police
+  - Graisse maximale (1000)
+  - Décontraction à fond (CASL 1)
+  - Droite, jamais penchée
+- **Titres** : environ 130 px, sur deux lignes, centrés, une ligne en couleur
+- **« Ghost-Note »** : toujours visible, au-dessus du titre
+- **Étiquettes** (×1, ×2, do, sol) : posées sur les faces des blocs, en perspective
 
-Les étiquettes d'étape suivent le format `▸ 02 · LA SÉRIE HARMONIQUE`.
+## Formes
 
-## Cadre permanent (FilmFrame)
+- **Vue** : isométrique, angle fixe, sans point de fuite
+- **Aplats nets** : pas de dégradé, pas de contour
+- **Ombres** : lilas, franches, sur le dessus des blocs seulement
+- **Trois matières**
+  - Blocs : pour compter et comparer
+  - Eau : dès qu'on parle d'onde
+  - Bouées jaunes : les points d'une onde qui ne bougent pas
 
-Présent sur toutes les frames de tous les épisodes :
-- Fond `ink` avec vignettage radial : centre `inkGlow` à 55 % / 38 %, bord `ink` à 72 %.
-- Bande de pellicule à gauche, 72 px de large en 1080p, perforations de 28 px tous les 52 px. Les perforations défilent vers le haut à 2 px par frame (le film avance).
-- Marquage vertical sur le bord droit en mono `umber` : `GHOST-NOTE ▸ 400 ▸ <numéro de scène>A`. Le numéro change à chaque scène.
-- Grain : bruit fractal plein cadre, opacité 0,09, mode screen, nouveau motif toutes les 2 frames.
-- Gate weave : léger flottement de toute l'image, 0 à 1,5 px vertical, piloté par `random(seed)`, renouvelé toutes les 3 frames.
-- Logo : rond crème de 36 px + « GHOST-NOTE » en mono, en haut à droite.
-- Marges de contenu : 136 px à gauche (après la pellicule), 88 px à droite, 144 px en haut, 120 px en bas.
+## Mouvement
 
-## Grammaire d'animation
+- **Cercles concentriques en fond**
+  - Ils respirent doucement
+  - Une impulsion part du centre toutes les 3 secondes
+- **Eau** : une formule d'onde qui avance. Pas d'éclaboussures, pas de gouttes, pas de simulation de liquide
+- **Blocs** : ils poussent depuis le sol, avec un léger rebond
+- **Vraies proportions** : les ondes suivent les vrais rapports entre les notes (3 pour 2, ×1, ×2, ×3…). Seule la vitesse est ralentie pour l'œil
+- **Principe du filtre** : tout est là du début à la fin. On n'ajoute rien, on laisse seulement passer ce qu'on veut faire entendre
 
-Les mouvements évoquent la projection et le développement photo, pas l'interface d'application.
+## Proximité avec Matière Sonore
 
-| Nom | Description | Durée |
-|---|---|---|
-| **Allumage projecteur** | Ouverture d'épisode : noir complet, deux flashs d'exposition (opacité 0 → 0,6 → 0,2 → 1), puis le vignettage s'installe | 18 frames |
-| **Révélation** | Entrée d'un titre : chaque ligne monte de 40 px dans un masque, spring `soft` | 14 frames par ligne, décalage 5 |
-| **Développement** | Entrée d'un élément graphique : flou 12 px → 0 et luminosité 0,3 → 1, comme une photo dans le bain | 20 frames |
-| **Tracé** | Ondes, barreaux, liens : `strokeDashoffset` de la longueur totale à 0, easing `out(cubic)` | 20 à 30 frames |
-| **Machine à écrire** | Étiquettes mono : un caractère par frame | variable |
-| **Fuite de lumière** | Transition entre scènes : dégradé `ember` → `gold` qui balaie l'image en diagonale, opacité max 0,35, mode screen | 14 frames, à cheval sur la coupe |
-| **Pulsation** | Mise en avant d'un élément déjà présent : halo `paper` qui s'élargit puis retombe | 12 frames |
-| **Extinction** | Sortie d'un élément : opacité 1 → 0 avec légère montée de 10 px | 10 frames |
+Objectif : qu'on sente un même écosystème, sans confondre les deux.
 
-Springs dans `theme.ts` :
-- `soft` : `{ damping: 200 }` pour les textes.
-- `snap` : `{ damping: 14, stiffness: 180 }` pour les touches de clavier et les barreaux qui s'allument.
+| Repris de Matière Sonore | Propre à Ghost-Note Vulga |
+|---|---|
+| Fond crème, texte bleu nuit | Isométrique, blocs en volume |
+| Bleu signature, violet, vert | Rose du do, jaune du commun |
+| Cercles concentriques, leur respiration | Police Recursive (Matière Sonore est en Gabarito) |
+| L'eau comme matière du son | Ghosty |
 
-Interdits : clignotements, rebonds exagérés, rotations décoratives, zooms rapides. Un seul mouvement principal à la fois à l'écran.
+**À trancher un jour** : le design system de Matière Sonore demande de ne pas mélanger ses codes avec ceux de Ghost-Note. Ici, le rapprochement est voulu : la règle est à assouplir si on le garde.
 
-## Sous-titres
+## À éviter
 
-- Bas d'écran, zone de 240 px au-dessus de la marge basse.
-- Phrase entière affichée, mot actif surligné `gold` sur `ink` avec un léger padding.
-- Avant l'enregistrement de la voix off : timings provisoires répartis uniformément sur la durée de la réplique.
-- Après enregistrement : `captions.json` au format `[{ "word": "Joue", "from": 12, "to": 20 }]` en frames.
+- **Ce qui fait « IA »**
+  - Fond brun avec crème et or
+  - Petites étiquettes façon code
+  - Même gabarit partout, tout empilé à gauche
+  - Dégradé orange et violet sous du verre
+- **Ce qui a été écarté**
+  - Pellicule, ambiance cinéma
+  - Univers sombres, néons, glitch
+  - Esthétique psytrance
+  - Boîte avec le titre écrit sur ses faces
 
 ## Son
 
-- Sons synthétiques : sinus avec harmoniques décroissantes (amplitude 1/n, 8 harmoniques), attaque 10 ms, relâchement 300 ms. Timbre doux, proche d'un orgue de cinéma.
-- Volume des sons : 0,6 quand la voix off parle, 1 sinon.
-- Voix off de Marc posée en dernier sur toute la durée de l'épisode.
+- Sons doux, assez aigus pour un téléphone : un do à 65 Hz y est presque inaudible
+- Volume : 0,6 sous la voix off, 1 sinon
+- Ce qu'on entend et ce qu'on voit en couleur viennent de la même commande
+
+## Format
+
+- Vertical, 1080 × 1920, 30 images par seconde
+- Garder libres le haut et le bas de l'écran, couverts par l'interface d'Instagram

@@ -1,5 +1,5 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
-import { air } from './theme';
+import { colors } from '../theme';
 
 const N = 9;
 const POINTS = 160;
@@ -11,7 +11,7 @@ export const Ondes: React.FC<{ cx: number; cy: number; every?: number }> = ({ cx
   const t = frame / fps;
   const fronts = [0, 1, 2, 3].map((k) => (((frame % every) + k * every) / fps) * 330);
   return (
-    <AbsoluteFill style={{ backgroundColor: air.creme }}>
+    <AbsoluteFill style={{ backgroundColor: colors.creme }}>
       <svg width="100%" height="100%">
         {Array.from({ length: N }, (_, i) => {
           const r = 120 + i * 130;
@@ -23,7 +23,7 @@ export const Ondes: React.FC<{ cx: number; cy: number; every?: number }> = ({ cx
             return `${(cx + q * Math.cos(g)).toFixed(1)} ${(cy + q * Math.sin(g)).toFixed(1)}`;
           }).join('L');
           return (
-            <path key={i} d={`M${d}Z`} fill="none" stroke={air.bleu} strokeWidth={26 * (1 - i / (N + 3)) * (1 + pulse * 0.35)} opacity={(0.27 + pulse * 0.13) * (1 - i / (N + 2))} />
+            <path key={i} d={`M${d}Z`} fill="none" stroke={colors.bleu} strokeWidth={26 * (1 - i / (N + 3)) * (1 + pulse * 0.35)} opacity={(0.27 + pulse * 0.13) * (1 - i / (N + 2))} />
           );
         })}
       </svg>
