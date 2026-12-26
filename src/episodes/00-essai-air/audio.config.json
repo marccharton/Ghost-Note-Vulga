@@ -2,9 +2,37 @@
   "f0": 261.64,
   "sampleRate": 48000,
   "sounds": [
-    { "id": "do", "type": "note", "freqs": [261.64], "duration": 2.2 },
-    { "id": "h2", "type": "sine", "freqs": [523.28], "duration": 1.2 },
-    { "id": "h3", "type": "sine", "freqs": [784.92], "duration": 1.2 },
-    { "id": "h4", "type": "sine", "freqs": [1046.56], "duration": 1.2 }
+    {
+      "id": "h1",
+      "type": "sine",
+      "freqs": [
+        261.64
+      ],
+      "duration": 12.0
+    },
+    {
+      "id": "h2",
+      "type": "sine",
+      "freqs": [
+        523.28
+      ],
+      "duration": 12.0
+    },
+    {
+      "id": "h3",
+      "type": "sine",
+      "freqs": [
+        784.92
+      ],
+      "duration": 12.0
+    },
+    {
+      "id": "h4",
+      "type": "sine",
+      "freqs": [
+        1046.56
+      ],
+      "duration": 12.0
+    }
   ]
 }

@@ -42,6 +42,11 @@ export const SceneIso: React.FC<{ children: React.ReactNode }> = ({ children }) 
   </ThreeCanvas>
 );
 
+// Mise en sourdine : la couleur s'efface vers un gris clair, la forme reste
+const SOURDINE = /* glsl */ `
+  uniform float gris;
+  vec3 sourdine(vec3 c){ float l = dot(c, vec3(.30,.59,.11)); return mix(c, mix(vec3(l), vec3(.90,.89,.87), .62), gris); }`;
+
 const NORMALE = /* glsl */ `
   varying vec3 vN;
   void main() {
@@ -49,10 +54,10 @@ const NORMALE = /* glsl */ `
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }`;
 
-const useTons = (tons: Tons) => useMemo(() => ({ a: { value: brut(tons[0]) }, b: { value: brut(tons[1]) }, c: { value: brut(tons[2]) } }), [tons]);
+const useTons = (tons: Tons) => useMemo(() => ({ a: { value: brut(tons[0]) }, b: { value: brut(tons[1]) }, c: { value: brut(tons[2]) }, gris: { value: 0 } }), [tons]);
 
 // Bloc à trois aplats
-export const Bloc: React.FC<{ min: [number, number, number]; max: [number, number, number]; tons: Tons }> = ({ min, max, tons }) => {
+export const Bloc: React.FC<{ min: [number, number, number]; max: [number, number, number]; tons: Tons; gris?: number }> = ({ min, max, tons, gris = 0 }) => {
   const uniforms = useTons(tons);
   const size = max.map((m, i) => Math.max(0.0001, m - min[i])) as [number, number, number];
   const pos = max.map((m, i) => (m + min[i]) / 2) as [number, number, number];
@@ -62,15 +67,16 @@ export const Bloc: React.FC<{ min: [number, number, number]; max: [number, numbe
       <shaderMaterial
         side={DoubleSide}
         uniforms={uniforms}
+        uniforms-gris-value={gris}
         vertexShader={/* glsl */ `varying vec3 vN; void main(){ vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`}
-        fragmentShader={/* glsl */ `uniform vec3 a,b,c; varying vec3 vN; void main(){ gl_FragColor = vec4(vN.z>.5?a:vN.x>.5?b:c,1.0); }`}
+        fragmentShader={/* glsl */ `${SOURDINE} uniform vec3 a,b,c; varying vec3 vN; void main(){ gl_FragColor = vec4(sourdine(vN.z>.5?a:vN.x>.5?b:c),1.0); }`}
       />
     </mesh>
   );
 };
 
 // Boule en trois tons nets
-export const Boule: React.FC<{ position: [number, number, number]; radius: number; tons: Tons }> = ({ position, radius, tons }) => {
+export const Boule: React.FC<{ position: [number, number, number]; radius: number; tons: Tons; gris?: number }> = ({ position, radius, tons, gris = 0 }) => {
   const uniforms = useTons(tons);
   return (
     <mesh position={position} scale={Math.max(0.0001, radius)}>
@@ -78,9 +84,10 @@ export const Boule: React.FC<{ position: [number, number, number]; radius: numbe
       <shaderMaterial
         side={DoubleSide}
         uniforms={uniforms}
+        uniforms-gris-value={gris}
         vertexShader={NORMALE}
-        fragmentShader={/* glsl */ `uniform vec3 a,b,c; varying vec3 vN;
-          void main(){ float l=dot(normalize(vN),vec3(.45,-.55,.62)); gl_FragColor=vec4(l>.42?a:l>-.12?b:c,1.0); }`}
+        fragmentShader={/* glsl */ `${SOURDINE} uniform vec3 a,b,c; varying vec3 vN;
+          void main(){ float l=dot(normalize(vN),vec3(.45,-.55,.62)); gl_FragColor=vec4(sourdine(l>.42?a:l>-.12?b:c),1.0); }`}
       />
     </mesh>
   );
@@ -94,13 +101,14 @@ type TrancheProps = {
   modes: number; // nombre de ventres
   amplitude: number; // déplacement instantané, signé
   film: Tons; // couleur de la note, en surface
+  gris?: number; // 0 = on l'entend, 1 = en sourdine
 };
 
 // Tranche d'eau : une seule formule, y = A · sin(n·π·x), qui s'amortit vers le fond
-export const TrancheEau: React.FC<TrancheProps> = ({ origin, length, halfDepth, level, modes, amplitude, film }) => {
+export const TrancheEau: React.FC<TrancheProps> = ({ origin, length, halfDepth, level, modes, amplitude, film, gris = 0 }) => {
   const uniforms = useMemo(
     () => ({
-      n: { value: 1 }, amp: { value: 0 }, R: { value: 1 }, len: { value: 1 }, hd: { value: 1 },
+      n: { value: 1 }, amp: { value: 0 }, R: { value: 1 }, len: { value: 1 }, hd: { value: 1 }, gris: { value: 0 },
       eau: { value: air.eau.map(brut) },
       f: { value: film.map(brut) },
     }),
@@ -112,6 +120,7 @@ export const TrancheEau: React.FC<TrancheProps> = ({ origin, length, halfDepth, 
       <shaderMaterial
         side={DoubleSide}
         uniforms={uniforms}
+        uniforms-gris-value={gris}
         uniforms-n-value={modes}
         uniforms-amp-value={amplitude}
         uniforms-R-value={Math.max(0.0001, level)}
@@ -127,6 +136,7 @@ export const TrancheEau: React.FC<TrancheProps> = ({ origin, length, halfDepth, 
             gl_Position = projectionMatrix * modelViewMatrix * vec4(vP.x, vP.y, q.z*(R+h), 1.0);
           }`}
         fragmentShader={/* glsl */ `
+          ${SOURDINE}
           uniform float R,hd; uniform vec3 eau[7]; uniform vec3 f[3];
           varying vec3 vP; varying vec3 vN; varying float vS;
           void main(){
@@ -142,7 +152,7 @@ export const TrancheEau: React.FC<TrancheProps> = ({ origin, length, halfDepth, 
               col = R - vP.z < .42 ? f[1] : u > .8 ? eau[3] : u > .55 ? eau[4] : u > .28 ? eau[5] : eau[6];
               if (vN.x > .5) col *= .9;
             }
-            gl_FragColor = vec4(col, 1.0);
+            gl_FragColor = vec4(sourdine(col), 1.0);
           }`}
       />
     </mesh>
