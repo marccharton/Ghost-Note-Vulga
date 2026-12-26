@@ -8,7 +8,7 @@ L'ancien storyboard reste dans l'historique du dépôt.
 
 Le sol est déjà dans le do.
 
-## Les cinq scènes (67,5 s)
+## Les cinq scènes (70,8 s)
 
 ### 1 · Accroche · 0 à 5,8 s
 
@@ -26,9 +26,9 @@ Le sol est déjà dans le do.
 - **Voix** : « Pars d'un do. 2 fois F, c'est encore un do. 3 fois F, c'est un sol. Donc quand tu joues un do, y a déjà un sol dedans. Le sol, c'est la 3e. Le do juste avant, c'est la 2e. 3 pour 2 : c'est la quinte. Et plus le rapport est simple, plus c'est consonant. »
 - **Image** : un escalier de huit marches, hauteur proportionnelle à la fréquence. Puis deux tours de cubes, 3 pour le sol, 2 pour le do
 
-### 4 · Le glissement · 40,8 à 60,8 s
+### 4 · Le glissement · 40,8 à 64,1 s
 
-- **Voix** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun, elle arrive pas avant la 16e harmonique. Donc ça frotte. Et si tu continues jusqu'au sol, ça retombe en face. »
+- **Voix** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun, elle arrive pas avant la 16e harmonique. Le ratio, c'est 16 pour 15. C'est plus compliqué que 3 pour 2. Donc ça frotte. Et si tu continues jusqu'au sol, ça retombe en face. »
 
 | Temps dans la scène | Image |
 |---|---|
@@ -36,11 +36,13 @@ Le sol est déjà dans le do.
 | 2,6 à 6,6 s | La même sort à côté, tout s'allume en jaune |
 | 6,6 à 9 s | Elle glisse d'un bloc jusqu'au do dièse |
 | 9 à 10,5 s | Pause, ça frotte |
-| 10,5 à 12,8 s | Aller-retour à la 16e du do, 15e du do dièse |
-| 13 à 15 s | Elle glisse jusqu'au sol |
-| 15 à 20 s | Le jaune revient : 3 avec 2, 6 avec 4 |
+| 10,5 à 11,5 s | Montée éclair à la 16e du do, 15e du do dièse |
+| 11,5 à 15,5 s | **Le ratio** : tout passe en gris sauf la note commune. « 16 pour 15 » en cubes, à côté du 3 pour 2 |
+| 15,5 à 16,3 s | Redescente au do dièse |
+| 16,3 à 18,3 s | Elle glisse jusqu'au sol |
+| 18,3 à 23,3 s | Le jaune revient : 3 avec 2, 6 avec 4 |
 
-### 5 · La chute · 60,8 à 67,5 s
+### 5 · La chute · 64,1 à 70,8 s
 
 - **Voix** : « Do et sol sonnent bien ensemble, parce que le sol, en fait, il était déjà dans le do. »
 - **Image** : un gros cube do. Le sol en sort en soulevant le couvercle

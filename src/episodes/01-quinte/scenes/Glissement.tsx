@@ -32,9 +32,11 @@ const T = {
   diese: 270,
   monte: 315, // on va chercher la 16e
   haut: 333,
-  descend: 367,
-  bas: 385,
-  sol: 450,
+  ratio: 346, // l'échelle passe en sourdine, le ratio arrive
+  frotte: 424,
+  descend: 465,
+  bas: 483,
+  sol: 549,
 } as const;
 
 const RANGS = Array.from({ length: 18 }, (_, i) => i + 1);
@@ -62,19 +64,33 @@ const TRAJET: Etape[] = [
   { at: 270, x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
   { at: 314, x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
   { at: 333, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
-  { at: 367, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
-  { at: 385, x: 945, y: 820, tilt: -0.04, ...BRAS.casque, face: 'grimace' },
-  { at: 396, x: 945, y: 820, tilt: -0.04, ...BRAS.casque, face: 'grimace' },
-  { at: 446, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
-  { at: 460, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: 352, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
+  { at: 374, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
+  { at: 418, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
+  { at: 434, x: 945, y: 750, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
+  { at: 495, x: 945, y: 810, tilt: -0.04, ...BRAS.casque, face: 'grimace' },
+  { at: 545, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
+  { at: 559, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
   { at: DUREE, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
 ];
 
 const TITRES: TitreMinute[] = [
   { de: 0, a: 242, lignes: ['Do et do', 'tout tombe en face'], couleur: colors.do[1] },
-  { de: 244, a: 420, lignes: ['Do et do dièse', 'ça frotte'], couleur: colors.frotte[2] },
-  { de: 422, a: DUREE, lignes: ['Do et sol', 'ça retombe en face'], couleur: colors.sol[1] },
+  { de: 244, a: T.ratio, lignes: ['Do et do dièse', 'ça frotte'], couleur: colors.frotte[2] },
+  { de: T.ratio, a: T.frotte, lignes: ['Le ratio', '16 pour 15'], couleur: colors.frotte[2] },
+  { de: T.frotte, a: 519, lignes: ['16 pour 15', 'ça frotte'], couleur: colors.frotte[2] },
+  { de: 521, a: DUREE, lignes: ['Do et sol', 'ça retombe en face'], couleur: colors.sol[1] },
 ];
+
+// Deux ratios en cubes, tous de la même taille : on voit tout de suite lequel est simple
+const CUBE = { demi: 0.75, haut: 0.68, pas: 0.79 };
+const BAS_TOURS = 1600;
+const TOURS = [
+  { sx: 752, cubes: 3, at: T.ratio + 6, tons: colors.sol },
+  { sx: 832, cubes: 2, at: T.ratio + 10, tons: colors.do },
+  { sx: 932, cubes: 16, at: T.ratio + 18, tons: colors.commun },
+  { sx: 1012, cubes: 15, at: T.ratio + 22, tons: colors.commun },
+].map((t) => ({ ...t, x: 17 + (t.sx - 540) / 52, y: 17 - (t.sx - 540) / 52 }));
 
 // Les échelles se perdent sous le titre, en suivant la pente isométrique
 const FONDU_HAUT = 'linear-gradient(210deg, transparent 800px, black 880px)';
@@ -82,7 +98,7 @@ const FONDU_HAUT = 'linear-gradient(210deg, transparent 800px, black 880px)';
 export const Glissement: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sol, DUREE + 10]], tremble: [[T.diese - 4, T.monte], [T.bas - 4, T.bas + 14]], clignements: [58, 170, 415] });
+  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sol, DUREE + 10]], tremble: [[T.diese - 4, T.monte], [T.frotte + 4, T.bas + 14]], clignements: [58, 170, 398, 514] });
 
   // Où en est la deuxième échelle, en demi-tons au-dessus du do
   const decalage = 12 * octaves(config.glissement, frame / fps);
@@ -110,6 +126,8 @@ export const Glissement: React.FC = () => {
   const barreauxA = RANGS.map((n, i) => ({ n, z: altitude(hA[i]), commun: coincide(plusProche(hA[i], hB)) * allume(hA[i]) }));
   const barreauxB = RANGS.map((n, i) => ({ n, z: altitude(hB[i]), commun: coincide(plusProche(hB[i], hA)) * allume(hB[i]) }));
 
+  // pendant le ratio, seule l'harmonique commune reste en couleur
+  const ratio = progress(frame, T.ratio, 8) * (1 - progress(frame, T.descend - 6, 8));
   const visible = (z: number) => z > -14 && z < 48;
   const barreau = (x: number, z: number) => ({ min: [x, Y - DEMI, leve(z)] as [number, number, number], max: [x + LARGEUR, Y + DEMI, leve(z) + EPAISSEUR] as [number, number, number] });
   const montant = (x: number) => <Bloc min={[x - 0.35, Y - 0.35, sol]} max={[x + 0.35, Y + 0.35, leve(altitude(60))]} tons={colors.socle} />;
@@ -121,7 +139,7 @@ export const Glissement: React.FC = () => {
     // au-dessus de 8, les barreaux sont trop serrés pour être numérotés, sauf quand on monte les voir
     const o = (b.n > 8 ? progress(voyage, 0.55, 0.3) : 1) * progress(frame, cote === 'A' ? T.echelle + 14 : T.copieFin - 4, 8);
     return (
-      <text key={cote + b.n} x={px + (cote === 'A' ? -12 : 14)} y={py + (cote === 'A' ? 2 : 4)} textAnchor={cote === 'A' ? 'end' : 'start'} fontSize={38 + 16 * b.commun} fill={colors.nuit} opacity={o} style={police}>
+      <text key={cote + b.n} x={px + (cote === 'A' ? -12 : 14)} y={py + (cote === 'A' ? 2 : 4)} textAnchor={cote === 'A' ? 'end' : 'start'} fontSize={38 + (16 + 26 * ratio) * b.commun} fill={colors.nuit} opacity={o * (1 - ratio * (1 - b.commun))} style={police}>
         ×{b.n}
       </text>
     );
@@ -133,7 +151,7 @@ export const Glissement: React.FC = () => {
     </text>
   );
 
-  const volumeFond = (f: number) => audio.underVoice * 0.55 * interpolate(f, [T.monte, T.haut, T.descend, T.bas], [1, 0.4, 0.4, 1], clamp) * interpolate(f, [DUREE - 40, DUREE - 4], [1, 0], clamp);
+  const volumeFond = (f: number) => audio.underVoice * 0.55 * interpolate(f, [T.monte, T.haut, T.frotte - 4, T.frotte + 6], [1, 0.4, 0.4, 1], clamp) * interpolate(f, [DUREE - 40, DUREE - 4], [1, 0], clamp);
   const tinte = (f: number) => audio.underVoice * 0.5 * Math.exp(-f / 16);
 
   return (
@@ -142,13 +160,31 @@ export const Glissement: React.FC = () => {
         <SceneIso>
           <Bloc min={[-1.6, Y - 2.2, sol - 2.3]} max={[LARGEUR * 2 + 1.6, Y + 2.2, sol]} tons={colors.socle} />
           {montant(0)}
-          {barreauxA.map((b) => (visible(b.z) ? <Bloc key={b.n} {...barreau(0, b.z)} tons={melange(colors.do, colors.commun, b.commun)} /> : null))}
-          {copie > 0 ? barreauxB.map((b) => (visible(b.z) ? <Bloc key={b.n} {...barreau(xCopie, b.z)} tons={melange(tonsB, colors.commun, b.commun)} /> : null)) : null}
+          {barreauxA.map((b) => (visible(b.z) ? <Bloc key={b.n} {...barreau(0, b.z)} tons={melange(colors.do, colors.commun, b.commun)} gris={ratio * (1 - b.commun)} /> : null))}
+          {copie > 0 ? barreauxB.map((b) => (visible(b.z) ? <Bloc key={b.n} {...barreau(xCopie, b.z)} tons={melange(tonsB, colors.commun, b.commun)} gris={ratio * (1 - b.commun)} /> : null)) : null}
           {montant(xDroite)}
+          {ratio > 0
+            ? TOURS.map((t) =>
+                Array.from({ length: t.cubes }, (_, k) => {
+                  const s = spring({ frame: frame - t.at - k * 1.6, fps, config: { damping: 14, stiffness: 170 } }) * progress(ratio, 0, 0.6);
+                  const c = CUBE.demi * Math.min(1, s * 1.3);
+                  const z = (1055 + 34 * 15 - BAS_TOURS) / 30 + k * CUBE.pas;
+                  return c > 0.02 ? <Bloc key={t.sx + '-' + k} min={[t.x - c, t.y - c, z]} max={[t.x + c, t.y + c, z + CUBE.haut]} tons={t.tons} /> : null;
+                }),
+              )
+            : null}
         </SceneIso>
         <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
           {barreauxA.map((b) => etiquette('A', b))}
           {copie > 0 ? barreauxB.map((b) => etiquette('B', b)) : null}
+          {[
+            { texte: '3 pour 2', x: 792, cubes: 3, at: T.ratio + 14 },
+            { texte: '16 pour 15', x: 954, cubes: 16, at: T.ratio + 48 },
+          ].map((e) => (
+            <text key={e.texte} x={e.x} y={BAS_TOURS - 54 - e.cubes * CUBE.pas * 30} textAnchor="middle" fontSize={44} fill={colors.nuit} opacity={ratio * progress(frame, e.at, 6)} style={police}>
+              {e.texte}
+            </text>
+          ))}
           {nom('Do', LARGEUR * 0.5, progress(frame, T.echelle + 10, 8))}
           {nom('Do', LARGEUR * 1.5, progress(frame, T.copieFin - 6, 8) * (1 - progress(versDiese, 0.4, 0.2)))}
           {nom('Do dièse', LARGEUR * 1.5, progress(versDiese, 0.6, 0.3) * (1 - progress(versSol, 0.35, 0.2)))}
