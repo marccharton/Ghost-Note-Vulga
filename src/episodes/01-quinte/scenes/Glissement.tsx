@@ -19,7 +19,7 @@ import commun6 from '../audio/commun6.wav';
 import sonDo from '../audio/do.wav';
 import sonGlissement from '../audio/glissement.wav';
 
-export const DUREE = 840;
+export const DUREE = 708;
 
 // Repères de la scène, en frames
 const T = {
@@ -31,11 +31,10 @@ const T = {
   dieseDebut: 198,
   diese: 270,
   monte: 390, // on va chercher la 16e
-  haut: 462,
-  descend: 540,
-  bas: 592,
-  solDebut: 606,
-  sol: 690,
+  haut: 408,
+  descend: 442,
+  bas: 460,
+  sol: 558,
 } as const;
 
 const RANGS = Array.from({ length: 18 }, (_, i) => i + 1);
@@ -63,17 +62,15 @@ const TRAJET: Etape[] = [
   { at: 252, x: 945, y: 780, tilt: 0.06, left: [-4.6, -2.6], right: [4.6, -2.6], face: 'pense' },
   { at: 272, x: 945, y: 800, tilt: -0.06, left: [-4.3, 0.5], right: [4.3, 0.5], face: 'grimace' },
   { at: 388, x: 945, y: 800, tilt: -0.06, left: [-4.3, 0.5], right: [4.3, 0.5], face: 'grimace' },
-  { at: 420, x: 945, y: 690, tilt: 0, left: [-5, 1.4], right: [4.6, -2.6], face: 'pense' },
-  { at: 456, x: 945, y: 730, tilt: 0.05, left: [-5.8, -0.6], right: [4.6, -2.6], face: 'pense' },
-  { at: 474, x: 945, y: 790, tilt: 0.08, left: [-6, -1.2], right: [4.8, 1.2], face: 'surpris' },
-  { at: 536, x: 945, y: 790, tilt: 0.08, left: [-6, -1.2], right: [4.8, 1.2], face: 'surpris' },
-  { at: 590, x: 945, y: 940, tilt: -0.04, left: [-4.3, 0.5], right: [4.3, 0.5], face: 'grimace' },
-  { at: 612, x: 945, y: 940, tilt: -0.04, left: [-4.3, 0.5], right: [4.3, 0.5], face: 'grimace' },
-  { at: 684, x: 945, y: 800, tilt: 0.04, left: [-5, 1], right: [5, 1], face: 'ecoute' },
-  { at: 700, x: 945, y: 800, tilt: 0.08, left: [-5.4, 0.8], right: [4.7, 1.8], face: 'chante' },
-  { at: 840, x: 945, y: 800, tilt: 0.08, left: [-5.4, 0.8], right: [4.7, 1.8], face: 'chante' },
+  { at: 408, x: 945, y: 760, tilt: 0.08, left: [-6, -1.2], right: [4.8, 1.2], face: 'surpris' },
+  { at: 442, x: 945, y: 760, tilt: 0.08, left: [-6, -1.2], right: [4.8, 1.2], face: 'surpris' },
+  { at: 460, x: 945, y: 820, tilt: -0.04, left: [-4.3, 0.5], right: [4.3, 0.5], face: 'grimace' },
+  { at: 482, x: 945, y: 820, tilt: -0.04, left: [-4.3, 0.5], right: [4.3, 0.5], face: 'grimace' },
+  { at: 552, x: 945, y: 800, tilt: 0.04, left: [-5, 1], right: [4.7, 1], face: 'ecoute' },
+  { at: 568, x: 945, y: 800, tilt: 0.08, left: [-5.4, 0.8], right: [4.7, 1.8], face: 'chante' },
+  { at: 708, x: 945, y: 800, tilt: 0.08, left: [-5.4, 0.8], right: [4.7, 1.8], face: 'chante' },
 ];
-const CLIGNEMENTS = [58, 170, 330, 510, 650];
+const CLIGNEMENTS = [58, 170, 330, 520];
 
 const useGhosty = (frame: number) => {
   const at = TRAJET.map((e) => e.at);
@@ -108,8 +105,8 @@ const useGhosty = (frame: number) => {
 
 const TITRES: { de: number; a: number; lignes: [string, string]; couleur: string }[] = [
   { de: 0, a: 236, lignes: ['Do et do', 'tout tombe en face'], couleur: colors.do[1] },
-  { de: 244, a: 652, lignes: ['Do et do dièse', 'ça frotte'], couleur: colors.frotte[2] },
-  { de: 660, a: DUREE + 20, lignes: ['Do et sol', 'ça retombe en face'], couleur: colors.sol[1] },
+  { de: 244, a: 520, lignes: ['Do et do dièse', 'ça frotte'], couleur: colors.frotte[2] },
+  { de: 528, a: DUREE + 20, lignes: ['Do et sol', 'ça retombe en face'], couleur: colors.sol[1] },
 ];
 
 // Les échelles se perdent sous le titre, en suivant la pente isométrique
@@ -206,8 +203,8 @@ export const Glissement: React.FC = () => {
       </AbsoluteFill>
       <Audio src={sonDo} volume={(f) => volumeFond(f) * progress(f, T.son, 3)} />
       <Audio src={sonGlissement} volume={(f) => volumeFond(f) * progress(f, T.copieFin - 6, 8)} />
-      <Sequence from={T.haut + 6} layout="none">
-        <Audio src={commun16} volume={(f) => tinte(f) * 0.35} />
+      <Sequence from={T.haut - 3} layout="none">
+        <Audio src={commun16} volume={(f) => tinte(f) * 0.2} />
       </Sequence>
       <Sequence from={T.sol} layout="none">
         <Audio src={commun3} volume={tinte} />
