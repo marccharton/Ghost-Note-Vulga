@@ -8,7 +8,7 @@ L'ancien storyboard reste dans l'historique du dépôt.
 
 Le sol est déjà dans le do.
 
-## Les cinq scènes (70,8 s)
+## Les cinq scènes (73 s)
 
 ### 1 · Accroche · 0 à 5,8 s
 
@@ -26,9 +26,9 @@ Le sol est déjà dans le do.
 - **Voix** : « Pars d'un do. 2 fois F, c'est encore un do. 3 fois F, c'est un sol. Donc quand tu joues un do, y a déjà un sol dedans. Le sol, c'est la 3e. Le do juste avant, c'est la 2e. 3 pour 2 : c'est la quinte. Et plus le rapport est simple, plus c'est consonant. »
 - **Image** : un escalier de huit marches, hauteur proportionnelle à la fréquence. Puis deux tours de cubes, 3 pour le sol, 2 pour le do
 
-### 4 · Le glissement · 40,8 à 64,1 s
+### 4 · Le glissement · 40,8 à 66,3 s
 
-- **Voix** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun, elle arrive pas avant la 16e harmonique. Le ratio, c'est 16 pour 15. C'est plus compliqué que 3 pour 2. Donc ça frotte. Et si tu continues jusqu'au sol, ça retombe en face. »
+- **Voix** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun, elle arrive pas avant la 16e harmonique. Le ratio, c'est 16 pour 15. C'est plus compliqué que 3 pour 2. Donc ça frotte. Et si tu continues jusqu'au sol, 3 pour 2, ça retombe en face. Et en plus, do et sol s'entrecoupent à plein de fréquences. »
 
 | Temps dans la scène | Image |
 |---|---|
@@ -40,9 +40,10 @@ Le sol est déjà dans le do.
 | 11,5 à 15,5 s | **Le ratio** : tout passe en gris sauf la note commune. « 16 pour 15 » en cubes, à côté du 3 pour 2 |
 | 15,5 à 16,3 s | Redescente au do dièse |
 | 16,3 à 18,3 s | Elle glisse jusqu'au sol |
-| 18,3 à 23,3 s | Le jaune revient : 3 avec 2, 6 avec 4 |
+| 18,3 à 20 s | Le jaune revient : 3 avec 2, 6 avec 4 |
+| 20 à 25,5 s | On recule, les deux échelles entières. Les lignes communes s'allument une par une, chacune avec sa note : ×3, ×6, ×9, ×12, ×15, ×18 du do |
 
-### 5 · La chute · 64,1 à 70,8 s
+### 5 · La chute · 66,3 à 73 s
 
 - **Voix** : « Do et sol sonnent bien ensemble, parce que le sol, en fait, il était déjà dans le do. »
 - **Image** : un gros cube do. Le sol en sort en soulevant le couvercle
