@@ -2,9 +2,34 @@
 
 > **Script à refaire.** Textes, voix, titres et ordre des scènes ci-dessous sont l'ancienne version. Ne pas les animer : attendre le script écrit avec les mots de Marc (issue #1).
 >
+> **Exception : la scène du glissement est validée et animée** (`scenes/Glissement.tsx`). Elle remplace « notes en commun » et « frottement ».
+>
 > **Style à jour.** Les visuels de référence sont dans `ecrans/`, un par scène. Ils remplacent les descriptions visuelles ci-dessous, écrites pour l'ancien style.
 >
 > **Décision pour la scène 1** : les quatre harmoniques sont visibles du début à la fin. On filtre celle qu'on écoute, les autres passent en gris. Voir `src/essais/filtre-harmoniques/`.
+
+## Scène du glissement (28 s)
+
+**Principe, de Marc** : on met deux fois les harmoniques du do côte à côte, puis on glisse la deuxième échelle vers le do dièse, et enfin vers le sol.
+
+| Temps | Image | Son |
+|---|---|---|
+| 0 à 2,6 s | L'échelle du do, barreaux numérotés ×1, ×2, ×3… | Do seul |
+| 2,6 à 6,6 s | La même échelle sort à côté, tout s'allume en jaune | Do et do |
+| 6,6 à 9 s | Elle glisse d'un bloc jusqu'au do dièse, le jaune s'éteint | Le frottement s'installe |
+| 9 à 13 s | Pause : chaque barreau est juste à côté de l'autre | Ça frotte |
+| 13 à 19,7 s | On monte jusqu'au premier point commun : 16e du do, 15e du do dièse | Fond baissé, la note commune tinte |
+| 20,2 à 23 s | Elle glisse jusqu'au sol | Le frottement se défait |
+| 23 à 28 s | Le jaune revient : 3 avec 2, 6 avec 4 | Do et sol, les notes communes tintent |
+
+**Voix, à enregistrer par Marc** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. Elles sont juste à côté, mais y en a plus une en commun. Pour en retrouver une, faut monter jusqu'à la 16e. Donc ça frotte. Et si tu continues jusqu'au sol, ça retombe en face. »
+
+**Règles**
+
+- Hauteur des barreaux en demi-tons, donc l'échelle glisse d'un bloc
+- Rapports exacts : 16 pour 15, 3 pour 2. Le jaune est calculé, jamais posé à la main
+- Image et son lisent le même glissement, dans `audio.config.json`
+- Les durées se recaleront sur la voix
 
 | | |
 |---|---|

@@ -59,6 +59,7 @@ const useTons = (tons: Tons) => useMemo(() => ({ a: { value: brut(tons[0]) }, b:
 // Bloc à trois aplats
 export const Bloc: React.FC<{ min: [number, number, number]; max: [number, number, number]; tons: Tons; gris?: number }> = ({ min, max, tons, gris = 0 }) => {
   const uniforms = useTons(tons);
+  const [a, b, c] = tons.map(brut); // relus à chaque image : la couleur d'un bloc peut évoluer
   const size = max.map((m, i) => Math.max(0.0001, m - min[i])) as [number, number, number];
   const pos = max.map((m, i) => (m + min[i]) / 2) as [number, number, number];
   return (
@@ -67,6 +68,9 @@ export const Bloc: React.FC<{ min: [number, number, number]; max: [number, numbe
       <shaderMaterial
         side={DoubleSide}
         uniforms={uniforms}
+        uniforms-a-value={a}
+        uniforms-b-value={b}
+        uniforms-c-value={c}
         uniforms-gris-value={gris}
         vertexShader={/* glsl */ `varying vec3 vN; void main(){ vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`}
         fragmentShader={/* glsl */ `${SOURDINE} uniform vec3 a,b,c; varying vec3 vN; void main(){ gl_FragColor = vec4(sourdine(vN.z>.5?a:vN.x>.5?b:c),1.0); }`}

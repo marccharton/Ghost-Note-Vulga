@@ -4,6 +4,7 @@
 // Types de sons :
 //   "note" : chaque fréquence avec 8 harmoniques d'amplitude 1/n (timbre doux)
 //   "sine" : sinus pur, pour isoler une harmonique
+//   "glissement" : une note qui suit config.glissement, la même liste d'étapes que l'image
 // Enveloppe : attaque 10 ms, relâchement 300 ms. Sortie mono 16 bits.
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -28,6 +29,16 @@ const outDir = join(episodeDir, 'audio');
 mkdirSync(outDir, { recursive: true });
 
 const HARMONICS = 8;
+
+// Hauteur du glissement en octaves au temps t. Même formule que src/shared/lib/glissement.ts
+function octaves(etapes, t) {
+  const v = etapes.map((e) => Math.log2(e.rapport[0] / e.rapport[1]));
+  const i = etapes.findIndex((e) => e.t > t);
+  if (i === 0) return v[0];
+  if (i < 0) return v[v.length - 1];
+  const u = (t - etapes[i - 1].t) / (etapes[i].t - etapes[i - 1].t);
+  return v[i - 1] + (v[i] - v[i - 1]) * (0.5 - 0.5 * Math.cos(Math.PI * u));
+}
 const ATTACK = 0.01;
 const RELEASE = 0.3;
 
@@ -35,7 +46,11 @@ function render(sound) {
   const length = Math.round(sound.duration * sampleRate);
   const data = new Float32Array(length);
   const partials = [];
-  for (const f of sound.freqs) {
+  const phases = sound.type === 'glissement' ? new Float64Array(length) : null;
+  if (phases) {
+    for (let i = 1; i < length; i++) phases[i] = phases[i - 1] + (config.f0 * 2 ** octaves(config.glissement, i / sampleRate)) / sampleRate;
+  }
+  for (const f of phases ? [1] : sound.freqs) {
     if (sound.type === 'sine') {
       partials.push({ freq: f, amp: 1 });
     } else {
@@ -45,7 +60,7 @@ function render(sound) {
   for (let i = 0; i < length; i++) {
     const t = i / sampleRate;
     let v = 0;
-    for (const p of partials) v += p.amp * Math.sin(2 * Math.PI * p.freq * t);
+    for (const p of partials) v += p.amp * Math.sin(2 * Math.PI * p.freq * (phases ? phases[i] : t));
     const env = Math.min(1, t / ATTACK, (sound.duration - t) / RELEASE);
     data[i] = v * Math.max(0, env);
   }
