@@ -3,6 +3,7 @@
 // Le jaune n'est jamais posé à la main : il s'allume quand deux harmoniques coïncident vraiment.
 import { AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import config from '../audio.config.json';
+import type { Echo } from '../../../shared/decor/Eau';
 import { GhostyEnVol } from '../../../shared/ghosty/GhostyEnVol';
 import { BRAS, ghostyA, type Etape } from '../../../shared/ghosty/trajet';
 import { isoMatrix, project } from '../../../shared/iso/projection';
@@ -28,38 +29,54 @@ import { GLISSEMENT, enregistrement } from '../voix';
 const { from, durationInFrames: DUREE } = SCENES.glissement;
 
 // Le glissement s'entend : il se joue donc entre deux phrases, aux temps d'audio.config.json
+const N = GLISSEMENT.note;
 const G = config.glissement.map((e) => Math.round(e.t * 30));
+if (G[0] !== N('versDiese').de + 8 || G[2] !== N('versSol').de + 4) throw new Error(`Glissements à recaler dans audio.config.json : ${N('versDiese').de + 8} et ${N('versSol').de + 4}`);
 // Les moments où chaque mot est dit
-const v = (s: number) => dit(GLISSEMENT, s);
+const v = (s: number) => dit(GLISSEMENT.phrases, s);
 const T = {
   echelle: 4,
-  copie: v(2.1), // la deuxième échelle sort de la première
-  copieFin: v(3.4),
-  liens: v(4.28), // tout tombe en face
+  copie: v(2.36), // la deuxième échelle sort de la première
+  copieFin: v(3.82),
+  liens: v(4.82), // tout tombe en face
   diese: G[1],
-  monte: v(15.3), // on va chercher la 16e
-  haut: v(16.5),
-  ratio: v(19.52), // l'échelle passe en sourdine, le ratio arrive
-  seize: v(20.84),
-  trois: v(25.75),
-  frotte: v(27.04),
-  descend: 837,
-  bas: 855,
+  monte: v(17.21), // on va chercher la 16e
+  haut: v(18.56),
+  ratio: v(21.96), // l'échelle passe en sourdine, le ratio arrive
+  seize: v(23.45),
+  trois: v(28.97),
+  frotte: v(30.42),
+  descend: N('frotte').de,
+  bas: N('frotte').de + 18,
   sol: G[3],
-  recul: v(38.98), // on voit les deux échelles en entier
-  serie: 1311, // les harmoniques communes s'allument une par une
-  final: 1368,
+  recul: v(43.85), // on voit les deux échelles en entier
+  serie: N('serie').de, // les harmoniques communes s'allument une par une
+  final: N('fin').de,
 };
 // Ce qu'on entend, dans les blancs de la voix. `copie` : la deuxième note joue aussi
 const ECOUTES = [
-  { de: 50, a: 82, volume: 0.35, copie: false },
-  { de: 196, a: 230, volume: 0.18, copie: true },
-  { de: 338, a: 449, volume: 0.25, copie: true },
-  { de: 837, a: 885, volume: 0.25, copie: true },
-  { de: 941, a: 1043, volume: 0.25, copie: true },
-  { de: 1149, a: 1188, volume: 0.25, copie: true },
-  { de: T.serie, a: T.final, volume: 0.1, copie: true },
-  { de: T.final, a: DUREE - 2, volume: 0.25, copie: true },
+  { ...N('do'), volume: 0.35, copie: false },
+  { ...N('unisson'), volume: 0.18, copie: true },
+  { ...N('versDiese'), volume: 0.25, copie: true },
+  { ...N('frotte'), volume: 0.25, copie: true },
+  { ...N('versSol'), volume: 0.25, copie: true },
+  { ...N('quinte'), volume: 0.25, copie: true },
+  { ...N('serie'), a: T.final, volume: 0.1, copie: true },
+  { ...N('fin'), volume: 0.25, copie: true },
+];
+// L'eau du fond : calme tant que les deux notes s'accordent, hachée dès que la deuxième se décale
+export const ECHOS: Echo[] = [
+  N('do'),
+  N('unisson'),
+  { de: N('versDiese').de, a: G[0] + 8 },
+  { de: G[0] + 8, a: N('versDiese').a, frotte: true },
+  { ...N('seize'), serre: 4, force: 0.8 },
+  { ...N('frotte'), frotte: true },
+  { de: N('versSol').de, a: G[3] - 6, frotte: true },
+  { de: G[3] - 6, a: N('versSol').a },
+  N('quinte'),
+  { ...N('serie'), serre: 3, force: 0.7 },
+  N('fin'),
 ];
 const ecoute = (f: number, copie: boolean) => {
   const e = ECOUTES.find((k) => f >= k.de && f < k.a);
@@ -89,19 +106,19 @@ const coincide = (ecart: number) => interpolate(Math.abs(ecart), [0.015, 0.06], 
 
 const TRAJET: Etape[] = [
   { at: 0, x: 945, y: 830, tilt: 0.04, ...BRAS.repos, face: 'montre' },
-  { at: 40, x: 945, y: 800, tilt: 0.05, ...BRAS.repos, face: 'montre' },
-  { at: 52, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
-  { at: 80, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
+  { at: N('do').de - 10, x: 945, y: 800, tilt: 0.05, ...BRAS.repos, face: 'montre' },
+  { at: N('do').de + 2, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
+  { at: N('do').a, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
   { at: T.copie + 12, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
   { at: T.liens, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
   { at: T.liens + 18, x: 945, y: 800, tilt: 0, ...BRAS.enAir, face: 'content' },
-  { at: 226, x: 945, y: 800, tilt: 0, ...BRAS.enAir, face: 'content' },
-  { at: 246, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 334, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 354, x: 945, y: 780, tilt: 0.06, ...BRAS.repos, face: 'pense' },
+  { at: N('unisson').a, x: 945, y: 800, tilt: 0, ...BRAS.enAir, face: 'content' },
+  { at: N('unisson').a + 20, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: N('versDiese').de - 4, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: G[0] + 8, x: 945, y: 780, tilt: 0.06, ...BRAS.repos, face: 'pense' },
   { at: T.diese - 18, x: 945, y: 780, tilt: 0.06, ...BRAS.repos, face: 'pense' },
   { at: T.diese, x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
-  { at: v(12.7), x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
+  { at: v(14.29), x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
   { at: T.monte - 10, x: 945, y: 800, tilt: 0.05, ...BRAS.repos, face: 'pense' },
   { at: T.monte, x: 945, y: 800, tilt: 0.05, ...BRAS.repos, face: 'pense' },
   { at: T.haut, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
@@ -109,18 +126,18 @@ const TRAJET: Etape[] = [
   { at: T.seize, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
   { at: T.frotte - 4, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
   { at: T.frotte + 10, x: 945, y: 760, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
-  { at: 882, x: 945, y: 810, tilt: -0.04, ...BRAS.casque, face: 'grimace' },
-  { at: 900, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 938, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 956, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
+  { at: N('frotte').a - 2, x: 945, y: 810, tilt: -0.04, ...BRAS.casque, face: 'grimace' },
+  { at: N('frotte').a + 16, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: N('versSol').de - 3, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: N('versSol').de + 15, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
   { at: T.sol - 6, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
   { at: T.sol + 8, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
-  { at: 1038, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
-  { at: 1054, x: 945, y: 800, tilt: 0.05, ...BRAS.enAir, face: 'content' },
-  { at: 1143, x: 945, y: 800, tilt: 0.05, ...BRAS.enAir, face: 'content' },
-  { at: 1155, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
-  { at: 1184, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
-  { at: 1204, x: 945, y: 800, tilt: 0.05, ...BRAS.montreGauche, face: 'montre' },
+  { at: N('versSol').a - 2, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('versSol').a + 14, x: 945, y: 800, tilt: 0.05, ...BRAS.enAir, face: 'content' },
+  { at: N('quinte').de - 6, x: 945, y: 800, tilt: 0.05, ...BRAS.enAir, face: 'content' },
+  { at: N('quinte').de + 6, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('quinte').a - 1, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('quinte').a + 14, x: 945, y: 800, tilt: 0.05, ...BRAS.montreGauche, face: 'montre' },
   { at: T.recul, x: 945, y: 800, tilt: 0.05, ...BRAS.montreGauche, face: 'montre' },
   { at: T.serie - 30, x: 945, y: 1210, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
   { at: T.serie, x: 945, y: 1210, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
@@ -131,18 +148,18 @@ const TRAJET: Etape[] = [
 
 const TITRES: TitreMinute[] = [
   { s: 0, lignes: ['Les harmoniques', 'du do'], couleur: colors.do[1] },
-  { s: 2, lignes: ['À côté', 'les mêmes'], couleur: colors.do[1] },
-  { s: 4.28, lignes: ['Do et do', 'tout tombe en face'], couleur: colors.do[1] },
-  { s: 7.08, lignes: ['On glisse', 'jusqu’au do dièse'], couleur: colors.frotte[2] },
-  { s: 11.22, lignes: ['Les harmoniques', 'se décalent'], couleur: colors.frotte[2] },
-  { s: 14.18, lignes: ['La 1re en commun', 'à la 16e'], couleur: colors.frotte[2] },
-  { s: 19.52, lignes: ['Le ratio', '16 pour 15'], couleur: colors.frotte[2] },
-  { s: 24.98, lignes: ['Plus compliqué', 'que 3 pour 2'], couleur: colors.frotte[2] },
-  { s: 27.04, lignes: ['Et donc', 'ça frotte'], couleur: colors.frotte[2] },
-  { s: 30.28, lignes: ['On continue', 'jusqu’au sol'], couleur: colors.sol[1] },
-  { s: 32.38, lignes: ['3 pour 2', 'ça retombe en face'], couleur: colors.sol[1] },
-  { s: 36.48, lignes: ['Do et sol', 'ça ne frotte plus'], couleur: colors.sol[1] },
-  { s: 38.14, lignes: ['Do et sol', 's’entrecoupent'], couleur: colors.sol[1] },
+  { s: 2.25, lignes: ['À côté', 'les mêmes'], couleur: colors.do[1] },
+  { s: 4.82, lignes: ['Do et do', 'tout tombe en face'], couleur: colors.do[1] },
+  { s: 7.96, lignes: ['On glisse', 'jusqu’au do dièse'], couleur: colors.frotte[2] },
+  { s: 12.62, lignes: ['Les harmoniques', 'se décalent'], couleur: colors.frotte[2] },
+  { s: 15.95, lignes: ['La 1re en commun', 'à la 16e'], couleur: colors.frotte[2] },
+  { s: 21.96, lignes: ['Le ratio', '16 pour 15'], couleur: colors.frotte[2] },
+  { s: 28.1, lignes: ['Plus compliqué', 'que 3 pour 2'], couleur: colors.frotte[2] },
+  { s: 30.42, lignes: ['Et donc', 'ça frotte'], couleur: colors.frotte[2] },
+  { s: 34.06, lignes: ['On continue', 'jusqu’au sol'], couleur: colors.sol[1] },
+  { s: 36.43, lignes: ['3 pour 2', 'ça retombe en face'], couleur: colors.sol[1] },
+  { s: 41.04, lignes: ['Do et sol', 'ça ne frotte plus'], couleur: colors.sol[1] },
+  { s: 42.91, lignes: ['Do et sol', 's’entrecoupent'], couleur: colors.sol[1] },
 ].map(({ s, lignes, couleur }, i, tous) => ({ de: i ? v(s) - 2 : 0, a: i + 1 < tous.length ? v(tous[i + 1].s) - 2 : DUREE, lignes: lignes as [string, string], couleur }));
 
 // Deux ratios en cubes, tous de la même taille : on voit tout de suite lequel est simple
@@ -161,7 +178,7 @@ const fonduHaut = (recul: number) => `linear-gradient(210deg, transparent ${800 
 export const Glissement: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sol, 1042], [1147, 1189], [T.final, DUREE + 10]], tremble: [[T.diese - 4, 450], [T.frotte, 886]], clignements: [40, 120, 290, 480, 590, 700, 910, 1080, 1260] });
+  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sol, N('versSol').a], [N('quinte').de - 2, N('quinte').a + 2], [T.final, DUREE + 10]], tremble: [[T.diese - 4, N('versDiese').a], [T.frotte, N('frotte').a]], clignements: [50, 140, 300, 520, 640, 760, 1000, 1150, 1330] });
 
   // Où en est la deuxième échelle, en demi-tons au-dessus du do
   const decalage = 12 * octaves(config.glissement, frame / fps);
@@ -266,10 +283,10 @@ export const Glissement: React.FC = () => {
       </AbsoluteFill>
       <GhostyEnVol frame={frame} etat={ghosty} notes={[T.sol, T.final]} />
       <Titres frame={frame} titres={TITRES} />
-      <Voix src={enregistrement('4-glissement-traitee')} phrases={GLISSEMENT} />
+      <Voix src={enregistrement('4-glissement-traitee')} phrases={GLISSEMENT.phrases} />
       <Audio src={sonDo} volume={(f) => ecoute(f, false)} />
       <Audio src={sonGlissement} volume={(f) => ecoute(f, true)} />
-      <Sequence from={603} durationInFrames={29} layout="none">
+      <Sequence from={N('seize').de} durationInFrames={29} layout="none">
         <Audio src={commun16} volume={(f) => tinte(f) * 0.6} />
       </Sequence>
       <Sequence from={T.sol} durationInFrames={29} layout="none">

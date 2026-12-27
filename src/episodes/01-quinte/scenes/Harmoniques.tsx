@@ -1,6 +1,7 @@
 // « Un son, c'est une onde. Mais ce n'est pas juste une onde. »
 // Les quatre ondes sont là du début à la fin : on filtre, on n'en ajoute jamais.
 import { AbsoluteFill, Audio, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { Echo } from '../../../shared/decor/Eau';
 import { GhostyEnVol } from '../../../shared/ghosty/GhostyEnVol';
 import { BRAS, ghostyA, type Etape } from '../../../shared/ghosty/trajet';
 import { isoMatrix } from '../../../shared/iso/projection';
@@ -29,8 +30,8 @@ const ONDES = [
 ].map((o, i) => ({ ...o, at: i * 3, y: 16.4 - 4 * i, top: 1.6 + 2.6 * i, tons: i % 2 === 0 ? colors.socle : colors.clair }));
 
 // Les moments où chaque mot est dit
-const v = (s: number) => dit(HARMONIQUES, s);
-const T = { onde: v(0.96), mais: v(2.4), autres: v(5.7), multiples: v(7), fondamentale: v(9.9), f2: v(13.1), f3: v(14.4), f4: v(15.75), ces: v(18.7), appelle: v(19.6), sonTout: 733 };
+const v = (s: number) => dit(HARMONIQUES.phrases, s);
+const T = { onde: v(1.08), mais: v(2.7), autres: v(6.41), multiples: v(7.88), fondamentale: v(11.14), f2: v(14.74), f3: v(16.2), f4: v(17.72), ces: v(21.04), appelle: v(22.05), sonTout: HARMONIQUES.note('fin').de };
 
 // Le filtre : ce qu'on met en couleur, et à partir de quand. 0 = toute la note
 const FILTRE = [
@@ -44,14 +45,16 @@ const FILTRE = [
 ];
 // Ce qu'on entend, dans les blancs de la voix
 const SONS = [
-  { de: 52, a: 87, solo: 1 },
-  { de: 280, a: 327, solo: 0 },
-  { de: 404, a: 434, solo: 1 },
-  { de: 478, a: 507, solo: 2 },
-  { de: 539, a: 567, solo: 3 },
-  { de: 618, a: 649, solo: 4 },
-  { de: T.sonTout, a: DUREE - 2, solo: 0 },
+  { ...HARMONIQUES.note('f'), solo: 1 },
+  { ...HARMONIQUES.note('tout'), solo: 0 },
+  { ...HARMONIQUES.note('f1'), solo: 1 },
+  { ...HARMONIQUES.note('f2'), solo: 2 },
+  { ...HARMONIQUES.note('f3'), solo: 3 },
+  { ...HARMONIQUES.note('f4'), solo: 4 },
+  { ...HARMONIQUES.note('fin'), solo: 0 },
 ];
+// Dans l'eau du fond : une onde par harmonique, de plus en plus serrée. La note entière en mélange deux
+export const ECHOS: Echo[] = SONS.flatMap(({ de, a, solo }): Echo[] => (solo ? [{ de, a, serre: solo }] : [{ de, a, force: 0.8 }, { de, a, force: 0.45, serre: 3 }]));
 // 1 = l'onde passe, 0 = elle est filtrée. Sert à la fois à la couleur et au son
 const passe = (n: number, frame: number): number => {
   const i = FILTRE.reduce((k, f, j) => (frame >= f.at ? j : k), 0);
@@ -69,12 +72,12 @@ const volume = (n: number, frame: number): number => {
 const montre = { left: [-4.4, -3] as [number, number], right: [6, -2.5] as [number, number] };
 const TRAJET: Etape[] = [
   { at: 0, x: 640, y: 720, size: 0.74, tilt: 0.05, ...BRAS.repos, face: 'pense' },
-  { at: T.onde + 2, x: 178, y: 985, tilt: -0.08, ...montre, face: 'montre' },
+  { at: T.onde + 6, x: 178, y: 985, tilt: -0.08, ...montre, face: 'montre' },
   { at: T.mais + 40, x: 178, y: 985, tilt: -0.08, ...montre, face: 'montre' },
   { at: T.autres, x: 800, y: 700, tilt: 0.1, ...BRAS.enAir, face: 'surpris' },
   { at: T.multiples + 20, x: 800, y: 700, tilt: 0.1, ...BRAS.enAir, face: 'surpris' },
-  { at: 278, x: 800, y: 700, tilt: 0.06, ...BRAS.casque, face: 'ecoute' },
-  { at: 326, x: 800, y: 700, tilt: 0.06, ...BRAS.casque, face: 'ecoute' },
+  { at: HARMONIQUES.note('tout').de, x: 800, y: 700, tilt: 0.06, ...BRAS.casque, face: 'ecoute' },
+  { at: HARMONIQUES.note('tout').a, x: 800, y: 700, tilt: 0.06, ...BRAS.casque, face: 'ecoute' },
   { at: T.fondamentale + 6, x: 178, y: 985, tilt: -0.08, ...montre, face: 'montre' },
   { at: T.f2 - 10, x: 178, y: 985, tilt: -0.08, ...montre, face: 'montre' },
   { at: T.f2 + 6, x: 272, y: 858, tilt: -0.08, ...montre, face: 'montre' },
@@ -93,7 +96,7 @@ const TRAJET: Etape[] = [
 export const Harmoniques: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sonTout, DUREE - 14]], clignements: [62, 160, 250, 400, 478, 550] });
+  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sonTout, DUREE - 14]], clignements: [70, 150, 230, 380, 460, 540] });
   const etats = ONDES.map((o) => {
     const monte = spring({ frame: frame - o.at, fps, config: { damping: 15, stiffness: 140 } });
     const remplit = spring({ frame: frame - o.at - 5, fps, config: { damping: 14, stiffness: 130 } });
@@ -132,17 +135,17 @@ export const Harmoniques: React.FC = () => {
         frame={frame}
         titres={[
           { de: 0, a: T.mais - 1, lignes: ['Un son', 'c’est une onde'], couleur: colors.bleu },
-          { de: T.mais - 1, a: v(4.34), lignes: ['Mais ce n’est pas', 'juste une onde'], couleur: colors.bleu },
-          { de: v(4.34), a: T.multiples, lignes: ['C’est une onde', 'plus plein d’autres'], couleur: colors.bleu },
-          { de: T.multiples, a: v(9), lignes: ['Des multiples', 'de la première'], couleur: colors.do[1] },
-          { de: v(9), a: T.f2 - 4, lignes: ['F', 'la fondamentale'], couleur: colors.do[1] },
+          { de: T.mais - 1, a: v(4.88), lignes: ['Mais ce n’est pas', 'juste une onde'], couleur: colors.bleu },
+          { de: v(4.88), a: T.multiples, lignes: ['C’est une onde', 'plus plein d’autres'], couleur: colors.bleu },
+          { de: T.multiples, a: v(10.12), lignes: ['Des multiples', 'de la première'], couleur: colors.do[1] },
+          { de: v(10.12), a: T.f2 - 4, lignes: ['F', 'la fondamentale'], couleur: colors.do[1] },
           { de: T.f2 - 4, a: T.f3 - 4, lignes: ['Puis', '2 fois F'], couleur: colors.do[1] },
           { de: T.f3 - 4, a: T.f4 - 4, lignes: ['Puis', '3 fois F'], couleur: colors.do[1] },
           { de: T.f4 - 4, a: T.ces - 2, lignes: ['Puis', '4 fois F'], couleur: colors.do[1] },
           { de: T.ces - 2, a: DUREE, lignes: ['Ces multiples', 'les harmoniques'], couleur: colors.do[1] },
         ]}
       />
-      <Voix src={enregistrement('2-harmoniques-traitee')} phrases={HARMONIQUES} />
+      <Voix src={enregistrement('2-harmoniques-traitee')} phrases={HARMONIQUES.phrases} />
       {ONDES.map((o) => (
         <Audio key={o.n} src={o.sound} volume={(f) => volume(o.n, f)} />
       ))}

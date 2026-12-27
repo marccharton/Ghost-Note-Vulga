@@ -24,7 +24,9 @@ ghost-note-vulga/
     ├── shared/                ← tout ce qui sert à plusieurs épisodes
     │   ├── theme.ts           ← tokens de la charte (couleurs, police, volumes)
     │   ├── iso/               ← projection isométrique, Bloc, Boule, TrancheEau, Bassin
-    │   ├── decor/             ← Ondes (cercles concentriques)
+    │   ├── decor/             ← Eau (le fond, qui réagit aux notes), Ondes (cercles des logos)
+    │   ├── sons/              ← sons d'habillage et leur lecteur
+    │   ├── voix/              ← Voix découpée par phrases, montage()
     │   ├── ghosty/            ← Ghosty, ses trajets, NotesMusique
     │   ├── text/              ← Titre, Titres successifs, chargement de la police
     │   └── lib/               ← animation, fréquences et notes
@@ -79,6 +81,8 @@ Puis une ligne dans le registre, `src/episodes/index.ts` ou `src/essais/index.ts
 - **Uniforms des shaders** : les valeurs qui changent à chaque image passent par `uniforms-nom-value={…}`. Modifier l'objet `uniforms` à la main fige l'image au rendu.
 - **Sourdine** : `gris={1}` sur un volume éteint sa couleur sans l'arrêter.
 - Les ondes sont calculées depuis les vraies fréquences ou les vrais rapports. Jamais de tracé copié à la main.
+- **Voix et notes** : `montage()` enchaîne phrases et notes, et calcule la durée de la scène. Repères par `dit(phrases, secondes)` et `note(nom)`, jamais d'image écrite en dur.
+- **Eau du fond** : chaque scène exporte ses `ECHOS`, les sons qui font bouger l'eau.
 - Animations : `interpolate` avec `clamp`, ou `spring`. Rien ne dépend de `Math.random()` ni de l'horloge.
 - Texte à l'écran en français, avec les accents.
 

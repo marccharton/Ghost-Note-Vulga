@@ -3,13 +3,14 @@ import '../../shared/text/police';
 import { AbsoluteFill, Sequence } from 'remotion';
 import { Eau, type Echo } from '../../shared/decor/Eau';
 import type { EpisodeMeta } from '../../shared/episode';
+import { Habillage, type SonHabillage } from '../../shared/sons/Habillage';
 import { colors, police } from '../../shared/theme';
 import { SCENES, TOTAL } from './scenes';
 import { Accroche, ECHOS as echosAccroche } from './scenes/Accroche';
-import { Chute } from './scenes/Chute';
-import { Glissement } from './scenes/Glissement';
-import { Harmoniques } from './scenes/Harmoniques';
-import { SolCache } from './scenes/SolCache';
+import { Chute, ECHOS as echosChute } from './scenes/Chute';
+import { Glissement, ECHOS as echosGlissement } from './scenes/Glissement';
+import { Harmoniques, ECHOS as echosHarmoniques } from './scenes/Harmoniques';
+import { SolCache, ECHOS as echosSolCache } from './scenes/SolCache';
 
 export const meta: EpisodeMeta = {
   id: 'quinte',
@@ -22,15 +23,17 @@ export const meta: EpisodeMeta = {
 };
 
 const ORDRE = [
-  { ...SCENES.accroche, Scene: Accroche },
-  { ...SCENES.harmoniques, Scene: Harmoniques },
-  { ...SCENES.solCache, Scene: SolCache },
-  { ...SCENES.glissement, Scene: Glissement },
-  { ...SCENES.chute, Scene: Chute },
+  { ...SCENES.accroche, Scene: Accroche, echos: echosAccroche },
+  { ...SCENES.harmoniques, Scene: Harmoniques, echos: echosHarmoniques },
+  { ...SCENES.solCache, Scene: SolCache, echos: echosSolCache },
+  { ...SCENES.glissement, Scene: Glissement, echos: echosGlissement },
+  { ...SCENES.chute, Scene: Chute, echos: echosChute },
 ];
 
 // Les sons de chaque scène font bouger l'eau du fond
-const ECHOS: Echo[] = [{ from: SCENES.accroche.from, echos: echosAccroche }].flatMap(({ from, echos }) => echos.map((e) => ({ ...e, de: e.de + from, a: e.a + from })));
+const ECHOS: Echo[] = ORDRE.flatMap(({ from, echos }) => echos.map((e) => ({ ...e, de: e.de + from, a: e.a + from })));
+// Une vague couvre chaque changement de scène
+const TRANSITIONS: SonHabillage[] = ORDRE.slice(1).map(({ from }) => ({ at: from - 17, son: 'vague' }));
 
 export const Episode: React.FC = () => (
   <AbsoluteFill>
@@ -41,5 +44,6 @@ export const Episode: React.FC = () => (
         <Scene />
       </Sequence>
     ))}
+    <Habillage sons={TRANSITIONS} />
   </AbsoluteFill>
 );

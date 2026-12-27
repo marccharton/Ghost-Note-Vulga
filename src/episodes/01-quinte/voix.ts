@@ -1,5 +1,6 @@
 // Découpe de la voix. Les notes se jouent dans les blancs entre deux phrases, jamais sous la voix.
 import type { Phrase } from '../../shared/voix/Voix';
+import { montage } from '../../shared/voix/montage';
 
 // Enregistrements dans le Drive, à copier dans voix/ avant un rendu. Absents, l'épisode reste muet
 const fichiers = require.context('./', true, /^\.\/voix\/.*\.wav$/);
@@ -14,37 +15,85 @@ export const ACCROCHE: Phrase[] = [
   { de: 5.74, a: 8.8, at: 229 }, // On dit que ça frotte. Eh bien, on va voir pourquoi
 ];
 
-export const HARMONIQUES: Phrase[] = [
-  { de: 0.12, a: 1.9, at: 2 }, // Un son, c'est une onde
-  { de: 2.36, a: 8.9, at: 86 }, // Mais ce n'est pas juste une onde... des multiples de la première
-  { de: 8.98, a: 11.7, at: 326 }, // On a donc F, la fondamentale
-  { de: 12.5, a: 14.05, at: 434 }, // puis 2 fois F
-  { de: 14.32, a: 15.5, at: 506 }, // 3 fois F
-  { de: 15.66, a: 17.5, at: 566 }, // 4 fois F, etc.
-  { de: 18.66, a: 21.6, at: 648 }, // Ces multiples, on appelle ça les harmoniques
-];
+// Les scènes 2 à 5 démarrent à l'image 18 : la vague de transition a le temps de passer
+export const HARMONIQUES = montage(18, [
+  { dit: [0.24, 1.86] }, // Un son, c'est une onde
+  { note: 'f', d: 28 },
+  { dit: [2.78, 5.3] }, // Mais ce n'est pas juste une onde. C'est une onde
+  { pause: 4 },
+  { dit: [5.76, 7.48] }, // plus plein d'autres
+  { pause: 3 },
+  { dit: [7.92, 9.82] }, // qui sont des multiples de la première
+  { note: 'tout', d: 42 },
+  { dit: [10.2, 12.94] }, // On a donc F, la fondamentale
+  { note: 'f1', d: 27 },
+  { dit: [14.14, 15.6] }, // puis 2 fois F
+  { note: 'f2', d: 27 },
+  { dit: [16.22, 17.26] }, // 3 fois F
+  { note: 'f3', d: 27 },
+  { dit: [17.74, 19.44] }, // 4 fois F, etc.
+  { note: 'f4', d: 29 },
+  { dit: [21.1, 24.06] }, // Ces multiples, on appelle ça les harmoniques
+  { note: 'fin', d: 46 },
+]);
 
-export const SOL_CACHE: Phrase[] = [
-  { de: 0.2, a: 1.25, at: 8 }, // On part d'un do
-  { de: 1.62, a: 3.7, at: 66 }, // 2 fois F, c'est encore un do
-  { de: 4.04, a: 6.1, at: 156 }, // 3 fois F, c'est un sol
-  { de: 6.88, a: 10, at: 250 }, // Quand on joue un do, il y a déjà un sol dedans
-  { de: 11.28, a: 13.6, at: 396 }, // Le sol, c'est la troisième onde
-  { de: 13.94, a: 16.7, at: 487 }, // Le do juste avant, c'est la deuxième onde
-  { de: 16.92, a: 20.05, at: 592 }, // On dit qu'on a un rapport de 3 pour 2
-  { de: 21.62, a: 24.88, at: 736 }, // Et plus le rapport est simple, plus c'est consonant
-];
+export const SOL_CACHE = montage(18, [
+  { dit: [0.34, 1.1] }, // On part d'un do
+  { note: 'f1', d: 28 },
+  { dit: [1.94, 3.92] }, // 2 fois F, c'est encore un do
+  { note: 'f2', d: 28 },
+  { dit: [4.66, 6.64] }, // 3 fois F, c'est un sol
+  { note: 'f3', d: 30 },
+  { dit: [7.84, 11] }, // Quand on joue un do, il y a déjà un sol dedans
+  { note: 'tout', d: 56 },
+  { dit: [12.8, 15.06] }, // Le sol, c'est la troisième onde
+  { note: 'sol', d: 24 },
+  { dit: [15.8, 18.5] }, // Le do juste avant, c'est la deuxième onde
+  { note: 'do', d: 24 },
+  { dit: [19.16, 22.2] }, // On dit qu'on a un rapport de 3 pour 2
+  { note: 'quinte', d: 42 },
+  { dit: [24.42, 26.06] }, // Et plus le rapport est simple
+  { pause: 5 },
+  { dit: [26.66, 27.86] }, // plus c'est consonant
+  { note: 'fin', d: 50 },
+]);
 
-export const GLISSEMENT: Phrase[] = [
-  { de: 0.18, a: 1.6, at: 10 }, // Prenons les harmoniques du do
-  { de: 1.9, a: 5.75, at: 82 }, // À côté, on remet les mêmes, tout tombe donc en face
-  { de: 6.98, a: 10.75, at: 228 }, // Maintenant, on glisse le deuxième do jusqu'au do dièse
-  { de: 11.12, a: 12.85, at: 448 }, // Toutes les harmoniques se décalent
-  { de: 14.08, a: 17.65, at: 500 }, // La première en commun n'arrive pas avant la 16e harmonique
-  { de: 19.42, a: 23, at: 632 }, // Le ratio, c'est donc 16 pour 15
-  { de: 24.88, a: 28.05, at: 745 }, // C'est plus compliqué que 3 pour 2, et donc ça frotte
-  { de: 30.18, a: 32.1, at: 884 }, // Si on continue jusqu'au sol
-  { de: 32.28, a: 34.85, at: 1042 }, // 3 pour 2, ça retombe en face
-  { de: 36.38, a: 37.4, at: 1122 }, // Ça ne frotte plus
-  { de: 38.04, a: 42.25, at: 1187 }, // Et en plus, do et sol s'entrecoupent à plein de fréquences différentes
-];
+export const GLISSEMENT = montage(18, [
+  { dit: [0.3, 1.56] }, // Prenons les harmoniques du do
+  { note: 'do', d: 26 },
+  { dit: [2.26, 4.12] }, // À côté, on remet les mêmes
+  { pause: 8 },
+  { dit: [4.82, 6.26] }, // tout tombe donc en face
+  { note: 'unisson', d: 28 },
+  { dit: [7.96, 11.84] }, // Maintenant, on glisse le deuxième do jusqu'au do dièse
+  { note: 'versDiese', d: 100 },
+  { dit: [12.62, 14.24] }, // Toutes les harmoniques se décalent
+  { pause: 6 },
+  { dit: [15.94, 19.6] }, // La première en commun n'arrive pas avant la 16e harmonique
+  { note: 'seize', d: 26 },
+  { dit: [21.96, 25.66] }, // Le ratio, c'est donc 16 pour 15
+  { pause: 8 },
+  { dit: [28.1, 29.8] }, // C'est plus compliqué que 3 pour 2
+  { pause: 6 },
+  { dit: [30.42, 31.3] }, // et donc ça frotte
+  { note: 'frotte', d: 44 },
+  { dit: [34.08, 35.94] }, // Si on continue jusqu'au sol
+  { note: 'versSol', d: 94 },
+  { dit: [36.44, 39.02] }, // 3 pour 2, ça retombe en face
+  { pause: 6 },
+  { dit: [41.02, 41.78] }, // Ça ne frotte plus
+  { note: 'quinte', d: 36 },
+  { dit: [42.92, 47.28] }, // Et en plus, do et sol s'entrecoupent à plein de fréquences différentes
+  { pause: 4 },
+  { note: 'serie', d: 56 },
+  { note: 'fin', d: 46 },
+]);
+
+export const CHUTE = montage(18, [
+  { dit: [0.22, 3.46] }, // Et donc voilà pourquoi do et sol sonnent bien ensemble
+  { note: 'ensemble', d: 40 },
+  { dit: [3.78, 7.8] }, // tout simplement parce que le sol, en fait, est déjà dans do
+  { note: 'dedans', d: 44 },
+  { dit: [8.1, 9.86] }, // et il apparaît rapidement
+  { note: 'fin', d: 78 },
+], 6);

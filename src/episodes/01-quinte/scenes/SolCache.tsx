@@ -1,6 +1,7 @@
 // « On part d'un do. 2 fois F, c'est encore un do. 3 fois F, c'est un sol. » puis « On a un rapport de 3 pour 2. »
 // Huit marches, hauteur proportionnelle à la fréquence. Même filtre : tout est là, on allume ce dont on parle.
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { Echo } from '../../../shared/decor/Eau';
 import { GhostyEnVol } from '../../../shared/ghosty/GhostyEnVol';
 import { BRAS, ghostyA, type Etape } from '../../../shared/ghosty/trajet';
 import { isoMatrix } from '../../../shared/iso/projection';
@@ -20,21 +21,23 @@ import { SOL_CACHE, enregistrement } from '../voix';
 
 const { from, durationInFrames: DUREE } = SCENES.solCache;
 // Les moments où chaque mot est dit
-const v = (s: number) => dit(SOL_CACHE, s);
-const T = { un: v(0.75), deux: v(1.72), trois: v(4.14), tout: v(6.98), leSol: v(11.38), tourSol: v(12.1), leDo: v(14.04), tourDo: v(15.75), rapport: v(17.02), simple: v(21.72) };
+const v = (s: number) => dit(SOL_CACHE.phrases, s);
+const T = { un: v(0.84), deux: v(1.94), trois: v(4.66), tout: v(7.85), leSol: v(12.8), tourSol: v(13.61), leDo: v(15.79), tourDo: v(17.72), rapport: v(19.15), simple: v(24.43) };
 // Les notes, dans les blancs de la voix. `force` : une harmonique seule est un peu plus douce
-const SON = { h1: 35, h2: 126, h3: 216, tout: 341, solDedans: 363, sol: 463, do: 567, quinte: 688, fin: 835 };
+const n = SOL_CACHE.note;
+const SON = { h1: n('f1').de, h2: n('f2').de, h3: n('f3').de, tout: n('tout').de, solDedans: n('tout').de + 22, sol: n('sol').de, do: n('do').de, quinte: n('quinte').de, fin: n('fin').de };
 const SONS = [
-  { at: SON.h1, d: 32, src: h1, force: 0.8 },
-  { at: SON.h2, d: 29, src: h2, force: 0.57 },
-  { at: SON.h3, d: 35, src: h3, force: 0.46 },
-  { at: SON.tout, d: 56, src: sonDo, force: 1 },
-  { at: SON.solDedans, d: 34, src: h3, force: 0.4 },
-  { at: SON.sol, d: 25, src: h3, force: 0.46 },
-  { at: SON.do, d: 26, src: h2, force: 0.57 },
-  { at: SON.quinte, d: 49, src: quinte, force: 0.9 },
-  { at: SON.fin, d: 54, src: doSol, force: 1 },
+  { at: SON.h1, d: n('f1').d, src: h1, force: 0.8, serre: 1 },
+  { at: SON.h2, d: n('f2').d, src: h2, force: 0.57, serre: 2 },
+  { at: SON.h3, d: n('f3').d, src: h3, force: 0.46, serre: 3 },
+  { at: SON.tout, d: n('tout').d, src: sonDo, force: 1, serre: 1 },
+  { at: SON.solDedans, d: 34, src: h3, force: 0.4, serre: 3 },
+  { at: SON.sol, d: n('sol').d, src: h3, force: 0.46, serre: 3 },
+  { at: SON.do, d: n('do').d, src: h2, force: 0.57, serre: 2 },
+  { at: SON.quinte, d: n('quinte').d, src: quinte, force: 0.9, serre: 1.5 },
+  { at: SON.fin, d: n('fin').d, src: doSol, force: 1, serre: 1 },
 ];
+export const ECHOS: Echo[] = SONS.map((s) => ({ de: s.at, a: s.at + s.d, serre: s.serre, force: s.at === SON.solDedans ? 0.6 : 1 }));
 
 const SOL_Z = -1.6;
 const MARCHE = 1.85;
@@ -68,7 +71,7 @@ const TRAJET: Etape[] = [
   { at: T.leSol, x: 930, y: 980, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
   { at: T.tourSol, x: 940, y: 900, tilt: 0.05, ...BRAS.montreGauche, face: 'montre' },
   { at: T.rapport, x: 940, y: 900, tilt: 0.05, ...BRAS.montreGauche, face: 'montre' },
-  { at: v(18.8), x: 930, y: 880, tilt: 0, ...BRAS.enAir, face: 'content' },
+  { at: v(21.15), x: 930, y: 880, tilt: 0, ...BRAS.enAir, face: 'content' },
   { at: T.simple, x: 930, y: 880, tilt: 0, ...BRAS.enAir, face: 'content' },
   { at: T.simple + 16, x: 930, y: 880, tilt: 0.04, ...BRAS.repos, face: 'content' },
   { at: SON.fin - 8, x: 930, y: 880, tilt: 0.04, ...BRAS.repos, face: 'content' },
@@ -86,7 +89,7 @@ const TOURS = [
 export const SolCache: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[SON.fin, DUREE - 8]], clignements: [56, 110, 200, 290, 440, 530, 640, 790] });
+  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[SON.fin, DUREE - 8]], clignements: [66, 130, 210, 300, 450, 540, 650, 780] });
   const marches = Array.from({ length: 8 }, (_, i) => {
     const n = i + 1;
     const s = spring({ frame: frame - i * 2, fps, config: { damping: 15, stiffness: 130 } });
@@ -147,7 +150,7 @@ export const SolCache: React.FC = () => {
           { de: T.simple - 2, a: DUREE, lignes: ['Rapport simple', 'c’est consonant'], couleur: colors.sol[1] },
         ]}
       />
-      <Voix src={enregistrement('3-sol-cache-traitee')} phrases={SOL_CACHE} />
+      <Voix src={enregistrement('3-sol-cache-traitee')} phrases={SOL_CACHE.phrases} />
       {SONS.map((s) => (
         <Sequence key={s.at} from={s.at} durationInFrames={s.d} layout="none">
           <Audio src={s.src} volume={note(s.d, s.force)} />

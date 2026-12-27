@@ -66,9 +66,11 @@ Trois tons par volume : dessus, face droite, face gauche.
 
 ## Mouvement
 
-- **Cercles concentriques en fond**
-  - Ils respirent doucement
-  - Une impulsion part du centre toutes les 3 secondes
+- **L'eau en fond** : la surface de la mer en ronds concentriques, à plat, dans le même repère isométrique que les objets
+  - Au repos, elle respire doucement
+  - **Elle réagit au son** : chaque note part du pied de l'objet et se propage jusqu'aux bords. Régulière quand ça sonne bien, hachée quand ça frotte, plus serrée quand c'est plus aigu
+  - Pas d'horizon : les objets sont posés dans un espace indéfini, jamais au-dessus d'une mer au loin
+- **Sons d'habillage** : rares, doux, et toujours dans les blancs de la voix (vague entre deux scènes, sweep, goutte, « poum »)
 - **Eau** : une formule d'onde qui avance. Pas d'éclaboussures, pas de gouttes, pas de simulation de liquide
 - **Blocs** : ils poussent depuis le sol, avec un léger rebond
 - **Vraies proportions** : les ondes suivent les vrais rapports entre les notes (3 pour 2, ×1, ×2, ×3…). Seule la vitesse est ralentie pour l'œil

@@ -31,7 +31,6 @@ const HABILLAGE: SonHabillage[] = [
   { at: 1, son: 'pose' }, // le bassin se pose
   { at: 117, son: 'monte' }, // on passe au do dièse
   { at: dit(ACCROCHE, 6.95), son: 'goutte' }, // la question arrive
-  { at: 315, son: 'vague' }, // vers la scène 2
 ];
 
 const TRAJET: Etape[] = [

@@ -6,8 +6,8 @@ import { SceneIso, brut } from '../iso/volumes';
 import { melange } from '../lib/couleur';
 import { colors, type Tons } from '../theme';
 
-// Un son qui touche l'eau, en images de l'épisode. `frotte` : les vagues se battent au lieu de rester régulières
-export type Echo = { de: number; a: number; force?: number; frotte?: boolean };
+// Un son qui touche l'eau, en images de l'épisode. `serre` : 2 = vagues deux fois plus serrées. `frotte` : les vagues se battent au lieu de rester régulières
+export type Echo = { de: number; a: number; force?: number; frotte?: boolean; serre?: number };
 
 const MAX = 8;
 const TRAJET_MAX = 4; // secondes : au-delà, l'onde est sortie de l'écran
@@ -23,8 +23,8 @@ export const Eau: React.FC<{ echos?: Echo[] }> = ({ echos = [] }) => {
   const { fps } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const actifs = echos.filter((e) => t >= e.de / fps && t < e.a / fps + TRAJET_MAX).slice(-MAX);
-  const notes = Array.from({ length: MAX }, (_, i) => actifs[i]).flatMap((e) => (e ? [e.de / fps, e.a / fps, e.force ?? 1, e.frotte ? 1 : 0] : [0, 0, 0, 0]));
-  const uniforms = useMemo(() => ({ t: { value: 0 }, notes: { value: new Array(MAX * 4).fill(0) }, tons: { value: TONS.map(brut) }, blanc: { value: brut(colors.socle[0]) } }), []);
+  const notes = Array.from({ length: MAX }, (_, i) => actifs[i]).flatMap((e) => (e ? [e.de / fps, e.a / fps, e.force ?? 1, e.frotte ? 1 : 0, e.serre ?? 1] : [0, 0, 0, 0, 1]));
+  const uniforms = useMemo(() => ({ t: { value: 0 }, notes: { value: new Array(MAX * 5).fill(0) }, tons: { value: TONS.map(brut) }, blanc: { value: brut(colors.socle[0]) } }), []);
   const matrix = new Matrix4()
     .makeBasis(axe(RIGHT).multiplyScalar(ISO.width / PX), axe(UP).multiplyScalar(ISO.height / PX), axe(EYE))
     .setPosition(...unproject(ISO.width / 2, ISO.height / 2, -60));
@@ -42,7 +42,7 @@ export const Eau: React.FC<{ echos?: Echo[] }> = ({ echos = [] }) => {
             uniforms-notes-value={notes}
             vertexShader={/* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`}
             fragmentShader={/* glsl */ `
-              uniform float t; uniform float notes[${MAX * 4}]; uniform vec3 tons[6]; uniform vec3 blanc; varying vec2 vUv;
+              uniform float t; uniform float notes[${MAX * 5}]; uniform vec3 tons[6]; uniform vec3 blanc; varying vec2 vUv;
               const vec2 PIED = vec2(9.); const float Z0 = -2.6; // le pied des objets, sur le sol
               const float VITESSE = 24., LONGUEUR = 5.2, BORD = 11.; // BORD : l'onde part du bord de l'objet, en meme temps que le son
               // point du sol sous un pixel : l'inverse exact de project()
@@ -54,11 +54,11 @@ export const Eau: React.FC<{ echos?: Echo[] }> = ({ echos = [] }) => {
               float onde(vec2 p){
                 float r = length(p), g = atan(p.y, p.x), s = 0.;
                 for(int i = 0; i < ${MAX}; i++){
-                  float de = notes[i*4], a = notes[i*4+1], force = notes[i*4+2], frotte = notes[i*4+3];
+                  float de = notes[i*5], a = notes[i*5+1], force = notes[i*5+2], frotte = notes[i*5+3], serre = notes[i*5+4];
                   if(force == 0.) continue;
                   float loin = max(0., r - BORD), u = t - loin / VITESSE; // l'onde met du temps a arriver
                   float env = smoothstep(de, de + .1, u) * (1. - smoothstep(a - .1, a + .3, u)) * exp(-loin / 30.) * .85 * force;
-                  float ph = 6.28318 * (r / LONGUEUR - t * VITESSE / LONGUEUR);
+                  float ph = 6.28318 * (r * serre / LONGUEUR - t * VITESSE / LONGUEUR * (1. + .12 * (serre - 1.))); // plus serre, a peine plus vite : l'oeil suit
                   float calme = sin(ph);
                   float agite = .62 * sin(ph * 1.25 + 1.3 * sin(g * 5. + t * 3.)) + .5 * sin(ph * 1.72 - 1.1 * sin(g * 7. - t * 4.));
                   s += env * mix(calme, agite, frotte);
