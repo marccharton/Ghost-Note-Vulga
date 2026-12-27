@@ -1,61 +1,31 @@
-# Épisode NN · [Question posée par l'épisode]
+# Épisode NN · [La question à laquelle la vidéo répond]
 
-| | |
-|---|---|
-| Slug | `NN-sujet` |
-| Id de composition | `sujet` |
-| Format | 1080 × 1920, 30 fps |
-| Durée | [frames] ([secondes] s) |
-| F0 | [note de référence et fréquence, autres notes en ratio de F0] |
-| Charte | `charte/CHARTE.md` |
+Script tiré de l'explication dictée par Marc, avec ses mots. Version actuelle : **v0.1, à valider**.
 
 ## L'idée à retenir
 
-[Une ou deux phrases. Si on ne retient qu'une chose, c'est celle-ci.]
+[Une phrase. Si on ne retient qu'une chose, c'est celle-ci.]
 
-## Découpage
+## Les scènes
 
-| Scène | Nom | Frames | Durée |
-|---|---|---|---|
-| 0 | Accroche | 0 → 150 | 5 s |
-| 1 | [nom] | [début] → [fin] | [durée] |
-| … | … | … | … |
-| N | Outro | [début] → [fin] | 5 s |
+Une scène par fichier de voix. La suite des phrases et des notes est décrite dans `voix.ts`, les durées sont calculées. **Les notes se jouent entre les phrases, jamais sous la voix.** Entre crochets, dans la voix : ce qu'on entend.
 
-Les cercles concentriques sont présents en permanence. Frames relatives au début de chaque scène.
+### 1 · [Nom]
 
----
+- **Voix** : « [phrase] [note jouée] [phrase] »
+- **Image** : [ce qu'on voit, avec les vraies valeurs : notes, fréquences, nombre d'éléments]
+- **Ghosty** : [ses expressions, dans l'ordre]
 
-## Scène 0 · Accroche (0 → 150)
+### 2 · [Nom]
 
-**Voix** : « [réplique] »
-**Ghosty** : [expression, position, déplacement]
-**Titre** : [TITRE EN CAPITALES, **partie en couleur**]
+- **Voix** : « … »
+- **Image** : …
+- **Ghosty** : …
 
-**Visuel** : [ce qu'on voit, avec les vraies valeurs : notes, fréquences, nombre d'éléments]
+## La couverture
 
-| Frames | Animation |
-|---|---|
-| 0 → 18 | Le décor s'installe, les cercles respirent. |
-| [x → y] | [animation, en utilisant la grammaire de la charte : blocs, eau, filtre, bouées…] |
+[Le titre, et un ou deux objets avec Ghosty. Une affiche, pas une capture.]
 
-**Son** : [id du son] à la frame [x].
+## Les notes
 
-## Scène 1 · [Nom] ([début] → [fin])
-
-[même structure]
-
-## Scène N · Outro
-
-**Voix** : « [annonce de l'épisode suivant] »
-
-| Frames | Animation |
-|---|---|
-| 0 → 30 | Ghosty et le sujet du prochain épisode. |
-| 40 → 70 | « PROCHAIN ÉPISODE » puis titre. |
-
----
-
-## Sons
-
-Ids définis dans `audio.config.json` : [liste].
+Définies dans `audio.config.json` : [liste, avec la note de référence et sa fréquence, les autres en rapport de celle-ci].
