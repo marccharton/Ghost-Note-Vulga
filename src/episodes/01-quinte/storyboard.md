@@ -1,6 +1,6 @@
 # Épisode 01 · Pourquoi la quinte sonne bien ?
 
-Script tiré de l'explication dictée par Marc, avec ses mots. Version actuelle : **v0.2, à valider**.
+Script tiré de l'explication dictée par Marc, avec ses mots. Version actuelle : **v1.0, validée le 27/12/2026**.
 
 L'ancien storyboard reste dans l'historique du dépôt.
 
