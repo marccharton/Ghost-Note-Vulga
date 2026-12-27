@@ -37,7 +37,7 @@ Ici, les vidéos s'écrivent en code : les ondes, les rapports entre les notes e
   <img src="docs/images/scene-5.jpg" width="15.5%" alt="Il apparaît rapidement">
 </p>
 
-2 min 06, cinq scènes, version 1.0. Le détail est dans le [storyboard](src/episodes/01-quinte/storyboard.md).
+2 min 06, cinq scènes, version 1.0. Le détail est dans le [storyboard](src/episodes/01-do-et-sol-sonnent-bien/storyboard.md).
 
 **Et ensuite ?** Le triton, la série harmonique, les tempéraments, le demi-ton, les cents… Les idées sont dans les [issues](https://github.com/marccharton/ghost-note-vulga/issues).
 
@@ -71,20 +71,20 @@ npm install
 npm run dev
 ```
 
-Le Studio de Remotion s'ouvre dans le navigateur. Choisir `quinte` pour voir la première vidéo.
+Le Studio de Remotion s'ouvre dans le navigateur. Choisir `do-et-sol` pour voir la première vidéo.
 
 > [!NOTE]
 > La vidéo y est **muette côté voix** : les enregistrements ne sont pas dans ce dépôt, qui est public. Les notes, elles, y sont.
 
 ```bash
 # la vidéo entière
-npx remotion render quinte out/quinte.mp4
+npx remotion render do-et-sol out/do-et-sol.mp4
 
 # la couverture
-npx remotion still couverture-quinte out/couverture.png
+npx remotion still couverture-do-et-sol out/couverture.png
 
 # les sous-titres
-node scripts/generer-srt.mjs 01-quinte out/quinte.srt
+node scripts/generer-srt.mjs 01-do-et-sol-sonnent-bien out/do-et-sol.srt
 ```
 
 Sans carte graphique, ajouter `--gl=swangle` aux deux premières.

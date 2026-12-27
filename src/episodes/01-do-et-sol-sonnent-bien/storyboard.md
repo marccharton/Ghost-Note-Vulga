@@ -1,4 +1,4 @@
-# Épisode 01 · Pourquoi la quinte sonne bien ?
+# Épisode 01 · Pourquoi do et sol sonnent bien ?
 
 Script tiré de l'explication dictée par Marc, avec ses mots. Version actuelle : **v1.0, validée le 27/12/2026**.
 

@@ -1,5 +1,5 @@
 // Fichier de sous-titres d'un épisode, calé sur la vidéo entière.
-// Usage : node scripts/generer-srt.mjs 01-quinte sortie.srt
+// Usage : node scripts/generer-srt.mjs 01-do-et-sol-sonnent-bien sortie.srt
 // Les scènes sont lues dans l'ordre où voix.ts les exporte.
 import { readFileSync, writeFileSync } from 'node:fs';
 import ts from 'typescript';
