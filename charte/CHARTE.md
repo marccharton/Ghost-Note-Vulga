@@ -30,7 +30,7 @@ Trois tons par volume : dessus, face droite, face gauche.
 | Do, la note de départ (rose) | `#FF7FA0` | `#F21D5E` | `#B01257` | Propre à Ghost-Note Vulga |
 | Sol, la note comparée (violet) | `#B490FF` | `#7B2FFF` | `#4F16BE` | Violet de Matière Sonore |
 | Ce qui est en commun (jaune) | `#FFE680` | `#FFC933` | `#F0A21C` | Propre à Ghost-Note Vulga |
-| La note qui frotte (vert), à confirmer | `#7FE3AE` | `#1FB866` | `#0F7A43` | Vert de Matière Sonore |
+| La note qui frotte (vert) | `#7FE3AE` | `#1FB866` | `#0F7A43` | Vert de Matière Sonore |
 | Autres notes, blocs clairs | `#D5F1F8` | `#A5DDEC` | `#6FC3DB` | Déclinaison du bleu |
 | Socles | `#FFFFFF` | `#E6EDF2` | `#C5D5E0` | Neutre |
 
@@ -104,8 +104,8 @@ Objectif : qu'on sente un même écosystème, sans confondre les deux.
 
 ## Son
 
-- Sons doux, assez aigus pour un téléphone : un do à 65 Hz y est presque inaudible
-- Volume : 0,6 sous la voix off, 1 sinon
+- Sons doux, assez aigus pour un téléphone : do de départ à 262 Hz, un do à 65 Hz y est presque inaudible
+- Les notes se jouent entre les phrases, jamais sous la voix, au même niveau d'écoute qu'elle (`audio.entreVoix` dans `theme.ts`)
 - Ce qu'on entend et ce qu'on voit en couleur viennent de la même commande
 
 ## Format

@@ -56,4 +56,4 @@ Les cinq scènes sont calées sur la voix finale, à sa vitesse d'origine. La su
 - Rapports exacts : 3 pour 2 et 16 pour 15. Dans le glissement, le jaune est calculé, jamais posé à la main
 - Échelle du glissement en demi-tons, escalier en fréquence
 - Do à 262 Hz, pour s'entendre sur un téléphone
-- Pas de sous-titres tant que la voix n'est pas enregistrée
+- Pas de sous-titres dans l'image : un fichier `.srt`, tiré de `voix.ts`, accompagne la vidéo
