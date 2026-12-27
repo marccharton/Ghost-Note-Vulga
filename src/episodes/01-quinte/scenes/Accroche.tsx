@@ -1,4 +1,4 @@
-// « Do et sol, ça sonne bien. Do et do dièse, ça frotte. Pourquoi ? »
+// « Do et sol, ça sonne bien ensemble. Mais do et do dièse, un peu moins. On dit que ça frotte. Eh bien, on va voir pourquoi. »
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { GhostyEnVol } from '../../../shared/ghosty/GhostyEnVol';
 import { BRAS, ghostyA, type Etape } from '../../../shared/ghosty/trajet';
@@ -9,20 +9,28 @@ import { clamp, progress } from '../../../shared/lib/anim';
 import { passage } from '../../../shared/lib/couleur';
 import { Titres } from '../../../shared/text/Titres';
 import { audio, colors, police } from '../../../shared/theme';
+import { Voix, dit } from '../../../shared/voix/Voix';
 import doDiese from '../audio/do_diese.wav';
 import doSol from '../audio/do_sol.wav';
 import { SCENES, presence } from '../scenes';
+import { ACCROCHE, enregistrement } from '../voix';
 
 const { from, durationInFrames: DUREE } = SCENES.accroche;
-const T = { sol: 6, diese: 70, question: 132 };
+// diese, frotte, question : quand le mot est dit. sonSol, sonDiese : les notes, dans les blancs
+const T = { diese: dit(ACCROCHE, 3.4), frotte: dit(ACCROCHE, 5.18), question: dit(ACCROCHE, 6.6), sonSol: 71, sonDiese: 171 };
+const NOTE = 41;
 
 const TRAJET: Etape[] = [
-  { at: 0, x: 540, y: 740, size: 0.84, tilt: 0.05, ...BRAS.chant, face: 'chante' },
-  { at: 62, x: 540, y: 740, size: 0.84, tilt: 0.05, ...BRAS.chant, face: 'chante' },
-  { at: 78, x: 540, y: 755, size: 0.84, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
-  { at: 126, x: 540, y: 755, size: 0.84, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
-  { at: 142, x: 540, y: 740, size: 0.84, tilt: 0.1, ...BRAS.repos, face: 'pense' },
-  { at: 160, x: 540, y: 740, size: 0.84, tilt: 0.1, ...BRAS.repos, face: 'pense' },
+  { at: 0, x: 540, y: 740, size: 0.84, tilt: 0.05, ...BRAS.repos, face: 'content' },
+  { at: T.sonSol - 8, x: 540, y: 740, size: 0.84, tilt: 0.05, ...BRAS.repos, face: 'content' },
+  { at: T.sonSol + 4, x: 540, y: 740, size: 0.84, tilt: 0.05, ...BRAS.chant, face: 'chante' },
+  { at: T.sonSol + NOTE - 4, x: 540, y: 740, size: 0.84, tilt: 0.05, ...BRAS.chant, face: 'chante' },
+  { at: T.diese + 6, x: 540, y: 740, size: 0.84, tilt: 0, ...BRAS.repos, face: 'pense' },
+  { at: T.sonDiese - 6, x: 540, y: 740, size: 0.84, tilt: 0, ...BRAS.repos, face: 'pense' },
+  { at: T.sonDiese + 5, x: 540, y: 755, size: 0.84, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
+  { at: T.question - 6, x: 540, y: 755, size: 0.84, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
+  { at: T.question + 8, x: 540, y: 740, size: 0.84, tilt: 0.1, ...BRAS.repos, face: 'pense' },
+  { at: DUREE - 14, x: 540, y: 740, size: 0.84, tilt: 0.1, ...BRAS.repos, face: 'pense' },
   { at: DUREE, x: 640, y: 720, size: 0.74, tilt: 0.05, ...BRAS.repos, face: 'pense' },
 ];
 
@@ -33,12 +41,14 @@ export const Accroche: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[0, 68]], tremble: [[T.diese + 4, T.question - 4]], clignements: [152] });
+  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sonSol, T.sonSol + NOTE]], tremble: [[T.sonDiese, T.frotte + 30]], clignements: [30, 278] });
   const change = progress(frame, T.diese - 6, 10);
   const tonsB = passage(colors.sol, colors.frotte, change);
   // quand ça frotte, l'amplitude bat ; sur la question, l'eau se calme
   const bat = interpolate(change, [0, 1], [1, 0.55 + 0.45 * Math.abs(Math.cos(t * 9))]);
-  const amplitude = 0.62 * progress(frame, 2, 14) * bat * (1 - 0.75 * progress(frame, T.question - 6, 20));
+  // l'eau s'agite plus fort pendant qu'on entend les notes
+  const joue = [T.sonSol, T.sonDiese].reduce((m, d) => Math.max(m, interpolate(frame, [d - 2, d + 4, d + NOTE - 8, d + NOTE + 8], [0, 1, 1, 0], clamp)), 0);
+  const amplitude = 0.62 * (0.55 + 0.45 * joue) * progress(frame, 2, 14) * bat * (1 - 0.75 * progress(frame, T.question - 6, 20));
   const pose = (p: [number, number]) => 3.1 + Math.sin(t * 5.2 + p[0]) * 0.35 * (amplitude / 0.62);
   const nom = (texte: string, p: [number, number], couleur: string, o: number) => {
     const [x, y] = project(p[0], p[1], pose(p) + 2.3);
@@ -48,7 +58,7 @@ export const Accroche: React.FC = () => {
       </text>
     );
   };
-  const son = (d: number) => (f: number) => audio.underVoice * progress(f, 0, 2) * interpolate(f, [d - 10, d], [1, 0], clamp) * (0.65 + 0.35 * Math.exp(-f / 14));
+  const son = (d: number) => (f: number) => audio.entreVoix * progress(f, 0, 2) * interpolate(f, [d - 10, d], [1, 0], clamp) * (0.65 + 0.35 * Math.exp(-f / 14));
   const arrive = spring({ frame: frame + 6, fps, config: { damping: 15, stiffness: 120 } });
 
   return (
@@ -66,20 +76,22 @@ export const Accroche: React.FC = () => {
           {nom('do dièse', B, colors.frotte[2], progress(change, 0.5, 0.3))}
         </svg>
       </AbsoluteFill>
-      <GhostyEnVol frame={frame} etat={ghosty} notes={[-20]} />
+      <GhostyEnVol frame={frame} etat={ghosty} notes={[T.sonSol]} />
       <Titres
         frame={frame}
         titres={[
-          { de: -14, a: T.diese - 2, lignes: ['Do et sol', 'ça sonne bien'], couleur: colors.sol[1] },
-          { de: T.diese - 2, a: T.question - 2, lignes: ['Do et do dièse', 'ça frotte'], couleur: colors.frotte[2] },
-          { de: T.question - 2, a: DUREE, lignes: ['Pourquoi ?', ''], couleur: colors.nuit },
+          { de: -14, a: dit(ACCROCHE, 3) - 2, lignes: ['Do et sol', 'ça sonne bien'], couleur: colors.sol[1] },
+          { de: dit(ACCROCHE, 3) - 2, a: T.frotte - 2, lignes: ['Do et do dièse', 'un peu moins'], couleur: colors.frotte[2] },
+          { de: T.frotte - 2, a: T.question - 2, lignes: ['On dit que', 'ça frotte'], couleur: colors.frotte[2] },
+          { de: T.question - 2, a: DUREE, lignes: ['On va voir', 'pourquoi'], couleur: colors.nuit },
         ]}
       />
-      <Sequence from={T.sol} durationInFrames={62} layout="none">
-        <Audio src={doSol} volume={son(62)} />
+      <Voix src={enregistrement('1-accroche-traitee')} phrases={ACCROCHE} />
+      <Sequence from={T.sonSol} durationInFrames={NOTE} layout="none">
+        <Audio src={doSol} volume={son(NOTE)} />
       </Sequence>
-      <Sequence from={T.diese} durationInFrames={62} layout="none">
-        <Audio src={doDiese} volume={son(62)} />
+      <Sequence from={T.sonDiese} durationInFrames={NOTE} layout="none">
+        <Audio src={doDiese} volume={son(NOTE)} />
       </Sequence>
     </AbsoluteFill>
   );

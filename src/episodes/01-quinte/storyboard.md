@@ -8,25 +8,27 @@ L'ancien storyboard reste dans l'historique du dépôt.
 
 Le sol est déjà dans le do.
 
-## Les cinq scènes (73 s)
+## Les cinq scènes (88 s)
 
-### 1 · Accroche · 0 à 5,8 s
+Les scènes 1 et 2 sont calées sur la voix enregistrée (découpe dans `voix.ts`). **Les notes se jouent entre les phrases, jamais sous la voix.** Les suivantes attendent leur enregistrement.
 
-- **Voix** : « Do et sol, ça sonne bien. Do et do dièse, ça frotte. Pourquoi ? »
+### 1 · Accroche · 0 à 10 s
+
+- **Voix** : « Do et sol, ça sonne bien ensemble. [do et sol] Mais do et do dièse, un peu moins. [do et do dièse] On dit que ça frotte. Eh bien, on va voir pourquoi. »
 - **Image** : un bassin, deux notes qui font des ronds dans l'eau. Jaune là où do et sol se croisent. Le sol devient do dièse, l'eau s'agite
 - **Ghosty** : chante, grimace, réfléchit
 
-### 2 · Les harmoniques · 5,8 à 20,8 s
+### 2 · Les harmoniques · 10 à 36,3 s
 
-- **Voix** : « Un son, c'est une onde. Mais c'est pas juste une onde. C'est une onde, plus plein d'autres, qui sont des multiples de la première. T'as F, la fondamentale. Puis 2 fois F, 3 fois F, 4 fois F... Ça, c'est les harmoniques. »
-- **Image** : quatre tranches d'eau, toujours visibles. On filtre : celle qu'on entend est en couleur, les autres en gris
+- **Voix** : « Un son, c'est une onde. [F] Mais ce n'est pas juste une onde. C'est une onde, plus plein d'autres, qui sont des multiples de la première. [toute la note] On a donc F, la fondamentale, [F] puis 2 fois F, [2F] 3 fois F, [3F] 4 fois F, etc. [4F] Ces multiples, on appelle ça les harmoniques. [toute la note] »
+- **Image** : quatre tranches d'eau, toujours visibles. On filtre : celle dont on parle est en couleur, les autres en gris
 
-### 3 · Le sol caché, puis 3 pour 2 · 20,8 à 40,8 s
+### 3 · Le sol caché, puis 3 pour 2 · 36,3 à 56,3 s
 
 - **Voix** : « Pars d'un do. 2 fois F, c'est encore un do. 3 fois F, c'est un sol. Donc quand tu joues un do, y a déjà un sol dedans. Le sol, c'est la 3e. Le do juste avant, c'est la 2e. 3 pour 2 : c'est la quinte. Et plus le rapport est simple, plus c'est consonant. »
 - **Image** : un escalier de huit marches, hauteur proportionnelle à la fréquence. Puis deux tours de cubes, 3 pour le sol, 2 pour le do
 
-### 4 · Le glissement · 40,8 à 66,3 s
+### 4 · Le glissement · 56,3 à 81,8 s
 
 - **Voix** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun, elle arrive pas avant la 16e harmonique. Le ratio, c'est 16 pour 15. C'est plus compliqué que 3 pour 2. Donc ça frotte. Et si tu continues jusqu'au sol, 3 pour 2, ça retombe en face. Et en plus, do et sol s'entrecoupent à plein de fréquences. »
 
@@ -43,7 +45,7 @@ Le sol est déjà dans le do.
 | 18,3 à 20 s | Le jaune revient : 3 avec 2, 6 avec 4 |
 | 20 à 25,5 s | On recule, les deux échelles entières. Les lignes communes s'allument une par une, chacune avec sa note : ×3, ×6, ×9, ×12, ×15, ×18 du do |
 
-### 5 · La chute · 66,3 à 73 s
+### 5 · La chute · 81,8 à 88,5 s
 
 - **Voix** : « Do et sol sonnent bien ensemble, parce que le sol, en fait, il était déjà dans le do. »
 - **Image** : un gros cube do. Le sol en sort en soulevant le couvercle

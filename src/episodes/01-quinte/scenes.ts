@@ -1,7 +1,7 @@
-// Bornes des scènes, en images. Tout se recalera ici quand la voix sera enregistrée.
+// Bornes des scènes, en images. Accroche et harmoniques sont calées sur la voix, voir voix.ts.
 import { progress } from '../../shared/lib/anim';
 
-const durees = { accroche: 174, harmoniques: 450, solCache: 600, glissement: 764, chute: 200 };
+const durees = { accroche: 300, harmoniques: 790, solCache: 600, glissement: 764, chute: 200 };
 
 let curseur = 0;
 const borne = (number: number, durationInFrames: number) => {
