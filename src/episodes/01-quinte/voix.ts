@@ -8,7 +8,7 @@ export const enregistrement = (nom: string): string | undefined => {
   return fichiers.keys().includes(cle) ? (fichiers(cle) as string) : undefined;
 };
 
-const ALLURE = 1; // 1 : voix Re-Pitch. 1 / 1.125 : vitesse d'origine
+const ALLURE = 1 / 1.125; // les repères ont été pris sur une voix ralentie ; ici, vitesse d'origine
 export const ACCROCHE = montage(15, [
   { dit: [0.38, 2.68] }, // Do et sol, ça sonne bien ensemble
   { note: 'sol', d: 36 },
@@ -40,7 +40,7 @@ export const HARMONIQUES = montage(18, [
   { note: 'f4', d: 29 },
   { dit: [21.1, 24.06] }, // Ces multiples, on appelle ça les harmoniques
   { note: 'fin', d: 46 },
-]);
+], 14, ALLURE);
 
 export const SOL_CACHE = montage(18, [
   { dit: [0.34, 1.1] }, // On part d'un do
@@ -61,7 +61,7 @@ export const SOL_CACHE = montage(18, [
   { pause: 5 },
   { dit: [26.66, 27.86] }, // plus c'est consonant
   { note: 'fin', d: 50 },
-]);
+], 14, ALLURE);
 
 export const GLISSEMENT = montage(18, [
   { dit: [0.3, 1.56] }, // Prenons les harmoniques du do
@@ -92,7 +92,7 @@ export const GLISSEMENT = montage(18, [
   { pause: 4 },
   { note: 'serie', d: 56 },
   { note: 'fin', d: 46 },
-]);
+], 14, ALLURE);
 
 export const CHUTE = montage(18, [
   { dit: [0.22, 3.46] }, // Et donc voilà pourquoi do et sol sonnent bien ensemble
@@ -101,4 +101,4 @@ export const CHUTE = montage(18, [
   { note: 'dedans', d: 44 },
   { dit: [8.1, 9.86] }, // et il apparaît rapidement
   { note: 'fin', d: 78 },
-], 6);
+], 6, ALLURE);

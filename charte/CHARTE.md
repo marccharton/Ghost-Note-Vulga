@@ -112,3 +112,9 @@ Objectif : qu'on sente un même écosystème, sans confondre les deux.
 
 - Vertical, 1080 × 1920, 30 images par seconde
 - Garder libres le haut et le bas de l'écran, couverts par l'interface d'Instagram
+
+## Zone protégée et enseigne
+
+- Instagram, TikTok et YouTube recouvrent le haut, le bas et la droite de l'image. Tout ce qui compte tient entre 200 et 1500 px de haut, et à gauche de 936 px sous le niveau de Ghosty (`src/shared/cadre.tsx`).
+- Un épisode place ses scènes dans `<Cadre>`. La mer, elle, reste plein écran.
+- `<Enseigne />` : le logo rond et « Ghosty explique », en haut, toute la vidéo.

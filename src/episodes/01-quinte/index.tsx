@@ -1,10 +1,12 @@
-// Épisode 01. Le fond, « Ghost-Note » et Ghosty traversent tout l'épisode ; le reste change à chaque scène.
+// Épisode 01. Le fond, l'enseigne et Ghosty traversent tout l'épisode ; le reste change à chaque scène.
 import '../../shared/text/police';
 import { AbsoluteFill, Sequence } from 'remotion';
+import { Enseigne } from '../../marque/Enseigne';
+import { Cadre } from '../../shared/cadre';
 import { Eau, type Echo } from '../../shared/decor/Eau';
 import type { EpisodeMeta } from '../../shared/episode';
 import { Habillage, type SonHabillage } from '../../shared/sons/Habillage';
-import { colors, police } from '../../shared/theme';
+import { colors } from '../../shared/theme';
 import { SCENES, TOTAL } from './scenes';
 import { Accroche, ECHOS as echosAccroche } from './scenes/Accroche';
 import { Chute, ECHOS as echosChute } from './scenes/Chute';
@@ -36,14 +38,16 @@ const ECHOS: Echo[] = ORDRE.flatMap(({ from, echos }) => echos.map((e) => ({ ...
 const TRANSITIONS: SonHabillage[] = ORDRE.slice(1).map(({ from }) => ({ at: from - 17, son: 'vague' }));
 
 export const Episode: React.FC = () => (
-  <AbsoluteFill>
-    <Eau echos={ECHOS} />
-    <div style={{ ...police, position: 'absolute', top: 128, width: '100%', textAlign: 'center', fontSize: 62, letterSpacing: '-0.03em', color: colors.bleu }}>Ghost-Note</div>
-    {ORDRE.map(({ number, from, durationInFrames, Scene }) => (
-      <Sequence key={number} from={from} durationInFrames={durationInFrames}>
-        <Scene />
-      </Sequence>
-    ))}
+  <AbsoluteFill style={{ backgroundColor: colors.creme }}>
+    <Cadre>
+      <Eau echos={ECHOS} />
+      {ORDRE.map(({ number, from, durationInFrames, Scene }) => (
+        <Sequence key={number} from={from} durationInFrames={durationInFrames}>
+          <Scene />
+        </Sequence>
+      ))}
+    </Cadre>
+    <Enseigne />
     <Habillage sons={TRANSITIONS} />
   </AbsoluteFill>
 );

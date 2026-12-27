@@ -219,7 +219,7 @@ export const Glissement: React.FC = () => {
   const gris = (cote: 'A' | 'B', b: { n: number; commun: number }) => Math.max(ratio * (1 - b.commun), eteint * (1 - eclat(cote, b)));
   // le do est dessiné jusqu'à 18 : au-delà, le sol n'aurait plus rien en face
   const barreauxSol = frame < T.sol ? barreauxB : barreauxB.filter((b) => b.n <= 12);
-  const visible = (z: number) => z > -14 && z < 48;
+  const visible = (z: number) => z > -34 && z < 48;
   const barreau = (x: number, z: number) => ({ min: [x, Y - DEMI, leve(z)] as [number, number, number], max: [x + LARGEUR, Y + DEMI, leve(z) + epaisseur] as [number, number, number] });
   const montant = (x: number) => <Bloc min={[x - 0.35, Y - 0.35, sol]} max={[x + 0.35, Y + 0.35, leve(altitude(60))]} tons={colors.socle} />;
   const xDroite = LARGEUR + xCopie;
@@ -246,7 +246,7 @@ export const Glissement: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ opacity: presence(frame, DUREE), maskImage: fonduHaut(recul), WebkitMaskImage: fonduHaut(recul) }}>
+      <AbsoluteFill style={{ height: 2300, opacity: presence(frame, DUREE), maskImage: fonduHaut(recul), WebkitMaskImage: fonduHaut(recul) }}>
         <SceneIso>
           <Bloc min={[-1.6, Y - 2.2, sol - 2.3]} max={[LARGEUR * 2 + 1.6, Y + 2.2, sol]} tons={colors.socle} />
           {montant(0)}

@@ -2,10 +2,10 @@
   "f0": 261.63,
   "sampleRate": 48000,
   "glissement": [
-    { "t": 11.9667, "rapport": [1, 1] },
-    { "t": 14.1667, "rapport": [16, 15] },
-    { "t": 32.5000, "rapport": [16, 15] },
-    { "t": 34.4333, "rapport": [3, 2] }
+    { "t": 11.0333, "rapport": [1, 1] },
+    { "t": 13.2333, "rapport": [16, 15] },
+    { "t": 30.0667, "rapport": [16, 15] },
+    { "t": 32.0000, "rapport": [3, 2] }
   ],
   "sounds": [
     { "id": "do", "type": "note", "freqs": [261.63], "duration": 54.0 },
