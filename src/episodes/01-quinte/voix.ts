@@ -95,7 +95,7 @@ export const GLISSEMENT = montage(18, [
 ], 14, ALLURE);
 
 export const CHUTE = montage(18, [
-  { dit: [0.22, 3.46], texte: ['Et donc voilà pourquoi', 'do et sol sonnent bien', 'ensemble,'] },
+  { dit: [0.22, 3.46], texte: ['Et donc voilà pourquoi', 'do et sol, ça sonne bien', 'ensemble,'] },
   { note: 'ensemble', d: 40 },
   { dit: [3.78, 7.8], texte: ['tout simplement parce que', 'le sol, en fait,', 'est déjà dans do,'] },
   { note: 'dedans', d: 44 },
