@@ -40,6 +40,7 @@ ghost-note-vulga/
 ## Règles de travail
 
 1. **Le texte vient de Marc.** Script, voix off et titres sont écrits avec son vocabulaire et sa pédagogie. Ne jamais inventer une explication : demander.
+   - **Jamais de tutoiement** : des formes neutres avec « on » (« on a F, la fondamentale », pas « t'as F »).
 2. **Le storyboard validé est le cahier des charges.** Timings, textes et animations viennent de `src/episodes/<slug>/storyboard.md`. Un storyboard marqué « Script à refaire » ne s'anime pas.
 3. **La charte est la seule source de style.** `charte/CHARTE.md` et `src/shared/theme.ts`. Aucune couleur en dur dans les scènes.
 4. **Ghosty suit sa bible.** `charte/GHOSTY.md` : il accompagne, change d'expression, ne cache jamais une information.
@@ -95,6 +96,6 @@ Sans carte graphique (serveur, cloud, GitHub Actions) : ajouter `--gl=swangle` a
 ## Créer un nouvel épisode
 
 1. Copier `src/episodes/_template/` vers `src/episodes/NN-sujet/`.
-2. Partir de l'explication dictée par Marc, en tirer le script, le faire valider.
+2. Partir de l'explication dictée par Marc, en tirer le script, le faire valider. Le script à lire est un Markdown dans le dossier Drive de la vidéo (`script-a-lire.md`, jamais un Google Doc) : un titre par fichier audio, l'écran en citation italique, le texte à dire en gras.
 3. Remplir `storyboard.md` et `audio.config.json`.
 4. Animer scène par scène, puis ajouter l'épisode au registre.
