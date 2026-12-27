@@ -106,4 +106,4 @@ Sans carte graphique (serveur, cloud, GitHub Actions) : ajouter `--gl=swangle` a
 2. Partir de l'explication dictée par Marc, en tirer le script, le faire valider. Le script à lire est un Markdown dans le dossier Drive de la vidéo (`script-a-lire.md`, jamais un Google Doc) : un titre par fichier audio, l'écran en citation italique, le texte à dire en gras.
 3. Remplir `storyboard.md` et `audio.config.json`.
 4. Animer scène par scène, puis ajouter l'épisode au registre.
-5. Une fois la vidéo rendue, déposer dans le `rendu-final` du Drive : la vidéo, le `.srt` et une `fiche-publication.md` (titre, description, tags). Modèle et textes communs : `fiche-chaine.md`, à la racine du Drive.
+5. Une fois la vidéo rendue, déposer dans le `rendu-final` du Drive : la vidéo, la couverture (une affiche, modèle `01-quinte/Couverture.tsx`), le `.srt` et une `fiche-publication.md` (titre, description, tags). Modèle et textes communs : `fiche-chaine.md`, à la racine du Drive.

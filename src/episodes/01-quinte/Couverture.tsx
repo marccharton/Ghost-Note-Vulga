@@ -91,7 +91,7 @@ const Cote: React.FC = () => (
   </Fond>
 );
 
-// b : Ghosty porte une note dans chaque main
+// b, retenue : Ghosty porte une note dans chaque main
 const Mains: React.FC = () => {
   const pose: Pose = { x: 540, y: 1235, size: 1.95, tilt: 0, left: [-5.5, 2.2], right: [5.5, 2.2], sway: 0.6, squash: 1 };
   const R = 3.9;
