@@ -19,7 +19,7 @@ Style validé le 26/12/2026. Remplace l'ancien style « pellicule », abandonné
 |---|---|---|
 | Fond crème | `#F7F4EF` | Matière Sonore |
 | Texte bleu nuit | `#0D1A2E` | Matière Sonore |
-| Bleu signature (Ghost-Note, cercles, eau) | `#0096C7` | Matière Sonore |
+| Bleu signature (cercles, eau) | `#0096C7` | Matière Sonore |
 
 ### Une couleur fixe par rôle
 
@@ -50,7 +50,7 @@ Trois tons par volume : dessus, face droite, face gauche.
   - Graisse maximale (1000)
   - Décontraction à fond (CASL 1)
   - Droite, jamais penchée
-- **Titres** : environ 130 px, sur deux lignes, centrés, une ligne en couleur
+- **Titres** : environ 120 px, sur deux lignes, centrés, une ligne en couleur
 - **Nom de la chaîne** : jamais dans l’image, voir « Zone protégée »
 - **Étiquettes** (×1, ×2, do, sol) : posées sur les faces des blocs, en perspective
 
@@ -111,7 +111,7 @@ Objectif : qu'on sente un même écosystème, sans confondre les deux.
 ## Format
 
 - Vertical, 1080 × 1920, 30 images par seconde
-- Garder libres le haut et le bas de l'écran, couverts par l'interface d'Instagram
+- Garder libres le haut, le bas et la droite : voir « Zone protégée »
 
 ## Zone protégée
 

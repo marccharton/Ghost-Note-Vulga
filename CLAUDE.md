@@ -4,7 +4,7 @@ Projet Remotion et Three.js qui produit des vidéos verticales courtes (environ 
 **Un dossier = un épisode = une vidéo.** Tous les épisodes partagent la même charte, les mêmes briques et le même personnage, Ghosty.
 
 Le contexte privé, les visuels et les pistes explorées sont dans le dossier Drive du projet (« Ghost-Note Vulga »). **Son `AGENTS.md` décrit tout le process**, de l'idée à la publication, et où trouver quoi. Ce qui reste à faire est dans les issues du dépôt. Les idées de vidéos aussi : une issue par idée, étiquette « idée de vidéo ».
-Ce qui est propre à une vidéo est dans `3 - Vidéos/<slug>/`, dont la voix de Marc (`voix/`). **Ce dépôt est public : ne jamais y committer les enregistrements.** Pour un rendu, les copier dans `src/episodes/<slug>/voix/`, ignoré par git.
+Ce qui est propre à une vidéo est dans `2 - Vidéos/<slug>/`, dont la voix de Marc (`voix/`). **Ce dépôt est public : ne jamais y committer les enregistrements.** Pour un rendu, les copier dans `src/episodes/<slug>/voix/`, ignoré par git.
 
 ## Arborescence
 
@@ -52,6 +52,7 @@ ghost-note-vulga/
 7. **Briques partagées stables.** Avant de changer l'une d'elles, vérifie ses usages.
 8. **Avancer par paliers.** Une scène, une validation, puis la suite.
 9. **Toujours par une PR** vers `main`.
+10. **Exports numérotés** : images et vidéos portent leur version au début du nom (`v0.2-…`). v0.x tant que Marc n'a pas validé, v1.0 ensuite. Ne jamais écraser une ancienne version. Détail dans l'`AGENTS.md` du Drive.
 
 ## Contrat d'un épisode ou d'un essai
 
