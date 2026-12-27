@@ -5,7 +5,7 @@ import { SCENES } from '../../episodes/01-quinte/scenes';
 import { Accroche } from '../../episodes/01-quinte/scenes/Accroche';
 import { Glissement } from '../../episodes/01-quinte/scenes/Glissement';
 import { SolCache } from '../../episodes/01-quinte/scenes/SolCache';
-import { Mer, MerDevant } from '../../shared/decor/Mer';
+import { Mer, MerDevant } from '../fonds/Mer';
 import { cercleOnde } from '../../shared/decor/Ondes';
 import type { EpisodeMeta } from '../../shared/episode';
 import { Bloc, SceneIso } from '../../shared/iso/volumes';

@@ -1,5 +1,6 @@
 // « Do et sol, ça sonne bien ensemble. Mais do et do dièse, un peu moins. On dit que ça frotte. Eh bien, on va voir pourquoi. »
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { Echo } from '../../../shared/decor/Eau';
 import { GhostyEnVol } from '../../../shared/ghosty/GhostyEnVol';
 import { BRAS, ghostyA, type Etape } from '../../../shared/ghosty/trajet';
 import { Bassin } from '../../../shared/iso/Bassin';
@@ -20,6 +21,12 @@ const { from, durationInFrames: DUREE } = SCENES.accroche;
 // diese, frotte, question : quand le mot est dit. sonSol, sonDiese : les notes, dans les blancs
 const T = { diese: dit(ACCROCHE, 3.83), frotte: dit(ACCROCHE, 5.84), question: dit(ACCROCHE, 7.44), sonSol: 87, sonDiese: 194 };
 const NOTE = 36;
+// Ce que l'eau du fond ressent : le bassin qui se pose, puis les deux notes
+export const ECHOS: Echo[] = [
+  { de: 2, a: 6, force: 0.7 },
+  { de: T.sonSol, a: T.sonSol + NOTE },
+  { de: T.sonDiese, a: T.sonDiese + NOTE, frotte: true },
+];
 const HABILLAGE: SonHabillage[] = [
   { at: 1, son: 'pose' }, // le bassin se pose
   { at: 117, son: 'monte' }, // on passe au do dièse

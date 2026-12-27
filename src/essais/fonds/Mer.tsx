@@ -1,6 +1,6 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
-import { colors } from '../theme';
-import { cercleOnde } from './Ondes';
+import { colors } from '../../shared/theme';
+import { cercleOnde } from '../../shared/decor/Ondes';
 
 const PLEIN: React.CSSProperties = { position: 'absolute', inset: 0 };
 const DEVANT = 4; // la dernière vague passe devant la scène
