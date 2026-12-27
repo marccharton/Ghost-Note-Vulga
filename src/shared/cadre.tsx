@@ -8,7 +8,7 @@ export const ZONE = { haut: 200, bas: 1500, gauche: 48, droite: 936 } as const;
 
 export type Placement = { k: number; x: number; y: number };
 const PLEIN: Placement = { k: 1, x: 0, y: 0 };
-export const PROTEGE: Placement = { k: 0.8, x: 66, y: 167 };
+export const PROTEGE: Placement = { k: 0.76, x: 75, y: 150 };
 
 const Contexte = createContext<Placement>(PLEIN);
 export const useCadre = () => useContext(Contexte);

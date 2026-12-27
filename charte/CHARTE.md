@@ -117,4 +117,5 @@ Objectif : qu'on sente un même écosystème, sans confondre les deux.
 
 - Instagram, TikTok et YouTube recouvrent le haut, le bas et la droite de l'image. Tout ce qui compte tient entre 200 et 1500 px de haut, et à gauche de 936 px sous le niveau de Ghosty (`src/shared/cadre.tsx`).
 - Un épisode place ses scènes dans `<Cadre>`. La mer, elle, reste plein écran.
-- `<Enseigne />` : le logo rond et « Ghosty explique », en haut, toute la vidéo.
+- `<Enseigne />` : le logo rond et « Ghosty explique », petits, dans le coin en haut à gauche.
+- `<SousTitres />` : les mots dits, sur une ligne, juste au-dessus de la légende. 30 caractères au plus, rien pendant les notes. Le texte est dans `voix.ts`, à côté de chaque phrase.
