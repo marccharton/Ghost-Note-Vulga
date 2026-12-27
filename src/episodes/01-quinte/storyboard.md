@@ -8,9 +8,9 @@ L'ancien storyboard reste dans l'historique du dépôt.
 
 Le sol est déjà dans le do.
 
-## Les cinq scènes (98 s)
+## Les cinq scènes (2 min)
 
-Les scènes 1 à 3 sont calées sur la voix enregistrée (découpe dans `voix.ts`). **Les notes se jouent entre les phrases, jamais sous la voix.** Les suivantes attendent leur enregistrement.
+Les scènes 1 à 4 sont calées sur la voix enregistrée (découpe dans `voix.ts`). **Les notes se jouent entre les phrases, jamais sous la voix.** Les suivantes attendent leur enregistrement.
 
 ### 1 · Accroche · 0 à 10 s
 
@@ -28,24 +28,23 @@ Les scènes 1 à 3 sont calées sur la voix enregistrée (découpe dans `voix.ts
 - **Voix** : « On part d'un do. [F] 2 fois F, c'est encore un do. [2F] 3 fois F, c'est un sol. [3F] Quand on joue un do, il y a déjà un sol dedans. [le do, puis son sol] Le sol, c'est la troisième onde. [3F] Le do juste avant, c'est la deuxième onde. [2F] On dit qu'on a un rapport de 3 pour 2. [la quinte] Et plus le rapport est simple, plus c'est consonant. [do et sol] »
 - **Image** : un escalier de huit marches, hauteur proportionnelle à la fréquence. Puis deux tours de cubes, 3 pour le sol, 2 pour le do
 
-### 4 · Le glissement · 66,1 à 91,5 s
+### 4 · Le glissement · 66,1 à 113,3 s
 
-- **Voix** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun, elle arrive pas avant la 16e harmonique. Le ratio, c'est 16 pour 15. C'est plus compliqué que 3 pour 2. Donc ça frotte. Et si tu continues jusqu'au sol, 3 pour 2, ça retombe en face. Et en plus, do et sol s'entrecoupent à plein de fréquences. »
+- **Voix** : « Prenons les harmoniques du do. À côté, on remet les mêmes, tout tombe donc en face. Maintenant, on glisse le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun n'arrive pas avant la 16e harmonique. Le ratio, c'est donc 16 pour 15. C'est plus compliqué que 3 pour 2, et donc ça frotte. Si on continue jusqu'au sol, 3 pour 2, ça retombe en face. Ça ne frotte plus. Et en plus, do et sol s'entrecoupent à plein de fréquences différentes. »
 
-| Temps dans la scène | Image |
+| Temps dans la scène | Image et son |
 |---|---|
-| 0 à 2,6 s | L'échelle du do |
-| 2,6 à 6,6 s | La même sort à côté, tout s'allume en jaune |
-| 6,6 à 9 s | Elle glisse d'un bloc jusqu'au do dièse |
-| 9 à 10,5 s | Pause, ça frotte |
-| 10,5 à 11,5 s | Montée éclair à la 16e du do, 15e du do dièse |
-| 11,5 à 15,5 s | **Le ratio** : tout passe en gris sauf la note commune. « 16 pour 15 » en cubes, à côté du 3 pour 2 |
-| 15,5 à 16,3 s | Redescente au do dièse |
-| 16,3 à 18,3 s | Elle glisse jusqu'au sol |
-| 18,3 à 20 s | Le jaune revient : 3 avec 2, 6 avec 4 |
-| 20 à 25,5 s | On recule, les deux échelles entières. Les lignes communes s'allument une par une, chacune avec sa note : ×3, ×6, ×9, ×12, ×15, ×18 du do |
+| 0 à 2,7 s | L'échelle du do, puis on l'entend |
+| 2,7 à 7,6 s | La même sort à côté, tout s'allume en jaune, puis on entend les deux |
+| 11,3 à 15 s | Dans un blanc de la voix, elle glisse d'un bloc jusqu'au do dièse, et ça frotte |
+| 18 à 21 s | Montée à la 16e du do, 15e du do dièse, puis on entend cette harmonique |
+| 21 à 27,8 s | **Le ratio** : tout passe en gris sauf la note commune. « 16 pour 15 » en cubes, puis le 3 pour 2 à côté |
+| 27,9 à 29,5 s | Redescente au do dièse, on réentend le frottement |
+| 31,4 à 34,7 s | Elle glisse jusqu'au sol, le jaune revient |
+| 40,5 à 43,6 s | On recule, les deux échelles entières |
+| 43,7 à 47,2 s | Les lignes communes s'allument une par une, chacune avec sa note : ×3, ×6, ×9, ×12, ×15, ×18 du do. Puis do et sol ensemble |
 
-### 5 · La chute · 91,5 à 98,2 s
+### 5 · La chute · 113,3 à 119,9 s
 
 - **Voix** : « Do et sol sonnent bien ensemble, parce que le sol, en fait, il était déjà dans le do. »
 - **Image** : un gros cube do. Le sol en sort en soulevant le couvercle

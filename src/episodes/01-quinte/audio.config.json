@@ -2,13 +2,13 @@
   "f0": 261.63,
   "sampleRate": 48000,
   "glissement": [
-    { "t": 6.6, "rapport": [1, 1] },
-    { "t": 9.0, "rapport": [16, 15] },
-    { "t": 16.3, "rapport": [16, 15] },
-    { "t": 18.3, "rapport": [3, 2] }
+    { "t": 11.5333, "rapport": [1, 1] },
+    { "t": 13.7333, "rapport": [16, 15] },
+    { "t": 31.5, "rapport": [16, 15] },
+    { "t": 33.5, "rapport": [3, 2] }
   ],
   "sounds": [
-    { "id": "do", "type": "note", "freqs": [261.63], "duration": 26.0 },
+    { "id": "do", "type": "note", "freqs": [261.63], "duration": 47.5 },
     { "id": "do_sol", "type": "note", "freqs": [261.63, 392.445], "duration": 5.0 },
     { "id": "do_diese", "type": "note", "freqs": [261.63, 279.072], "duration": 3.0 },
     { "id": "quinte", "type": "note", "freqs": [523.26, 784.89], "duration": 5.0 },
@@ -16,7 +16,7 @@
     { "id": "h2", "type": "sine", "freqs": [523.26], "duration": 27.0 },
     { "id": "h3", "type": "sine", "freqs": [784.89], "duration": 27.0 },
     { "id": "h4", "type": "sine", "freqs": [1046.52], "duration": 27.0 },
-    { "id": "glissement", "type": "glissement", "duration": 26.0 },
+    { "id": "glissement", "type": "glissement", "duration": 47.5 },
     { "id": "commun3", "type": "sine", "freqs": [784.89], "duration": 2.0 },
     { "id": "commun6", "type": "sine", "freqs": [1569.78], "duration": 2.0 },
     { "id": "commun9", "type": "sine", "freqs": [2354.67], "duration": 2.0 },

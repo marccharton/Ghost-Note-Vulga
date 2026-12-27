@@ -34,3 +34,17 @@ export const SOL_CACHE: Phrase[] = [
   { de: 16.92, a: 20.05, at: 592 }, // On dit qu'on a un rapport de 3 pour 2
   { de: 21.62, a: 24.88, at: 736 }, // Et plus le rapport est simple, plus c'est consonant
 ];
+
+export const GLISSEMENT: Phrase[] = [
+  { de: 0.18, a: 1.6, at: 10 }, // Prenons les harmoniques du do
+  { de: 1.9, a: 5.75, at: 82 }, // À côté, on remet les mêmes, tout tombe donc en face
+  { de: 6.98, a: 10.75, at: 228 }, // Maintenant, on glisse le deuxième do jusqu'au do dièse
+  { de: 11.12, a: 12.85, at: 448 }, // Toutes les harmoniques se décalent
+  { de: 14.08, a: 17.65, at: 500 }, // La première en commun n'arrive pas avant la 16e harmonique
+  { de: 19.42, a: 23, at: 632 }, // Le ratio, c'est donc 16 pour 15
+  { de: 24.88, a: 28.05, at: 745 }, // C'est plus compliqué que 3 pour 2, et donc ça frotte
+  { de: 30.18, a: 32.1, at: 884 }, // Si on continue jusqu'au sol
+  { de: 32.28, a: 34.85, at: 1042 }, // 3 pour 2, ça retombe en face
+  { de: 36.38, a: 37.4, at: 1122 }, // Ça ne frotte plus
+  { de: 38.04, a: 42.25, at: 1187 }, // Et en plus, do et sol s'entrecoupent à plein de fréquences différentes
+];

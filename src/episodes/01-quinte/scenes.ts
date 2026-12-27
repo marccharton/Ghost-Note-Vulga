@@ -1,7 +1,7 @@
-// Bornes des scènes, en images. Les scènes 1 à 3 sont calées sur la voix, voir voix.ts.
+// Bornes des scènes, en images. Les scènes 1 à 4 sont calées sur la voix, voir voix.ts.
 import { progress } from '../../shared/lib/anim';
 
-const durees = { accroche: 300, harmoniques: 790, solCache: 892, glissement: 764, chute: 200 };
+const durees = { accroche: 300, harmoniques: 790, solCache: 892, glissement: 1416, chute: 200 };
 
 let curseur = 0;
 const borne = (number: number, durationInFrames: number) => {
