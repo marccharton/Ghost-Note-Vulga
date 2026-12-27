@@ -23,3 +23,14 @@ export const HARMONIQUES: Phrase[] = [
   { de: 15.66, a: 17.5, at: 566 }, // 4 fois F, etc.
   { de: 18.66, a: 21.6, at: 648 }, // Ces multiples, on appelle ça les harmoniques
 ];
+
+export const SOL_CACHE: Phrase[] = [
+  { de: 0.2, a: 1.25, at: 8 }, // On part d'un do
+  { de: 1.62, a: 3.7, at: 66 }, // 2 fois F, c'est encore un do
+  { de: 4.04, a: 6.1, at: 156 }, // 3 fois F, c'est un sol
+  { de: 6.88, a: 10, at: 250 }, // Quand on joue un do, il y a déjà un sol dedans
+  { de: 11.28, a: 13.6, at: 396 }, // Le sol, c'est la troisième onde
+  { de: 13.94, a: 16.7, at: 487 }, // Le do juste avant, c'est la deuxième onde
+  { de: 16.92, a: 20.05, at: 592 }, // On dit qu'on a un rapport de 3 pour 2
+  { de: 21.62, a: 24.88, at: 736 }, // Et plus le rapport est simple, plus c'est consonant
+];

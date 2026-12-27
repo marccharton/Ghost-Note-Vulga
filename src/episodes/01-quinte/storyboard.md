@@ -8,9 +8,9 @@ L'ancien storyboard reste dans l'historique du dépôt.
 
 Le sol est déjà dans le do.
 
-## Les cinq scènes (88 s)
+## Les cinq scènes (98 s)
 
-Les scènes 1 et 2 sont calées sur la voix enregistrée (découpe dans `voix.ts`). **Les notes se jouent entre les phrases, jamais sous la voix.** Les suivantes attendent leur enregistrement.
+Les scènes 1 à 3 sont calées sur la voix enregistrée (découpe dans `voix.ts`). **Les notes se jouent entre les phrases, jamais sous la voix.** Les suivantes attendent leur enregistrement.
 
 ### 1 · Accroche · 0 à 10 s
 
@@ -23,12 +23,12 @@ Les scènes 1 et 2 sont calées sur la voix enregistrée (découpe dans `voix.ts
 - **Voix** : « Un son, c'est une onde. [F] Mais ce n'est pas juste une onde. C'est une onde, plus plein d'autres, qui sont des multiples de la première. [toute la note] On a donc F, la fondamentale, [F] puis 2 fois F, [2F] 3 fois F, [3F] 4 fois F, etc. [4F] Ces multiples, on appelle ça les harmoniques. [toute la note] »
 - **Image** : quatre tranches d'eau, toujours visibles. On filtre : celle dont on parle est en couleur, les autres en gris
 
-### 3 · Le sol caché, puis 3 pour 2 · 36,3 à 56,3 s
+### 3 · Le sol caché, puis 3 pour 2 · 36,3 à 66,1 s
 
-- **Voix** : « Pars d'un do. 2 fois F, c'est encore un do. 3 fois F, c'est un sol. Donc quand tu joues un do, y a déjà un sol dedans. Le sol, c'est la 3e. Le do juste avant, c'est la 2e. 3 pour 2 : c'est la quinte. Et plus le rapport est simple, plus c'est consonant. »
+- **Voix** : « On part d'un do. [F] 2 fois F, c'est encore un do. [2F] 3 fois F, c'est un sol. [3F] Quand on joue un do, il y a déjà un sol dedans. [le do, puis son sol] Le sol, c'est la troisième onde. [3F] Le do juste avant, c'est la deuxième onde. [2F] On dit qu'on a un rapport de 3 pour 2. [la quinte] Et plus le rapport est simple, plus c'est consonant. [do et sol] »
 - **Image** : un escalier de huit marches, hauteur proportionnelle à la fréquence. Puis deux tours de cubes, 3 pour le sol, 2 pour le do
 
-### 4 · Le glissement · 56,3 à 81,8 s
+### 4 · Le glissement · 66,1 à 91,5 s
 
 - **Voix** : « Prends les harmoniques du do. À côté, tu remets les mêmes : tout tombe en face. Maintenant, tu glisses le deuxième do jusqu'au do dièse. Toutes les harmoniques se décalent. La première en commun, elle arrive pas avant la 16e harmonique. Le ratio, c'est 16 pour 15. C'est plus compliqué que 3 pour 2. Donc ça frotte. Et si tu continues jusqu'au sol, 3 pour 2, ça retombe en face. Et en plus, do et sol s'entrecoupent à plein de fréquences. »
 
@@ -45,7 +45,7 @@ Les scènes 1 et 2 sont calées sur la voix enregistrée (découpe dans `voix.ts
 | 18,3 à 20 s | Le jaune revient : 3 avec 2, 6 avec 4 |
 | 20 à 25,5 s | On recule, les deux échelles entières. Les lignes communes s'allument une par une, chacune avec sa note : ×3, ×6, ×9, ×12, ×15, ×18 du do |
 
-### 5 · La chute · 81,8 à 88,5 s
+### 5 · La chute · 91,5 à 98,2 s
 
 - **Voix** : « Do et sol sonnent bien ensemble, parce que le sol, en fait, il était déjà dans le do. »
 - **Image** : un gros cube do. Le sol en sort en soulevant le couvercle
