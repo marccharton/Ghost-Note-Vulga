@@ -1,12 +1,12 @@
 // Essai : cinq fonds derrière les scènes de la vidéo 1. Fond 0 = le fond actuel
 import '../../shared/text/police';
 import { AbsoluteFill, Freeze, Sequence, useCurrentFrame } from 'remotion';
-import { SCENES } from '../../episodes/01-quinte/scenes';
-import { Accroche } from '../../episodes/01-quinte/scenes/Accroche';
-import { Chute } from '../../episodes/01-quinte/scenes/Chute';
-import { Glissement } from '../../episodes/01-quinte/scenes/Glissement';
-import { Harmoniques } from '../../episodes/01-quinte/scenes/Harmoniques';
-import { SolCache } from '../../episodes/01-quinte/scenes/SolCache';
+import { SCENES } from '../../episodes/01-do-et-sol-sonnent-bien/scenes';
+import { Accroche } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/Accroche';
+import { Chute } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/Chute';
+import { Glissement } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/Glissement';
+import { Harmoniques } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/Harmoniques';
+import { SolCache } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/SolCache';
 import { Ondes, cercleOnde } from '../../shared/decor/Ondes';
 import type { EpisodeMeta } from '../../shared/episode';
 import { ISO } from '../../shared/iso/projection';

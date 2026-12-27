@@ -1,4 +1,4 @@
-// Essai du style « Air » sur la scène 1 de 01-quinte.
+// Essai du style « Air » sur la scène 1 de 01-do-et-sol-sonnent-bien.
 // Les quatre ondes existent du début à la fin : on filtre, on n'en ajoute jamais.
 // Sans sous-titres : le texte sera celui de Marc.
 import '../../shared/text/police';

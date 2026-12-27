@@ -1,10 +1,10 @@
 // Essai : où poser les objets ? Quatre façons de garder l'eau sans l'effet « case qui flotte au-dessus de la mer »
 import '../../shared/text/police';
 import { AbsoluteFill, Freeze, Sequence, useCurrentFrame } from 'remotion';
-import { SCENES } from '../../episodes/01-quinte/scenes';
-import { Accroche } from '../../episodes/01-quinte/scenes/Accroche';
-import { Glissement } from '../../episodes/01-quinte/scenes/Glissement';
-import { SolCache } from '../../episodes/01-quinte/scenes/SolCache';
+import { SCENES } from '../../episodes/01-do-et-sol-sonnent-bien/scenes';
+import { Accroche } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/Accroche';
+import { Glissement } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/Glissement';
+import { SolCache } from '../../episodes/01-do-et-sol-sonnent-bien/scenes/SolCache';
 import { Mer, MerDevant } from '../fonds/Mer';
 import { cercleOnde } from '../../shared/decor/Ondes';
 import type { EpisodeMeta } from '../../shared/episode';

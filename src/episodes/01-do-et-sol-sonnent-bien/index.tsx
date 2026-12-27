@@ -14,9 +14,9 @@ import { Harmoniques, ECHOS as echosHarmoniques } from './scenes/Harmoniques';
 import { SolCache, ECHOS as echosSolCache } from './scenes/SolCache';
 
 export const meta: EpisodeMeta = {
-  id: 'quinte',
-  slug: '01-quinte',
-  title: 'Pourquoi la quinte sonne bien ?',
+  id: 'do-et-sol',
+  slug: '01-do-et-sol-sonnent-bien',
+  title: 'Pourquoi do et sol sonnent bien ?',
   durationInFrames: TOTAL,
   fps: 30,
   width: 1080,

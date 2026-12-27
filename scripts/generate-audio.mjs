@@ -1,5 +1,5 @@
 // Génère les WAV d'un épisode à partir de src/episodes/<slug>/audio.config.json
-// Usage : node scripts/generate-audio.mjs 01-quinte (cherche dans src/episodes puis src/essais)
+// Usage : node scripts/generate-audio.mjs 01-do-et-sol-sonnent-bien (cherche dans src/episodes puis src/essais)
 //
 // Types de sons :
 //   "note" : chaque fréquence avec 8 harmoniques d'amplitude 1/n (timbre doux)

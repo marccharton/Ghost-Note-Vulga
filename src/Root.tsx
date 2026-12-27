@@ -1,6 +1,6 @@
 import { Composition, Folder, Still } from 'remotion';
 import { episodes } from './episodes';
-import { Couverture } from './episodes/01-quinte/Couverture';
+import { Couverture } from './episodes/01-do-et-sol-sonnent-bien/Couverture';
 import { essais } from './essais';
 import { Banniere } from './marque/Banniere';
 import { LOGOS, Logo } from './marque/Logo';
@@ -24,7 +24,7 @@ export const Root: React.FC = () => (
   <>
     <Folder name="episodes">{compositions(episodes)}</Folder>
     <Folder name="couvertures">
-      <Still id="couverture-quinte" component={Couverture} width={1080} height={1920} />
+      <Still id="couverture-do-et-sol" component={Couverture} width={1080} height={1920} />
     </Folder>
     <Folder name="essais">{compositions(essais)}</Folder>
     <Folder name="marque">

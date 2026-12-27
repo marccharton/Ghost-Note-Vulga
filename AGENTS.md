@@ -41,7 +41,7 @@ ghost-note-vulga/
     ├── episodes/              ← les vidéos à publier
     │   ├── index.ts           ← registre
     │   ├── _template/         ← modèle à copier
-    │   └── 01-quinte/         ← storyboard, scènes, couverture, notes
+    │   └── 01-do-et-sol-sonnent-bien/         ← storyboard, scènes, couverture, notes
     └── essais/                ← tests de style, jamais publiés
         └── index.ts           ← registre
 ```
@@ -66,9 +66,9 @@ ghost-note-vulga/
 
 ```ts
 export const meta: EpisodeMeta = {
-  id: 'quinte',                 // id de composition Remotion (lettres, chiffres, tirets)
-  slug: '01-quinte',
-  title: 'Pourquoi la quinte sonne bien ?',
+  id: 'do-et-sol',                 // id de composition Remotion (lettres, chiffres, tirets)
+  slug: '01-do-et-sol-sonnent-bien',
+  title: 'Pourquoi do et sol sonnent bien ?',
   durationInFrames: TOTAL,       // calculé depuis la voix, dans scenes.ts
   fps: 30,
   width: 1080,
@@ -98,13 +98,13 @@ Puis une ligne dans le registre, `src/episodes/index.ts` ou `src/essais/index.ts
 ## Commandes
 
 ```
-npm run dev                                         # Remotion Studio
-npm run lint                                        # ESLint et TypeScript
-node scripts/generate-audio.mjs filtre-harmoniques  # génère les sons d'un épisode ou d'un essai
-node scripts/generer-srt.mjs 01-quinte out/quinte.srt  # fichier de sous-titres d'un épisode
-npx remotion render quinte out/v1.1-01-quinte.mp4      # une vidéo entière, ou une scène avec --frames=debut-fin
-npx remotion still couverture-quinte out/v1.1-couverture.png
-npx remotion still banniere docs/images/banniere.png   # la bannière du README
+npm run dev                                                               # Remotion Studio
+npm run lint                                                              # ESLint et TypeScript
+node scripts/generate-audio.mjs filtre-harmoniques                        # génère les sons d'un épisode ou d'un essai
+node scripts/generer-srt.mjs 01-do-et-sol-sonnent-bien out/do-et-sol.srt  # fichier de sous-titres d'un épisode
+npx remotion render do-et-sol out/v1.1-01-do-et-sol-sonnent-bien.mp4      # une vidéo entière, ou une scène avec --frames=debut-fin
+npx remotion still couverture-do-et-sol out/v1.1-couverture.png
+npx remotion still banniere docs/images/banniere.png                      # la bannière du README
 ```
 
 Sans carte graphique (serveur, cloud, GitHub Actions) : ajouter `--gl=swangle` au rendu.
@@ -115,4 +115,4 @@ Sans carte graphique (serveur, cloud, GitHub Actions) : ajouter `--gl=swangle` a
 2. Partir de l'explication dictée par Marc, en tirer le script, le faire valider. Le script à lire est un Markdown dans le dossier Drive de la vidéo (`script-a-lire.md`, jamais un Google Doc) : un titre par fichier audio, l'écran en citation italique, le texte à dire en gras.
 3. Remplir `storyboard.md` et `audio.config.json`.
 4. Animer scène par scène, puis ajouter l'épisode au registre.
-5. Une fois la vidéo rendue, déposer dans le `rendu-final` du Drive : la vidéo, la couverture (une affiche, modèle `01-quinte/Couverture.tsx`), le `.srt` et une `fiche-publication.md` (titre, description, tags). Modèle et textes communs : `fiche-chaine.md`, à la racine du Drive.
+5. Une fois la vidéo rendue, déposer dans le `rendu-final` du Drive : la vidéo, la couverture (une affiche, modèle `01-do-et-sol-sonnent-bien/Couverture.tsx`), le `.srt` et une `fiche-publication.md` (titre, description, tags). Modèle et textes communs : `fiche-chaine.md`, à la racine du Drive.
