@@ -18,9 +18,10 @@ import { SCENES, presence } from '../scenes';
 import { ACCROCHE, enregistrement } from '../voix';
 
 const { from, durationInFrames: DUREE } = SCENES.accroche;
+const v = (s: number) => dit(ACCROCHE.phrases, s);
 // diese, frotte, question : quand le mot est dit. sonSol, sonDiese : les notes, dans les blancs
-const T = { diese: dit(ACCROCHE, 3.83), frotte: dit(ACCROCHE, 5.84), question: dit(ACCROCHE, 7.44), sonSol: 87, sonDiese: 194 };
-const NOTE = 36;
+const T = { diese: v(3.83), frotte: v(5.84), question: v(7.44), sonSol: ACCROCHE.note('sol').de, sonDiese: ACCROCHE.note('diese').de };
+const NOTE = ACCROCHE.note('sol').d;
 // Ce que l'eau du fond ressent : le bassin qui se pose, puis les deux notes
 export const ECHOS: Echo[] = [
   { de: 2, a: 6, force: 0.7 },
@@ -29,8 +30,8 @@ export const ECHOS: Echo[] = [
 ];
 const HABILLAGE: SonHabillage[] = [
   { at: 1, son: 'pose' }, // le bassin se pose
-  { at: 117, son: 'monte' }, // on passe au do dièse
-  { at: dit(ACCROCHE, 6.95), son: 'goutte' }, // la question arrive
+  { at: ACCROCHE.note('sol').a - 6, son: 'monte' }, // on passe au do dièse
+  { at: v(6.86) + 3, son: 'goutte' }, // la question arrive
 ];
 
 const TRAJET: Etape[] = [
@@ -93,14 +94,14 @@ export const Accroche: React.FC = () => {
       <Titres
         frame={frame}
         titres={[
-          { de: -14, a: dit(ACCROCHE, 3.4) - 6, lignes: ['Do et sol', 'ça sonne bien'], couleur: colors.sol[1] },
-          { de: dit(ACCROCHE, 3.4) - 6, a: T.frotte - 2, lignes: ['Do et do dièse', 'un peu moins'], couleur: colors.frotte[2] },
+          { de: -14, a: v(3.4) - 6, lignes: ['Do et sol', 'ça sonne bien'], couleur: colors.sol[1] },
+          { de: v(3.4) - 6, a: T.frotte - 2, lignes: ['Do et do dièse', 'un peu moins'], couleur: colors.frotte[2] },
           { de: T.frotte - 2, a: T.question - 8, lignes: ['On dit que', 'ça frotte'], couleur: colors.frotte[2] },
           { de: T.question - 8, a: DUREE, lignes: ['On va voir', 'pourquoi'], couleur: colors.nuit },
         ]}
       />
       <Habillage sons={HABILLAGE} />
-      <Voix src={enregistrement('1-accroche-traitee')} phrases={ACCROCHE} />
+      <Voix src={enregistrement('1-accroche-traitee')} phrases={ACCROCHE.phrases} />
       <Sequence from={T.sonSol} durationInFrames={NOTE} layout="none">
         <Audio src={doSol} volume={son(NOTE)} />
       </Sequence>

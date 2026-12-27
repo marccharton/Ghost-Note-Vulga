@@ -1,5 +1,4 @@
 // Découpe de la voix. Les notes se jouent dans les blancs entre deux phrases, jamais sous la voix.
-import type { Phrase } from '../../shared/voix/Voix';
 import { montage } from '../../shared/voix/montage';
 
 // Enregistrements dans le Drive, à copier dans voix/ avant un rendu. Absents, l'épisode reste muet
@@ -9,11 +8,17 @@ export const enregistrement = (nom: string): string | undefined => {
   return fichiers.keys().includes(cle) ? (fichiers(cle) as string) : undefined;
 };
 
-export const ACCROCHE: Phrase[] = [
-  { de: 0.28, a: 2.9, at: 12 }, // Do et sol, ça sonne bien ensemble
-  { de: 3.3, a: 5.6, at: 130 }, // Mais do et do dièse, un peu moins
-  { de: 5.74, a: 8.8, at: 229 }, // On dit que ça frotte. Eh bien, on va voir pourquoi
-];
+const ALLURE = 1; // 1 : voix Re-Pitch. 1 / 1.125 : vitesse d'origine
+export const ACCROCHE = montage(15, [
+  { dit: [0.38, 2.68] }, // Do et sol, ça sonne bien ensemble
+  { note: 'sol', d: 36 },
+  { pause: 7 },
+  { dit: [3.4, 5.32] }, // Mais do et do dièse, un peu moins
+  { note: 'diese', d: 36 },
+  { dit: [5.84, 6.86] }, // On dit que ça frotte
+  { pause: 13 },
+  { dit: [7.44, 8.58] }, // Eh bien, on va voir pourquoi
+], 20, ALLURE);
 
 // Les scènes 2 à 5 démarrent à l'image 18 : la vague de transition a le temps de passer
 export const HARMONIQUES = montage(18, [

@@ -11,15 +11,15 @@ const MARGE = 3; // images entre la voix et une note
 type Element = { dit: [number, number] } | { note: string; d: number } | { pause: number };
 export type Note = { de: number; a: number; d: number };
 
-export const montage = (depart: number, elements: Element[], reste = 14) => {
+export const montage = (depart: number, elements: Element[], reste = 14, allure = 1) => {
   const phrases: Phrase[] = [];
   const notes: Record<string, Note> = {};
   let curseur = depart;
   elements.forEach((e) => {
     if ('dit' in e) {
       const [s, f] = e.dit;
-      phrases.push({ de: s - AVANCE, a: f + TRAINE, at: curseur - Math.round(AVANCE * FPS) });
-      curseur += Math.round((f - s) * FPS) + MARGE;
+      phrases.push({ de: s - AVANCE, a: f + TRAINE, at: curseur - Math.round(AVANCE * allure * FPS), allure });
+      curseur += Math.round((f - s) * allure * FPS) + MARGE;
     } else if ('note' in e) {
       notes[e.note] = { de: curseur, a: curseur + e.d, d: e.d };
       curseur += e.d + MARGE;
