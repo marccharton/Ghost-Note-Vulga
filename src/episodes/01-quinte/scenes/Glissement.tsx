@@ -3,6 +3,7 @@
 // Le jaune n'est jamais posé à la main : il s'allume quand deux harmoniques coïncident vraiment.
 import { AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import config from '../audio.config.json';
+import type { Echo } from '../../../shared/decor/Eau';
 import { GhostyEnVol } from '../../../shared/ghosty/GhostyEnVol';
 import { BRAS, ghostyA, type Etape } from '../../../shared/ghosty/trajet';
 import { isoMatrix, project } from '../../../shared/iso/projection';
@@ -12,6 +13,7 @@ import { melange, passage } from '../../../shared/lib/couleur';
 import { octaves } from '../../../shared/lib/glissement';
 import { Titres, type TitreMinute } from '../../../shared/text/Titres';
 import { audio, colors, police } from '../../../shared/theme';
+import { Voix, dit } from '../../../shared/voix/Voix';
 import commun16 from '../audio/commun16.wav';
 import commun12 from '../audio/commun12.wav';
 import commun15 from '../audio/commun15.wav';
@@ -22,28 +24,64 @@ import commun9 from '../audio/commun9.wav';
 import sonDo from '../audio/do.wav';
 import sonGlissement from '../audio/glissement.wav';
 import { SCENES, presence } from '../scenes';
+import { GLISSEMENT, enregistrement } from '../voix';
 
 const { from, durationInFrames: DUREE } = SCENES.glissement;
 
-// Repères de la scène, en frames
+// Le glissement s'entend : il se joue donc entre deux phrases, aux temps d'audio.config.json
+const N = GLISSEMENT.note;
+const G = config.glissement.map((e) => Math.round(e.t * 30));
+if (G[0] !== N('versDiese').de + 8 || G[2] !== N('versSol').de + 4) throw new Error(`Glissements à recaler dans audio.config.json : ${N('versDiese').de + 8} et ${N('versSol').de + 4}`);
+// Les moments où chaque mot est dit
+const v = (s: number) => dit(GLISSEMENT.phrases, s);
 const T = {
   echelle: 4,
-  son: 24,
-  copie: 78, // la deuxième échelle sort de la première
-  copieFin: 108,
-  liens: 112, // tout tombe en face
-  dieseDebut: 198,
-  diese: 270,
-  monte: 315, // on va chercher la 16e
-  haut: 333,
-  ratio: 346, // l'échelle passe en sourdine, le ratio arrive
-  frotte: 424,
-  descend: 465,
-  bas: 483,
-  sol: 549,
-  recul: 600, // on voit les deux échelles en entier
-  serie: 630, // les harmoniques communes s'allument une par une
-} as const;
+  copie: v(2.36), // la deuxième échelle sort de la première
+  copieFin: v(3.82),
+  liens: v(4.82), // tout tombe en face
+  diese: G[1],
+  monte: v(17.21), // on va chercher la 16e
+  haut: v(18.56),
+  ratio: v(21.96), // l'échelle passe en sourdine, le ratio arrive
+  seize: v(23.45),
+  trois: v(28.97),
+  frotte: v(30.42),
+  descend: N('frotte').de,
+  bas: N('frotte').de + 18,
+  sol: G[3],
+  recul: v(43.85), // on voit les deux échelles en entier
+  serie: N('serie').de, // les harmoniques communes s'allument une par une
+  final: N('fin').de,
+};
+// Ce qu'on entend, dans les blancs de la voix. `copie` : la deuxième note joue aussi
+const ECOUTES = [
+  { ...N('do'), volume: 0.35, copie: false },
+  { ...N('unisson'), volume: 0.18, copie: true },
+  { ...N('versDiese'), volume: 0.25, copie: true },
+  { ...N('frotte'), volume: 0.25, copie: true },
+  { ...N('versSol'), volume: 0.25, copie: true },
+  { ...N('quinte'), volume: 0.25, copie: true },
+  { ...N('serie'), a: T.final, volume: 0.1, copie: true },
+  { ...N('fin'), volume: 0.25, copie: true },
+];
+// L'eau du fond : calme tant que les deux notes s'accordent, hachée dès que la deuxième se décale
+export const ECHOS: Echo[] = [
+  N('do'),
+  N('unisson'),
+  { de: N('versDiese').de, a: G[0] + 8 },
+  { de: G[0] + 8, a: N('versDiese').a, frotte: true },
+  { ...N('seize'), serre: 4, force: 0.8 },
+  { ...N('frotte'), frotte: true },
+  { de: N('versSol').de, a: G[3] - 6, frotte: true },
+  { de: G[3] - 6, a: N('versSol').a },
+  N('quinte'),
+  { ...N('serie'), serre: 3, force: 0.7 },
+  N('fin'),
+];
+const ecoute = (f: number, copie: boolean) => {
+  const e = ECOUTES.find((k) => f >= k.de && f < k.a);
+  return e && (e.copie || !copie) ? e.volume * interpolate(f, [e.de, e.de + 3, e.a - 10, e.a - 1], [0, 1, 1, 0], clamp) : 0;
+};
 
 const RANGS = Array.from({ length: 18 }, (_, i) => i + 1);
 // Harmoniques du do qu'on retrouve dans le sol : une sur trois
@@ -68,50 +106,70 @@ const coincide = (ecart: number) => interpolate(Math.abs(ecart), [0.015, 0.06], 
 
 const TRAJET: Etape[] = [
   { at: 0, x: 945, y: 830, tilt: 0.04, ...BRAS.repos, face: 'montre' },
-  { at: 26, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
-  { at: 78, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
-  { at: 100, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 118, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 136, x: 945, y: 800, tilt: 0, ...BRAS.enAir, face: 'content' },
-  { at: 200, x: 945, y: 800, tilt: 0, ...BRAS.enAir, face: 'content' },
-  { at: 224, x: 945, y: 780, tilt: 0.06, ...BRAS.repos, face: 'pense' },
-  { at: 252, x: 945, y: 780, tilt: 0.06, ...BRAS.repos, face: 'pense' },
-  { at: 270, x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
-  { at: 314, x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
-  { at: 333, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
-  { at: 352, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
-  { at: 374, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
-  { at: 418, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
-  { at: 434, x: 945, y: 750, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
-  { at: 495, x: 945, y: 810, tilt: -0.04, ...BRAS.casque, face: 'grimace' },
-  { at: 545, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
-  { at: 559, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
-  { at: 598, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
-  { at: 624, x: 945, y: 1210, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 632, x: 945, y: 1210, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
-  { at: 684, x: 945, y: 720, tilt: 0.08, ...BRAS.montreGauche, face: 'content' },
-  { at: 704, x: 945, y: 720, tilt: 0.05, ...BRAS.enAir, face: 'content' },
-  { at: 720, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('do').de - 10, x: 945, y: 800, tilt: 0.05, ...BRAS.repos, face: 'montre' },
+  { at: N('do').de + 2, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
+  { at: N('do').a, x: 945, y: 800, tilt: 0.05, ...BRAS.casque, face: 'ecoute' },
+  { at: T.copie + 12, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: T.liens, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: T.liens + 18, x: 945, y: 800, tilt: 0, ...BRAS.enAir, face: 'content' },
+  { at: N('unisson').a, x: 945, y: 800, tilt: 0, ...BRAS.enAir, face: 'content' },
+  { at: N('unisson').a + 20, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: N('versDiese').de - 4, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: G[0] + 8, x: 945, y: 780, tilt: 0.06, ...BRAS.repos, face: 'pense' },
+  { at: T.diese - 18, x: 945, y: 780, tilt: 0.06, ...BRAS.repos, face: 'pense' },
+  { at: T.diese, x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
+  { at: v(14.29), x: 945, y: 800, tilt: -0.06, ...BRAS.casque, face: 'grimace' },
+  { at: T.monte - 10, x: 945, y: 800, tilt: 0.05, ...BRAS.repos, face: 'pense' },
+  { at: T.monte, x: 945, y: 800, tilt: 0.05, ...BRAS.repos, face: 'pense' },
+  { at: T.haut, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
+  { at: T.ratio, x: 945, y: 760, tilt: 0.08, ...BRAS.montreGauche, face: 'surpris' },
+  { at: T.seize, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
+  { at: T.frotte - 4, x: 945, y: 740, tilt: 0.04, ...BRAS.repos, face: 'bof' },
+  { at: T.frotte + 10, x: 945, y: 760, tilt: -0.05, ...BRAS.casque, face: 'grimace' },
+  { at: N('frotte').a - 2, x: 945, y: 810, tilt: -0.04, ...BRAS.casque, face: 'grimace' },
+  { at: N('frotte').a + 16, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: N('versSol').de - 3, x: 945, y: 860, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: N('versSol').de + 15, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
+  { at: T.sol - 6, x: 945, y: 800, tilt: 0.04, ...BRAS.casque, face: 'ecoute' },
+  { at: T.sol + 8, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('versSol').a - 2, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('versSol').a + 14, x: 945, y: 800, tilt: 0.05, ...BRAS.enAir, face: 'content' },
+  { at: N('quinte').de - 6, x: 945, y: 800, tilt: 0.05, ...BRAS.enAir, face: 'content' },
+  { at: N('quinte').de + 6, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('quinte').a - 1, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
+  { at: N('quinte').a + 14, x: 945, y: 800, tilt: 0.05, ...BRAS.montreGauche, face: 'montre' },
+  { at: T.recul, x: 945, y: 800, tilt: 0.05, ...BRAS.montreGauche, face: 'montre' },
+  { at: T.serie - 30, x: 945, y: 1210, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: T.serie, x: 945, y: 1210, tilt: 0.08, ...BRAS.montreGauche, face: 'montre' },
+  { at: T.serie + 50, x: 945, y: 720, tilt: 0.08, ...BRAS.montreGauche, face: 'content' },
+  { at: T.final + 8, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
   { at: DUREE, x: 945, y: 800, tilt: 0.08, ...BRAS.chant, face: 'chante' },
 ];
 
 const TITRES: TitreMinute[] = [
-  { de: 0, a: 242, lignes: ['Do et do', 'tout tombe en face'], couleur: colors.do[1] },
-  { de: 244, a: T.ratio, lignes: ['Do et do dièse', 'ça frotte'], couleur: colors.frotte[2] },
-  { de: T.ratio, a: T.frotte, lignes: ['Le ratio', '16 pour 15'], couleur: colors.frotte[2] },
-  { de: T.frotte, a: 519, lignes: ['16 pour 15', 'ça frotte'], couleur: colors.frotte[2] },
-  { de: 521, a: T.recul, lignes: ['3 pour 2', 'ça retombe en face'], couleur: colors.sol[1] },
-  { de: T.recul, a: DUREE, lignes: ['Do et sol', 's’entrecoupent'], couleur: colors.sol[1] },
-];
+  { s: 0, lignes: ['Les harmoniques', 'du do'], couleur: colors.do[1] },
+  { s: 2.25, lignes: ['À côté', 'les mêmes'], couleur: colors.do[1] },
+  { s: 4.82, lignes: ['Do et do', 'tout tombe en face'], couleur: colors.do[1] },
+  { s: 7.96, lignes: ['On glisse', 'jusqu’au do dièse'], couleur: colors.frotte[2] },
+  { s: 12.62, lignes: ['Les harmoniques', 'se décalent'], couleur: colors.frotte[2] },
+  { s: 15.95, lignes: ['La 1re en commun', 'à la 16e'], couleur: colors.frotte[2] },
+  { s: 21.96, lignes: ['Le ratio', '16 pour 15'], couleur: colors.frotte[2] },
+  { s: 28.1, lignes: ['Plus compliqué', 'que 3 pour 2'], couleur: colors.frotte[2] },
+  { s: 30.42, lignes: ['Et donc', 'ça frotte'], couleur: colors.frotte[2] },
+  { s: 34.06, lignes: ['On continue', 'jusqu’au sol'], couleur: colors.sol[1] },
+  { s: 36.43, lignes: ['3 pour 2', 'ça retombe en face'], couleur: colors.sol[1] },
+  { s: 41.04, lignes: ['Do et sol', 'ça ne frotte plus'], couleur: colors.sol[1] },
+  { s: 42.91, lignes: ['Do et sol', 's’entrecoupent'], couleur: colors.sol[1] },
+].map(({ s, lignes, couleur }, i, tous) => ({ de: i ? v(s) - 2 : 0, a: i + 1 < tous.length ? v(tous[i + 1].s) - 2 : DUREE, lignes: lignes as [string, string], couleur }));
 
 // Deux ratios en cubes, tous de la même taille : on voit tout de suite lequel est simple
 const CUBE = { demi: 0.75, haut: 0.68, pas: 0.79 };
 const BAS_TOURS = 1600;
 const TOURS = [
-  { sx: 752, cubes: 3, at: T.ratio + 6, tons: colors.sol },
-  { sx: 832, cubes: 2, at: T.ratio + 10, tons: colors.do },
-  { sx: 932, cubes: 16, at: T.ratio + 18, tons: colors.commun },
-  { sx: 1012, cubes: 15, at: T.ratio + 22, tons: colors.commun },
+  { sx: 752, cubes: 3, at: T.trois, tons: colors.sol },
+  { sx: 832, cubes: 2, at: T.trois + 5, tons: colors.do },
+  { sx: 932, cubes: 16, at: T.seize, tons: colors.commun },
+  { sx: 1012, cubes: 15, at: T.seize + 4, tons: colors.commun },
 ].map((t) => ({ ...t, x: 17 + (t.sx - 540) / 52, y: 17 - (t.sx - 540) / 52 }));
 
 // Les échelles se perdent sous le titre, en suivant la pente isométrique
@@ -120,7 +178,7 @@ const fonduHaut = (recul: number) => `linear-gradient(210deg, transparent ${800 
 export const Glissement: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sol, 604], [712, DUREE + 10]], tremble: [[T.diese - 4, T.monte], [T.frotte + 4, T.bas + 14]], clignements: [58, 170, 398, 514, 660] });
+  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sol, N('versSol').a], [N('quinte').de - 2, N('quinte').a + 2], [T.final, DUREE + 10]], tremble: [[T.diese - 4, N('versDiese').a], [T.frotte, N('frotte').a]], clignements: [50, 140, 300, 520, 640, 760, 1000, 1150, 1330] });
 
   // Où en est la deuxième échelle, en demi-tons au-dessus du do
   const decalage = 12 * octaves(config.glissement, frame / fps);
@@ -154,14 +212,14 @@ export const Glissement: React.FC = () => {
   // pendant le ratio, seule l'harmonique commune reste en couleur
   const ratio = progress(frame, T.ratio, 8) * (1 - progress(frame, T.descend - 6, 8));
   // recul : tout s'éteint, puis chaque harmonique commune se rallume à son tour
-  const eteint = progress(frame, T.recul + 4, 10);
+  const eteint = progress(frame, T.serie - 14, 9);
   const rang = (cote: 'A' | 'B', n: number) => n / (cote === 'A' ? 3 : 2);
   const tour = (cote: 'A' | 'B', n: number) => T.serie + (rang(cote, n) - 1) * ECART_SERIE;
   const eclat = (cote: 'A' | 'B', b: { n: number; commun: number }) => b.commun * progress(frame, tour(cote, b.n), 4);
   const gris = (cote: 'A' | 'B', b: { n: number; commun: number }) => Math.max(ratio * (1 - b.commun), eteint * (1 - eclat(cote, b)));
   // le do est dessiné jusqu'à 18 : au-delà, le sol n'aurait plus rien en face
   const barreauxSol = frame < T.sol ? barreauxB : barreauxB.filter((b) => b.n <= 12);
-  const visible = (z: number) => z > -14 && z < 48;
+  const visible = (z: number) => z > -34 && z < 48;
   const barreau = (x: number, z: number) => ({ min: [x, Y - DEMI, leve(z)] as [number, number, number], max: [x + LARGEUR, Y + DEMI, leve(z) + epaisseur] as [number, number, number] });
   const montant = (x: number) => <Bloc min={[x - 0.35, Y - 0.35, sol]} max={[x + 0.35, Y + 0.35, leve(altitude(60))]} tons={colors.socle} />;
   const xDroite = LARGEUR + xCopie;
@@ -184,12 +242,11 @@ export const Glissement: React.FC = () => {
     </text>
   );
 
-  const volumeFond = (f: number) => audio.underVoice * 0.55 * interpolate(f, [T.monte, T.haut, T.frotte - 4, T.frotte + 6, T.recul, T.recul + 20, 700, 716], [1, 0.4, 0.4, 1, 1, 0.5, 0.5, 1], clamp) * interpolate(f, [DUREE - 40, DUREE - 4], [1, 0], clamp);
-  const tinte = (f: number) => audio.underVoice * 0.5 * Math.exp(-f / 16);
+  const tinte = (f: number) => audio.underVoice * 0.5 * Math.exp(-f / 16) * interpolate(f, [22, 28], [1, 0], clamp);
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ opacity: presence(frame, DUREE), maskImage: fonduHaut(recul), WebkitMaskImage: fonduHaut(recul) }}>
+      <AbsoluteFill style={{ height: 2300, opacity: presence(frame, DUREE), maskImage: fonduHaut(recul), WebkitMaskImage: fonduHaut(recul) }}>
         <SceneIso>
           <Bloc min={[-1.6, Y - 2.2, sol - 2.3]} max={[LARGEUR * 2 + 1.6, Y + 2.2, sol]} tons={colors.socle} />
           {montant(0)}
@@ -211,8 +268,8 @@ export const Glissement: React.FC = () => {
           {barreauxA.map((b) => etiquette('A', b))}
           {copie > 0 ? barreauxSol.map((b) => etiquette('B', b)) : null}
           {[
-            { texte: '3 pour 2', x: 792, cubes: 3, at: T.ratio + 14 },
-            { texte: '16 pour 15', x: 954, cubes: 16, at: T.ratio + 48 },
+            { texte: '3 pour 2', x: 792, cubes: 3, at: T.trois + 10 },
+            { texte: '16 pour 15', x: 954, cubes: 16, at: T.seize + 32 },
           ].map((e) => (
             <text key={e.texte} x={e.x} y={BAS_TOURS - 54 - e.cubes * CUBE.pas * 30} textAnchor="middle" fontSize={44} fill={colors.nuit} opacity={ratio * progress(frame, e.at, 6)} style={police}>
               {e.texte}
@@ -224,21 +281,22 @@ export const Glissement: React.FC = () => {
           {nom('Sol', LARGEUR * 1.5, progress(versSol, 0.6, 0.3))}
         </svg>
       </AbsoluteFill>
-      <GhostyEnVol frame={frame} etat={ghosty} notes={[T.sol, 712]} />
+      <GhostyEnVol frame={frame} etat={ghosty} notes={[T.sol, T.final]} />
       <Titres frame={frame} titres={TITRES} />
-      <Audio src={sonDo} volume={(f) => volumeFond(f) * progress(f, T.son, 3)} />
-      <Audio src={sonGlissement} volume={(f) => volumeFond(f) * progress(f, T.copieFin - 6, 8)} />
-      <Sequence from={T.haut - 3} layout="none">
-        <Audio src={commun16} volume={(f) => tinte(f) * 0.2} />
+      <Voix src={enregistrement('4-glissement-traitee')} phrases={GLISSEMENT.phrases} />
+      <Audio src={sonDo} volume={(f) => ecoute(f, false)} />
+      <Audio src={sonGlissement} volume={(f) => ecoute(f, true)} />
+      <Sequence from={N('seize').de} durationInFrames={29} layout="none">
+        <Audio src={commun16} volume={(f) => tinte(f) * 0.6} />
       </Sequence>
-      <Sequence from={T.sol} layout="none">
+      <Sequence from={T.sol} durationInFrames={29} layout="none">
         <Audio src={commun3} volume={tinte} />
       </Sequence>
-      <Sequence from={T.sol + 12} layout="none">
+      <Sequence from={T.sol + 8} durationInFrames={29} layout="none">
         <Audio src={commun6} volume={(f) => tinte(f) * 0.7} />
       </Sequence>
       {COMMUNES.map((c, k) => (
-        <Sequence key={c.n} from={T.serie + k * ECART_SERIE} layout="none">
+        <Sequence key={c.n} from={T.serie + k * ECART_SERIE} durationInFrames={29} layout="none">
           <Audio src={c.son} volume={(f) => tinte(f) * (2.4 / c.n)} />
         </Sequence>
       ))}

@@ -66,7 +66,6 @@ Mascotte des vidéos Ghost-Note Vulga, validée le 26/12/2026.
 - `src/shared/ghosty/Ghosty.tsx` : corps, visage, expressions, pose
 - `src/shared/ghosty/NotesMusique.tsx` : les notes autour de lui
 
-## Encore à faire
+## Où on en est
 
-- Expressions déjà animées : écoute, surpris, montre, a compris, chante
-- Expressions dessinées mais pas encore animées : réfléchit, ça frotte, pas convaincu
+- Les huit expressions sont animées, et toutes utilisées dans la vidéo 1

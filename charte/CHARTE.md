@@ -19,7 +19,7 @@ Style validé le 26/12/2026. Remplace l'ancien style « pellicule », abandonné
 |---|---|---|
 | Fond crème | `#F7F4EF` | Matière Sonore |
 | Texte bleu nuit | `#0D1A2E` | Matière Sonore |
-| Bleu signature (Ghost-Note, cercles, eau) | `#0096C7` | Matière Sonore |
+| Bleu signature (cercles, eau) | `#0096C7` | Matière Sonore |
 
 ### Une couleur fixe par rôle
 
@@ -50,8 +50,8 @@ Trois tons par volume : dessus, face droite, face gauche.
   - Graisse maximale (1000)
   - Décontraction à fond (CASL 1)
   - Droite, jamais penchée
-- **Titres** : environ 130 px, sur deux lignes, centrés, une ligne en couleur
-- **« Ghost-Note »** : toujours visible, au-dessus du titre
+- **Titres** : environ 120 px, sur deux lignes, centrés, une ligne en couleur
+- **Nom de la chaîne** : jamais dans l’image, voir « Zone protégée »
 - **Étiquettes** (×1, ×2, do, sol) : posées sur les faces des blocs, en perspective
 
 ## Formes
@@ -66,9 +66,11 @@ Trois tons par volume : dessus, face droite, face gauche.
 
 ## Mouvement
 
-- **Cercles concentriques en fond**
-  - Ils respirent doucement
-  - Une impulsion part du centre toutes les 3 secondes
+- **L'eau en fond** : la surface de la mer en ronds concentriques, à plat, dans le même repère isométrique que les objets
+  - Au repos, elle respire doucement
+  - **Elle réagit au son** : chaque note part du pied de l'objet et se propage jusqu'aux bords. Régulière quand ça sonne bien, hachée quand ça frotte, plus serrée quand c'est plus aigu
+  - Pas d'horizon : les objets sont posés dans un espace indéfini, jamais au-dessus d'une mer au loin
+- **Sons d'habillage** : rares, doux, et toujours dans les blancs de la voix (vague entre deux scènes, sweep, goutte, « poum »)
 - **Eau** : une formule d'onde qui avance. Pas d'éclaboussures, pas de gouttes, pas de simulation de liquide
 - **Blocs** : ils poussent depuis le sol, avec un léger rebond
 - **Vraies proportions** : les ondes suivent les vrais rapports entre les notes (3 pour 2, ×1, ×2, ×3…). Seule la vitesse est ralentie pour l'œil
@@ -109,4 +111,11 @@ Objectif : qu'on sente un même écosystème, sans confondre les deux.
 ## Format
 
 - Vertical, 1080 × 1920, 30 images par seconde
-- Garder libres le haut et le bas de l'écran, couverts par l'interface d'Instagram
+- Garder libres le haut, le bas et la droite : voir « Zone protégée »
+
+## Zone protégée
+
+- Instagram, TikTok et YouTube recouvrent le haut, le bas et la droite de l'image. Tout ce qui compte tient entre 200 et 1500 px de haut, et à gauche de 936 px sous le niveau de Ghosty (`src/shared/cadre.tsx`).
+- Un épisode place ses scènes dans `<Cadre>`. La mer, elle, reste plein écran.
+- Pas de logo ni de nom de chaîne dans l'image : la plateforme les affiche déjà, et le nom peut changer.
+- Pas de sous-titres dans l'image : les titres disent déjà l'essentiel. Un fichier `.srt`, tiré de `voix.ts`, accompagne chaque vidéo.

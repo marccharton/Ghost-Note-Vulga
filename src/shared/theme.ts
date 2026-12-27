@@ -26,5 +26,6 @@ export const police: React.CSSProperties = {
   fontVariationSettings: '"CASL" 1, "slnt" 0, "MONO" 0, "CRSV" 0',
 };
 
-// Volume des sons musicaux : 0,6 quand la voix off parle, 1 sinon
-export const audio = { underVoice: 0.6, alone: 1 } as const;
+// Volume des sons musicaux : 0,6 quand la voix off parle, 1 sinon.
+// entreVoix : entre deux phrases enregistrées, au même niveau d'écoute que la voix
+export const audio = { underVoice: 0.6, alone: 1, entreVoix: 0.5 } as const;
