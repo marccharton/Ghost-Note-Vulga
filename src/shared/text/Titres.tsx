@@ -5,7 +5,7 @@ import { Titre } from './Titre';
 
 export type TitreMinute = { de: number; a: number; lignes: [string, string]; couleur: string };
 
-// Titres qui se succèdent dans une scène. « Ghost-Note » est affiché une fois pour tout l'épisode
+// Titres qui se succèdent dans une scène.
 export const Titres: React.FC<{ frame: number; titres: TitreMinute[] }> = ({ frame, titres }) => {
   const { fps } = useVideoConfig();
   const protege = useCadre().k !== 1;

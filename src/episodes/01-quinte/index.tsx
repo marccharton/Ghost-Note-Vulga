@@ -1,7 +1,6 @@
-// Épisode 01. Le fond, l'enseigne et Ghosty traversent tout l'épisode ; le reste change à chaque scène.
+// Épisode 01. Le fond et Ghosty traversent tout l'épisode ; le reste change à chaque scène.
 import '../../shared/text/police';
 import { AbsoluteFill, Sequence } from 'remotion';
-import { Enseigne } from '../../marque/Enseigne';
 import { Cadre } from '../../shared/cadre';
 import { Eau, type Echo } from '../../shared/decor/Eau';
 import type { EpisodeMeta } from '../../shared/episode';
@@ -50,7 +49,6 @@ export const Episode: React.FC = () => (
         </Sequence>
       ))}
     </Cadre>
-    <Enseigne />
     <SousTitres textes={SOUS_TITRES} />
     <Habillage sons={TRANSITIONS} />
   </AbsoluteFill>

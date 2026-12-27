@@ -51,7 +51,7 @@ Trois tons par volume : dessus, face droite, face gauche.
   - Décontraction à fond (CASL 1)
   - Droite, jamais penchée
 - **Titres** : environ 130 px, sur deux lignes, centrés, une ligne en couleur
-- **« Ghost-Note »** : toujours visible, au-dessus du titre
+- **Nom de la chaîne** : jamais dans l’image, voir « Zone protégée »
 - **Étiquettes** (×1, ×2, do, sol) : posées sur les faces des blocs, en perspective
 
 ## Formes
@@ -113,9 +113,9 @@ Objectif : qu'on sente un même écosystème, sans confondre les deux.
 - Vertical, 1080 × 1920, 30 images par seconde
 - Garder libres le haut et le bas de l'écran, couverts par l'interface d'Instagram
 
-## Zone protégée et enseigne
+## Zone protégée et sous-titres
 
 - Instagram, TikTok et YouTube recouvrent le haut, le bas et la droite de l'image. Tout ce qui compte tient entre 200 et 1500 px de haut, et à gauche de 936 px sous le niveau de Ghosty (`src/shared/cadre.tsx`).
 - Un épisode place ses scènes dans `<Cadre>`. La mer, elle, reste plein écran.
-- `<Enseigne />` : le logo rond et « Ghosty explique », petits, dans le coin en haut à gauche.
+- Pas de logo ni de nom de chaîne dans l'image : la plateforme les affiche déjà, et le nom peut changer.
 - `<SousTitres />` : les mots dits, sur une ligne, juste au-dessus de la légende. 30 caractères au plus, rien pendant les notes. Le texte est dans `voix.ts`, à côté de chaque phrase.
