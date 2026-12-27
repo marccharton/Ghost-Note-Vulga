@@ -23,8 +23,8 @@ export const unproject = (sx: number, sy: number, depth = 0): [number, number, n
 };
 
 // Texte SVG posé sur une face
-export const isoMatrix = (face: 'droite' | 'dessus', x: number, y: number, z: number): string => {
+export const isoMatrix = (face: 'droite' | 'gauche' | 'dessus', x: number, y: number, z: number): string => {
   const [px, py] = project(x, y, z);
-  const m = face === 'droite' ? [C30, -0.5, 0, 1] : [C30, 0.5, -C30, 0.5];
+  const m = face === 'droite' ? [C30, -0.5, 0, 1] : face === 'gauche' ? [C30, 0.5, 0, 1] : [C30, 0.5, -C30, 0.5];
   return `matrix(${m.join(' ')} ${px} ${py})`;
 };
