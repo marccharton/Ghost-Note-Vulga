@@ -7,7 +7,7 @@ const AVANCE = 0.1; // on garde un souffle avant le premier mot
 const TRAINE = 0.25; // et la fin naturelle du dernier
 const MARGE = 3; // images entre la voix et une note
 
-// dit : [début, fin] de la voix dans l'enregistrement, en secondes. texte : les mots dits, un élément par sous-titre. d, pause : en images
+// dit : [début, fin] de la voix dans l'enregistrement, en secondes. texte : les mots dits, pour le fichier de sous-titres (scripts/generer-srt.mjs). d, pause : en images
 type Element = { dit: [number, number]; texte?: string[] } | { note: string; d: number } | { pause: number };
 export type SousTitre = { de: number; a: number; texte: string };
 export type Note = { de: number; a: number; d: number };

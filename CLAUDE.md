@@ -18,7 +18,8 @@ ghost-note-vulga/
 │   └── images/                ← planche d'expressions
 ├── public/fonts/              ← police Recursive
 ├── scripts/
-│   └── generate-audio.mjs     ← génère les WAV depuis un audio.config.json
+│   ├── generate-audio.mjs     ← génère les WAV depuis un audio.config.json
+│   └── generer-srt.mjs        ← génère les sous-titres depuis voix.ts
 └── src/
     ├── Root.tsx               ← une <Composition> par module des deux registres
     ├── shared/                ← tout ce qui sert à plusieurs épisodes
@@ -74,7 +75,7 @@ Puis une ligne dans le registre, `src/episodes/index.ts` ou `src/essais/index.ts
 ## Conventions techniques
 
 - Format : 1080 × 1920, 30 fps. Timings en frames, relatifs au début de chaque scène.
-- Une scène = un composant dans `scenes/`, monté dans une `<Sequence>`. Les bornes viennent d'un objet `SCENES`, dans `scenes.ts`. Le fond et les sous-titres sont posés une fois pour tout l'épisode.
+- Une scène = un composant dans `scenes/`, monté dans une `<Sequence>`. Les bornes viennent d'un objet `SCENES`, dans `scenes.ts`. Le fond est posé une fois pour tout l'épisode.
 - **Ghosty** : une liste d'étapes passée à `ghostyA()`. La dernière pose d'une scène est la première de la suivante.
 - **Repère isométrique** : x vers la droite et le bas, y vers la gauche et le bas, z vers le haut. `project()` donne le pixel, `isoMatrix()` pose un texte sur une face.
 - **Volumes** : dans un `<SceneIso>`. Textes et visage de Ghosty dans un SVG par-dessus.
@@ -92,6 +93,7 @@ Puis une ligne dans le registre, `src/episodes/index.ts` ou `src/essais/index.ts
 npm run dev                                         # Remotion Studio
 npm run lint                                        # ESLint et TypeScript
 node scripts/generate-audio.mjs filtre-harmoniques  # génère les sons d'un épisode ou d'un essai
+node scripts/generer-srt.mjs 01-quinte out/quinte.srt  # fichier de sous-titres d'un épisode
 npx remotion render essai-filtre-harmoniques out/essai.mp4
 ```
 
