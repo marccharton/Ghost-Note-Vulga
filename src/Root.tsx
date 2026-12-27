@@ -1,7 +1,8 @@
 import { Composition, Folder, Still } from 'remotion';
 import { episodes } from './episodes';
-import { COUVERTURES } from './episodes/01-quinte/Couverture';
+import { Couverture } from './episodes/01-quinte/Couverture';
 import { essais } from './essais';
+import { Banniere } from './marque/Banniere';
 import { LOGOS, Logo } from './marque/Logo';
 import type { EpisodeModule } from './shared/episode';
 
@@ -23,12 +24,11 @@ export const Root: React.FC = () => (
   <>
     <Folder name="episodes">{compositions(episodes)}</Folder>
     <Folder name="couvertures">
-      {Object.entries(COUVERTURES).map(([id, C]) => (
-        <Still key={id} id={id} component={C} width={1080} height={1920} />
-      ))}
+      <Still id="couverture-quinte" component={Couverture} width={1080} height={1920} />
     </Folder>
     <Folder name="essais">{compositions(essais)}</Folder>
     <Folder name="marque">
+      <Still id="banniere" component={Banniere} width={1600} height={640} />
       {Object.entries(LOGOS).map(([id, props]) => (
         <Still key={id} id={id} component={Logo} defaultProps={props} width={1080} height={1080} />
       ))}
