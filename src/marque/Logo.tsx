@@ -1,5 +1,6 @@
 // Logo de la chaîne : Ghosty dans des cercles d'onde. Carré, pensé pour être recadré en rond (Instagram).
 import { AbsoluteFill } from 'remotion';
+import { cercleOnde } from '../shared/decor/Ondes';
 import { GhostyCorps, GhostyVisage, type Expression, type Pose } from '../shared/ghosty/Ghosty';
 import { Note } from '../shared/ghosty/NotesMusique';
 import { SceneIso } from '../shared/iso/volumes';
@@ -18,6 +19,12 @@ const NOTES = [
   { x: 850, y: 815, s: 1.9, r: 10, c: colors.bleu, double: true },
 ];
 
+// Les cercles des vidéos, figés au passage d'une impulsion : ils ondulent, et s'effacent en s'éloignant du centre
+const CERCLES = Array.from({ length: 7 }, (_, i) => {
+  const r = 215 + i * 62;
+  return { r, pulse: Math.exp(-(((r - 345) / 60) ** 2)) };
+});
+
 const BRAS = {
   enAir: { left: [-5.6, 1.9], right: [5.4, 1.9] },
   casque: { left: [-4.6, 0.6], right: [4.6, 0.6] },
@@ -29,8 +36,8 @@ export const Logo: React.FC<LogoProps> = ({ fond, onde, opacite, expression, bra
   return (
     <AbsoluteFill style={{ backgroundColor: fond, overflow: 'hidden' }}>
       <svg width={1080} height={1080} style={{ position: 'absolute' }}>
-        {[330, 440].map((r, i) => (
-          <circle key={r} cx={540} cy={540} r={r} fill="none" stroke={onde} strokeWidth={34 - i * 7} opacity={opacite * (1 - i * 0.22)} />
+        {CERCLES.map(({ r, pulse }, i) => (
+          <path key={r} d={cercleOnde(540, 560, r + pulse * 10, 9 + r * 0.02 + pulse * 9, i, 1.1)} fill="none" stroke={onde} strokeWidth={17 + pulse * 17} opacity={opacite * (1 - i / CERCLES.length) ** 1.3} />
         ))}
       </svg>
       {/* la scène est en 1080 × 1920 : on cadre son milieu */}
@@ -56,7 +63,7 @@ export const Logo: React.FC<LogoProps> = ({ fond, onde, opacite, expression, bra
 };
 
 export const LOGOS: Record<string, LogoProps> = {
-  'logo-bleu': { fond: colors.bleu, onde: colors.eau[1], opacite: 0.55, expression: 'content', bras: 'salut' },
-  'logo-nuit': { fond: colors.nuit, onde: colors.bleu, opacite: 0.8, expression: 'ecoute', bras: 'casque' },
-  'logo-jaune': { fond: colors.commun[1], onde: colors.creme, opacite: 0.7, expression: 'content', bras: 'enAir', notes: true },
+  'logo-bleu': { fond: colors.bleu, onde: colors.eau[1], opacite: 0.85, expression: 'content', bras: 'salut' },
+  'logo-nuit': { fond: colors.nuit, onde: colors.bleu, opacite: 1, expression: 'ecoute', bras: 'casque' },
+  'logo-jaune': { fond: colors.commun[1], onde: colors.creme, opacite: 1, expression: 'content', bras: 'enAir', notes: true },
 };
