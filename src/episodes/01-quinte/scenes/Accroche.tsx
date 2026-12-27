@@ -8,6 +8,7 @@ import { Bloc, Boule, SceneIso } from '../../../shared/iso/volumes';
 import { clamp, progress } from '../../../shared/lib/anim';
 import { passage } from '../../../shared/lib/couleur';
 import { Titres } from '../../../shared/text/Titres';
+import { Habillage, type SonHabillage } from '../../../shared/sons/Habillage';
 import { audio, colors, police } from '../../../shared/theme';
 import { Voix, dit } from '../../../shared/voix/Voix';
 import doDiese from '../audio/do_diese.wav';
@@ -17,8 +18,14 @@ import { ACCROCHE, enregistrement } from '../voix';
 
 const { from, durationInFrames: DUREE } = SCENES.accroche;
 // diese, frotte, question : quand le mot est dit. sonSol, sonDiese : les notes, dans les blancs
-const T = { diese: dit(ACCROCHE, 3.4), frotte: dit(ACCROCHE, 5.18), question: dit(ACCROCHE, 6.6), sonSol: 71, sonDiese: 171 };
-const NOTE = 41;
+const T = { diese: dit(ACCROCHE, 3.83), frotte: dit(ACCROCHE, 5.84), question: dit(ACCROCHE, 7.44), sonSol: 87, sonDiese: 194 };
+const NOTE = 36;
+const HABILLAGE: SonHabillage[] = [
+  { at: 1, son: 'pose' }, // le bassin se pose
+  { at: 117, son: 'monte' }, // on passe au do dièse
+  { at: dit(ACCROCHE, 6.95), son: 'goutte' }, // la question arrive
+  { at: 315, son: 'vague' }, // vers la scène 2
+];
 
 const TRAJET: Etape[] = [
   { at: 0, x: 540, y: 740, size: 0.84, tilt: 0.05, ...BRAS.repos, face: 'content' },
@@ -41,7 +48,7 @@ export const Accroche: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sonSol, T.sonSol + NOTE]], tremble: [[T.sonDiese, T.frotte + 30]], clignements: [30, 278] });
+  const ghosty = ghostyA(frame, { trajet: TRAJET, horloge: from, chants: [[T.sonSol, T.sonSol + NOTE]], tremble: [[T.sonDiese, T.frotte + 30]], clignements: [36, 160, 300] });
   const change = progress(frame, T.diese - 6, 10);
   const tonsB = passage(colors.sol, colors.frotte, change);
   // quand ça frotte, l'amplitude bat ; sur la question, l'eau se calme
@@ -80,12 +87,13 @@ export const Accroche: React.FC = () => {
       <Titres
         frame={frame}
         titres={[
-          { de: -14, a: dit(ACCROCHE, 3) - 2, lignes: ['Do et sol', 'ça sonne bien'], couleur: colors.sol[1] },
-          { de: dit(ACCROCHE, 3) - 2, a: T.frotte - 2, lignes: ['Do et do dièse', 'un peu moins'], couleur: colors.frotte[2] },
-          { de: T.frotte - 2, a: T.question - 2, lignes: ['On dit que', 'ça frotte'], couleur: colors.frotte[2] },
-          { de: T.question - 2, a: DUREE, lignes: ['On va voir', 'pourquoi'], couleur: colors.nuit },
+          { de: -14, a: dit(ACCROCHE, 3.4) - 6, lignes: ['Do et sol', 'ça sonne bien'], couleur: colors.sol[1] },
+          { de: dit(ACCROCHE, 3.4) - 6, a: T.frotte - 2, lignes: ['Do et do dièse', 'un peu moins'], couleur: colors.frotte[2] },
+          { de: T.frotte - 2, a: T.question - 8, lignes: ['On dit que', 'ça frotte'], couleur: colors.frotte[2] },
+          { de: T.question - 8, a: DUREE, lignes: ['On va voir', 'pourquoi'], couleur: colors.nuit },
         ]}
       />
+      <Habillage sons={HABILLAGE} />
       <Voix src={enregistrement('1-accroche-traitee')} phrases={ACCROCHE} />
       <Sequence from={T.sonSol} durationInFrames={NOTE} layout="none">
         <Audio src={doSol} volume={son(NOTE)} />

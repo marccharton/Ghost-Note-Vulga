@@ -9,9 +9,9 @@ export const enregistrement = (nom: string): string | undefined => {
 };
 
 export const ACCROCHE: Phrase[] = [
-  { de: 0.25, a: 2.6, at: 3 }, // Do et sol, ça sonne bien ensemble
-  { de: 2.9, a: 5, at: 112 }, // Mais do et do dièse, un peu moins
-  { de: 5.08, a: 7.85, at: 212 }, // On dit que ça frotte. Eh bien, on va voir pourquoi
+  { de: 0.28, a: 2.9, at: 12 }, // Do et sol, ça sonne bien ensemble
+  { de: 3.3, a: 5.6, at: 130 }, // Mais do et do dièse, un peu moins
+  { de: 5.74, a: 8.8, at: 229 }, // On dit que ça frotte. Eh bien, on va voir pourquoi
 ];
 
 export const HARMONIQUES: Phrase[] = [

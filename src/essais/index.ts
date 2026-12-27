@@ -2,5 +2,6 @@
 import type { EpisodeModule } from '../shared/episode';
 import * as filtreHarmoniques from './filtre-harmoniques';
 import * as fonds from './fonds';
+import * as pose from './pose';
 
-export const essais: EpisodeModule[] = [filtreHarmoniques, fonds];
+export const essais: EpisodeModule[] = [filtreHarmoniques, fonds, pose];
