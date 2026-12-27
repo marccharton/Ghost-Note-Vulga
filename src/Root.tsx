@@ -1,6 +1,7 @@
-import { Composition, Folder } from 'remotion';
+import { Composition, Folder, Still } from 'remotion';
 import { episodes } from './episodes';
 import { essais } from './essais';
+import { LOGOS, Logo } from './marque/Logo';
 import type { EpisodeModule } from './shared/episode';
 
 const compositions = (modules: EpisodeModule[]) =>
@@ -21,5 +22,10 @@ export const Root: React.FC = () => (
   <>
     <Folder name="episodes">{compositions(episodes)}</Folder>
     <Folder name="essais">{compositions(essais)}</Folder>
+    <Folder name="marque">
+      {Object.entries(LOGOS).map(([id, props]) => (
+        <Still key={id} id={id} component={Logo} defaultProps={props} width={1080} height={1080} />
+      ))}
+    </Folder>
   </>
 );
